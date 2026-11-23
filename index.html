@@ -1749,7 +1749,7 @@
         <!-- БРЕНДИНГ ПРИЛОЖЕНИЯ -->
         <div class="app-branding">
             <h1 class="app-title">
-                <span class="accent-bracket">[</span> THE RESPAWN <span class="accent-bracket">]</span><button type="button" class="app-version-tag" id="app-version-tag" onclick="openChangelogModal()" title="Что нового в обновлении">v486</button>
+                <span class="accent-bracket">[</span> THE RESPAWN <span class="accent-bracket">]</span><button type="button" class="app-version-tag" id="app-version-tag" onclick="openChangelogModal()" title="Что нового в обновлении">v488</button>
             </h1>
             <div class="app-subtitle">Трекер Восстановления</div>
         </div>
@@ -2499,8 +2499,8 @@
             </div>
 
             <div class="input-wrapper" style="margin-bottom: 15px;">
-                <label>Ввести дату начала воздержания:</label>
-                <button class="action-btn" id="btn-start-date" onclick="openStartDateModal()" style="width: 100%; margin-top: 5px;">Установить дату и время</button>
+                <label>Дата начала учёта:</label>
+                <button class="action-btn" id="btn-start-date" onclick="openStartDateModal()" style="width: 100%; margin-top: 5px;">Выбрать дату начала учёта</button>
             </div>
 
             <div class="input-wrapper" style="margin-bottom: 20px;">
@@ -3063,7 +3063,7 @@
 <div id="start-date-modal" class="modal-overlay" style="display: none;" onclick="closeStartDateModal(event)">
     <div class="modal-content" onclick="event.stopPropagation()">
         <button class="modal-close" onclick="closeStartDateModal(event)">×</button>
-        <h2 class="modal-title">Дата начала</h2>
+        <h2 class="modal-title">Дата начала учёта</h2>
         <p style="font-size: 14px; color: #ccc; margin-bottom: 15px;">Выберите дату или введите количество дней назад:</p>
         <div style="margin-bottom: 15px; background: #1e1e1e; padding: 10px 15px; border-radius: 8px; border: 1px solid #444; display: flex; align-items: center; gap: 10px;">
             <label style="color: #aaa; font-size: 13px; flex-shrink: 0;">Дней назад:</label>
@@ -3075,7 +3075,7 @@
             <span>:</span>
             <input type="number" id="start-minute-picker" min="0" max="59" placeholder="ММ">
         </div>
-        <button class="action-btn confirm-date-btn" onclick="applyStartDate()" style="margin-top: 15px;">Подтвердить дату начала</button>
+        <button class="action-btn confirm-date-btn" onclick="applyStartDate()" style="margin-top: 15px;">Подтвердить дату начала учёта</button>
     </div>
 </div>
 
@@ -3083,12 +3083,18 @@
     <div class="modal-content" onclick="event.stopPropagation()">
         <button class="modal-close" onclick="closeExportModal(event)">×</button>
         <h2 class="modal-title" style="color: #2196F3;">Экспорт данных</h2>
-        <p style="font-size: 14px; color: #ccc; margin-bottom: 15px;">Скопируйте код или скачайте готовый файл бэкапа <code style="color:#ffd166;">.json</code> — удобно для телефона и PWA.</p>
+        <p style="font-size: 14px; color: #ccc; margin-bottom: 12px;">Скопируйте код, скачайте файл <code style="color:#ffd166;">.json</code> или сохраните прямо в нужную папку.</p>
         <textarea id="export-textarea" readonly onclick="this.select()"></textarea>
-        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-            <button type="button" class="action-btn" style="flex: 1; background-color: #2196F3; box-shadow: 0 0 10px rgba(33,150,243,0.4);" onclick="copyExportData()">📋 Скопировать код</button>
-            <button type="button" class="action-btn" style="flex: 1; background: linear-gradient(135deg, #f8b500, #e69c00); color: #111;" onclick="downloadExportFile()">📥 Скачать файл (.json)</button>
+        <div id="export-dir-bar" style="display: none; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 10px; margin-bottom: 10px; border-radius: 8px; background: rgba(16,185,129,0.1); border: 1px solid rgba(16,185,129,0.35); font-size: 12px; color: #a7f3d0;">
+            <span id="export-dir-label" style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">📁 Папка не выбрана</span>
+            <button type="button" onclick="pickExportBackupFolder(false)" style="flex-shrink: 0; background: #1e293b; color: #93c5fd; border: 1px solid #3b82f6; border-radius: 6px; padding: 4px 8px; font-size: 11px; font-weight: 600; cursor: pointer;">Выбрать папку</button>
         </div>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+            <button type="button" id="export-btn-copy" class="action-btn" style="flex: 1; background-color: #2196F3; box-shadow: 0 0 10px rgba(33,150,243,0.4);" onclick="copyExportData()">📋 Скопировать код</button>
+            <button type="button" id="export-btn-download" class="action-btn" style="flex: 1; background: linear-gradient(135deg, #f8b500, #e69c00); color: #111;" onclick="downloadExportFile()">📥 В «Загрузки» (.json)</button>
+        </div>
+        <button type="button" id="export-btn-custom" class="action-btn" style="display: none; width: 100%; margin-top: 10px; background: linear-gradient(135deg, #10b981, #059669); color: #fff; box-shadow: 0 0 10px rgba(16,185,129,0.35);" onclick="saveExportCustomLocation()">📂 Сохранить в нужную папку</button>
+        <div id="export-custom-hint" style="display: none; font-size: 11px; color: #8b9bb4; margin-top: 8px; line-height: 1.4;"></div>
     </div>
 </div>
 
@@ -3114,27 +3120,46 @@
         <h2 class="modal-title" style="color: #ffd166;">✨ История обновлений</h2>
         <div class="changelog-ver-block">
             <div class="changelog-ver-head">
-                <span>Версия v486</span>
+                <span>Версия v488</span>
                 <span class="changelog-ver-badge">Актуальная</span>
+            </div>
+            <ul class="changelog-list">
+                <li><b>Уточнена формулировка даты старта:</b> «выбрать / изменить дату начала учёта» вместо «даты начала воздержания», чтобы не путать точку старта с периодом чистоты.</li>
+                <li><b>Чистый экран при перерасчёте:</b> во время анимации перерасчёта (и начисления дней) кнопки срыва и фиксации ломки скрываются, оставляя кнопку «⏭️ Пропустить анимацию» на виду.</li>
+            </ul>
+        </div>
+        <div class="changelog-ver-block" style="border-left-color: #4facfe; opacity: 0.9;">
+            <div class="changelog-ver-head">
+                <span>Версия v487</span>
+                <span class="changelog-ver-badge" style="color:#9cd2ff; background:rgba(79,172,254,0.14); border-color:rgba(79,172,254,0.35);">Предыдущая</span>
+            </div>
+            <ul class="changelog-list">
+                <li><b>Сохранение бэкапа в нужную папку:</b> добавлена кнопка выбора папки / системного сохранения («Файлы», Проводник, Диск) без обязательного переноса из «Загрузок», а на поддерживаемых браузерах — запоминание выбранной папки для сохранения в 1 клик.</li>
+            </ul>
+        </div>
+        <div class="changelog-ver-block" style="border-left-color: #888; opacity: 0.8;">
+            <div class="changelog-ver-head">
+                <span>Версия v486</span>
+                <span class="changelog-ver-badge" style="color:#bbb; background:rgba(255,255,255,0.08); border-color:rgba(255,255,255,0.2);">Архив</span>
             </div>
             <ul class="changelog-list">
                 <li><b>Расширенные настройки срыва:</b> в окнах фиксации и редактирования срыва все полоски (1–10) по умолчанию скрыты под кнопкой «⚙️ Расширенные настройки» со значением <b>5</b>.</li>
                 <li><b>3 новые шкалы срыва:</b> добавлены «Импульсивность / автопилот», «Стресс до срыва» и «Туман в голове после срыва» — теперь все 10 характеристик реагируют на конкретные факторы без перекоса базового баланса.</li>
             </ul>
         </div>
-        <div class="changelog-ver-block" style="border-left-color: #4facfe; opacity: 0.9;">
+        <div class="changelog-ver-block" style="border-left-color: #666; opacity: 0.72;">
             <div class="changelog-ver-head">
                 <span>Версия v485</span>
-                <span class="changelog-ver-badge" style="color:#9cd2ff; background:rgba(79,172,254,0.14); border-color:rgba(79,172,254,0.35);">Предыдущая</span>
+                <span class="changelog-ver-badge" style="color:#aaa; background:rgba(255,255,255,0.06); border-color:rgba(255,255,255,0.16);">Архив</span>
             </div>
             <ul class="changelog-list">
                 <li><b>Исправление фаз восстановления:</b> после завершения ломки баннер больше не переключается ошибочно на «Стабильный рост» на ранних днях, а возвращается к реальной текущей фазе (Абстиненция, Адаптация, Flatline и др.).</li>
             </ul>
         </div>
-        <div class="changelog-ver-block" style="border-left-color: #888; opacity: 0.8;">
+        <div class="changelog-ver-block" style="border-left-color: #555; opacity: 0.65;">
             <div class="changelog-ver-head">
                 <span>Версия v484</span>
-                <span class="changelog-ver-badge" style="color:#bbb; background:rgba(255,255,255,0.08); border-color:rgba(255,255,255,0.2);">Архив</span>
+                <span class="changelog-ver-badge" style="color:#999; background:rgba(255,255,255,0.05); border-color:rgba(255,255,255,0.14);">Архив</span>
             </div>
             <ul class="changelog-list">
                 <li><b>Бэкап файлом (.json):</b> скачивание и загрузка резервной копии в 1 нажатие (работает в браузере и PWA).</li>
@@ -3143,10 +3168,10 @@
                 <li><b>Кликабельный значок версии:</b> окно с историей изменений прямо из шапки приложения.</li>
             </ul>
         </div>
-        <div class="changelog-ver-block" style="border-left-color: #666; opacity: 0.72;">
+        <div class="changelog-ver-block" style="border-left-color: #444; opacity: 0.58;">
             <div class="changelog-ver-head">
                 <span>Версия v483</span>
-                <span class="changelog-ver-badge" style="color:#aaa; background:rgba(255,255,255,0.06); border-color:rgba(255,255,255,0.16);">Архив</span>
+                <span class="changelog-ver-badge" style="color:#888; background:rgba(255,255,255,0.04); border-color:rgba(255,255,255,0.12);">Архив</span>
             </div>
             <ul class="changelog-list">
                 <li>Система из 4 фаз восстановления и ручная фиксация фазы ломки с бонусом за длительность.</li>
@@ -3242,7 +3267,7 @@
                         Добро пожаловать в систему твоего восстановления. Здесь каждый день — это шаг к новой версии себя.
                         <div style="background: rgba(255,255,255,0.05); padding: 10px; border-radius: 8px; border: 1px solid #333; margin-top: 15px;">
                             <b style="color: #f8b500;">С чего начать:</b><br>
-                            Зайди в <b>Настройки -> Профиль</b>. Введи свой ник и укажи <b>дату начала</b> воздержания. После этого нажми <b>«Сделать перерасчёт»</b> на главном экране.
+                            Зайди в <b>Настройки -> Профиль</b>. Введи свой ник и укажи <b>дату начала учёта</b>. После этого нажми <b>«Сделать перерасчёт»</b> на главном экране.
                         </div>
                     </div>
                 </div>
@@ -3474,7 +3499,7 @@
 <div id="toast-container" class="toast-container"></div>
 
 <script>
-const APP_VERSION = '486';
+const APP_VERSION = '488';
 
 // =========================================================
 // [ЧАСТЬ 35] JS: Переменные профиля и настроек
@@ -3675,9 +3700,132 @@ function buildExportPayload() {
     };
 }
 
+let cachedBackupDirHandle = null;
+
+function getExportFilePayload() {
+    const ta = document.getElementById('export-textarea');
+    const jsonStr = (ta && ta.value) ? ta.value : JSON.stringify(buildExportPayload(), null, 2);
+    const datePart = getLocalDateString(new Date());
+    const fileName = `respawn-backup-v${APP_VERSION}-${datePart}.json`;
+    return { jsonStr, fileName };
+}
+
+function canShareBackupFiles() {
+    try {
+        if (typeof navigator === 'undefined' || typeof navigator.share !== 'function' || typeof File !== 'function') return false;
+        if (typeof navigator.canShare === 'function') {
+            return navigator.canShare({ files: [new File(['{}'], 'test.json', { type: 'application/json' })] });
+        }
+        return true;
+    } catch (e) {
+        return false;
+    }
+}
+
+function openBackupDirDB() {
+    return new Promise((resolve, reject) => {
+        if (typeof indexedDB === 'undefined') { resolve(null); return; }
+        const req = indexedDB.open('respawnBackupFS', 1);
+        req.onupgradeneeded = () => {
+            const db = req.result;
+            if (!db.objectStoreNames.contains('handles')) db.createObjectStore('handles');
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => resolve(null);
+    });
+}
+
+async function getSavedBackupDirHandle() {
+    if (cachedBackupDirHandle) return cachedBackupDirHandle;
+    try {
+        const db = await openBackupDirDB();
+        if (!db) return null;
+        return await new Promise(resolve => {
+            const tx = db.transaction('handles', 'readonly');
+            const store = tx.objectStore('handles');
+            const req = store.get('backupDir');
+            req.onsuccess = () => {
+                cachedBackupDirHandle = req.result || null;
+                resolve(cachedBackupDirHandle);
+            };
+            req.onerror = () => resolve(null);
+        });
+    } catch (e) {
+        return null;
+    }
+}
+
+async function saveBackupDirHandle(handle) {
+    cachedBackupDirHandle = handle || null;
+    try {
+        const db = await openBackupDirDB();
+        if (!db) return;
+        await new Promise(resolve => {
+            const tx = db.transaction('handles', 'readwrite');
+            const store = tx.objectStore('handles');
+            if (handle) store.put(handle, 'backupDir');
+            else store.delete('backupDir');
+            tx.oncomplete = () => resolve();
+            tx.onerror = () => resolve();
+        });
+    } catch (e) {}
+}
+
+function refreshExportCustomUI() {
+    const dirBar = document.getElementById('export-dir-bar');
+    const dirLabel = document.getElementById('export-dir-label');
+    const customBtn = document.getElementById('export-btn-custom');
+    const hintEl = document.getElementById('export-custom-hint');
+    if (!customBtn) return;
+
+    const hasDirPicker = (typeof window.showDirectoryPicker === 'function');
+    const hasSavePicker = (typeof window.showSaveFilePicker === 'function');
+    const hasFileShare = canShareBackupFiles();
+
+    if (hasDirPicker) {
+        if (dirBar) dirBar.style.display = 'flex';
+        if (cachedBackupDirHandle && cachedBackupDirHandle.name) {
+            if (dirLabel) dirLabel.innerText = `📁 Папка: «${cachedBackupDirHandle.name}»`;
+            customBtn.innerText = `📂 Сохранить в «${cachedBackupDirHandle.name}»`;
+        } else {
+            if (dirLabel) dirLabel.innerText = '📁 Папка не выбрана';
+            customBtn.innerText = '📂 Выбрать папку и сохранить (.json)';
+        }
+        customBtn.style.display = 'block';
+        if (hintEl) {
+            hintEl.innerText = 'Выбранная папка запоминается — в следующий раз бэкап сохранится в неё в 1 нажатие.';
+            hintEl.style.display = 'block';
+        }
+    } else if (hasSavePicker) {
+        if (dirBar) dirBar.style.display = 'none';
+        customBtn.innerText = '📂 Выбрать папку для сохранения (.json)';
+        customBtn.style.display = 'block';
+        if (hintEl) {
+            hintEl.innerText = 'Откроет системное окно «Сохранить как», чтобы выбрать нужную папку.';
+            hintEl.style.display = 'block';
+        }
+    } else if (hasFileShare) {
+        if (dirBar) dirBar.style.display = 'none';
+        customBtn.innerText = '📲 Сохранить в Файлы / Поделиться (.json)';
+        customBtn.style.display = 'block';
+        if (hintEl) {
+            hintEl.innerText = 'Откроет системное меню телефона: выберите «Файлы» / Проводник / Google Диск, чтобы сохранить прямо в нужную папку вместо «Загрузок».';
+            hintEl.style.display = 'block';
+        }
+    } else {
+        if (dirBar) dirBar.style.display = 'none';
+        customBtn.style.display = 'none';
+        if (hintEl) hintEl.style.display = 'none';
+    }
+}
+
 function openExportModal() {
     const data = buildExportPayload();
     document.getElementById('export-textarea').value = JSON.stringify(data);
+    refreshExportCustomUI();
+    if (typeof window.showDirectoryPicker === 'function') {
+        getSavedBackupDirHandle().then(() => refreshExportCustomUI());
+    }
     document.getElementById('export-modal').style.display = 'flex';
 }
 
@@ -3700,10 +3848,7 @@ function copyExportData() {
 
 function downloadExportFile() {
     try {
-        const ta = document.getElementById('export-textarea');
-        const jsonStr = (ta && ta.value) ? ta.value : JSON.stringify(buildExportPayload(), null, 2);
-        const datePart = getLocalDateString(new Date());
-        const fileName = `respawn-backup-v${APP_VERSION}-${datePart}.json`;
+        const { jsonStr, fileName } = getExportFilePayload();
         const blob = new Blob([jsonStr], { type: 'application/json;charset=utf-8' });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
@@ -3715,9 +3860,100 @@ function downloadExportFile() {
         a.remove();
         setTimeout(() => { try { URL.revokeObjectURL(url); } catch(e) {} }, 1500);
         closeExportModal();
-        showAppNotification('Успех', `Файл ${fileName} сохранён!`, '#f8b500');
+        showAppNotification('Успех', `Файл ${fileName} сохранён в «Загрузки»!`, '#f8b500');
     } catch (e) {
         showAppNotification('Ошибка', 'Не удалось сохранить файл. Используйте копирование кода.', '#ff4444');
+    }
+}
+
+async function writeBackupIntoDirHandle(dirHandle) {
+    const { jsonStr, fileName } = getExportFilePayload();
+    if (typeof dirHandle.queryPermission === 'function') {
+        let perm = await dirHandle.queryPermission({ mode: 'readwrite' });
+        if (perm !== 'granted' && typeof dirHandle.requestPermission === 'function') {
+            perm = await dirHandle.requestPermission({ mode: 'readwrite' });
+        }
+        if (perm !== 'granted') throw new Error('PermissionDenied');
+    }
+    const fileHandle = await dirHandle.getFileHandle(fileName, { create: true });
+    const writable = await fileHandle.createWritable();
+    await writable.write(jsonStr);
+    await writable.close();
+    return fileName;
+}
+
+async function pickExportBackupFolder(saveAfterPick = false) {
+    if (typeof window.showDirectoryPicker !== 'function') return;
+    try {
+        const dirHandle = await window.showDirectoryPicker({ mode: 'readwrite' });
+        if (!dirHandle) return;
+        await saveBackupDirHandle(dirHandle);
+        refreshExportCustomUI();
+        if (saveAfterPick) {
+            const fileName = await writeBackupIntoDirHandle(dirHandle);
+            closeExportModal();
+            showAppNotification('Бэкап сохранён', `Файл ${fileName} записан в папку «${dirHandle.name}»!`, '#10b981');
+        } else {
+            showAppNotification('Папка выбрана', `Теперь бэкапы можно сохранять в «${dirHandle.name}».`, '#10b981');
+        }
+    } catch (e) {
+        if (e && e.name === 'AbortError') return;
+        showAppNotification('Нет доступа к папке', 'Браузер ограничил доступ. Попробуйте системное сохранение или «Загрузки».', '#f8b500');
+    }
+}
+
+async function saveExportCustomLocation() {
+    try {
+        const { jsonStr, fileName } = getExportFilePayload();
+
+        if (cachedBackupDirHandle && typeof window.showDirectoryPicker === 'function') {
+            try {
+                const savedName = await writeBackupIntoDirHandle(cachedBackupDirHandle);
+                closeExportModal();
+                showAppNotification('Бэкап сохранён', `Файл ${savedName} записан в «${cachedBackupDirHandle.name}»!`, '#10b981');
+                return;
+            } catch (dirErr) {
+                if (dirErr && dirErr.name === 'AbortError') return;
+                await saveBackupDirHandle(null);
+                refreshExportCustomUI();
+            }
+        }
+
+        if (typeof window.showDirectoryPicker === 'function') {
+            await pickExportBackupFolder(true);
+            return;
+        }
+
+        if (typeof window.showSaveFilePicker === 'function') {
+            const handle = await window.showSaveFilePicker({
+                suggestedName: fileName,
+                types: [{ description: 'Бэкап THE RESPAWN (.json)', accept: { 'application/json': ['.json'] } }]
+            });
+            const writable = await handle.createWritable();
+            await writable.write(jsonStr);
+            await writable.close();
+            closeExportModal();
+            showAppNotification('Успех', `Файл ${handle.name || fileName} сохранён!`, '#10b981');
+            return;
+        }
+
+        if (canShareBackupFiles()) {
+            const file = new File([jsonStr], fileName, { type: 'application/json' });
+            await navigator.share({
+                files: [file],
+                title: 'Бэкап THE RESPAWN',
+                text: `Резервная копия прогресса (${fileName})`
+            });
+            closeExportModal();
+            showAppNotification('Готово', `Бэкап ${fileName} передан в выбранное место!`, '#10b981');
+            return;
+        }
+
+        downloadExportFile();
+    } catch (e) {
+        if (e && e.name === 'AbortError') return;
+        showAppNotification('Не удалось сохранить напрямую', 'Сохраняем файл стандартным способом в «Загрузки».', '#f8b500');
+        downloadExportFile();
     }
 }
 
@@ -9428,7 +9664,7 @@ function updatePhaseBannerUI() {
 function updateCrisisButtonUI() {
     const btn = document.getElementById('btn-crisis-toggle');
     if (!btn) return;
-    if (!userProfile || !userProfile.startDate) {
+    if (isClaiming || !userProfile || !userProfile.startDate) {
         btn.style.display = 'none';
         return;
     }
@@ -12765,7 +13001,11 @@ async function startFullRecalc() {
     playSound('recalc'); vibrate(100);
     const snapshot = { stats: JSON.parse(JSON.stringify(stats)), userProfile: JSON.parse(JSON.stringify(userProfile)), calendarData: JSON.parse(JSON.stringify(calendarData)), calendarNotes: JSON.parse(JSON.stringify(calendarNotes)), calendarMoods: JSON.parse(JSON.stringify(calendarMoods)), calendarDifficulty: JSON.parse(JSON.stringify(calendarDifficulty)), relapseDetails: JSON.parse(JSON.stringify(relapseDetails)), logs: JSON.parse(JSON.stringify(logs)) };
     localStorage.setItem('trackerSnapshotBeforeRecalc', JSON.stringify(snapshot));
-    isClaiming = true; isRecalcPending = false; updateClaimTimer(); recalcSkipRequested = trackerSettings.recalcAnimation === false;
+    isClaiming = true; isRecalcPending = false; recalcSkipRequested = trackerSettings.recalcAnimation === false;
+    const btnRelapse = document.getElementById('btn-relapse'); if (btnRelapse) btnRelapse.style.display = 'none';
+    const btnRelapseRecalc = document.getElementById('btn-relapse-recalc'); if (btnRelapseRecalc) btnRelapseRecalc.style.display = 'none';
+    const btnCrisis = document.getElementById('btn-crisis-toggle'); if (btnCrisis) btnCrisis.style.display = 'none';
+    const timerTextRecalc = document.getElementById('claim-timer'); if (timerTextRecalc) { timerTextRecalc.innerText = '⏳ Выполняется перерасчёт базы...'; timerTextRecalc.style.color = '#4facfe'; }
     const btnSkip = document.getElementById('btn-skip-recalc'); if (btnSkip) { if (recalcSkipRequested) { btnSkip.style.display = 'none'; } else { btnSkip.style.display = 'block'; btnSkip.innerText = '⏭️ Пропустить анимацию'; } }
     _suppressLogSideEffects = true; logs = []; addLog('Запущен перерасчёт базы', '<span style="color:#4facfe">История очищена для корректного пересчёта.</span>', '<span style="color:#888">Подождите...</span>', 'recalc');
     stats = createZeroStats(); userProfile.totalXP = 0; userProfile.level = 1; userProfile.currentStreak = 0; userProfile.dailyStats = {};
@@ -12861,7 +13101,9 @@ async function startFullRecalc() {
         userProfile.cravingEpisodes = crisesList;
         flushSegment(); userProfile.bestStreak = Math.max(userProfile.bestStreak || 0, maxStreakInHistory); recalculateLevel(); userProfile.lastClaimedDate = getLocalDateTimeString(new Date()); isClaiming = false;
         if (btnSkip) btnSkip.style.display = 'none';
-        recalculateLevel(); updateRankUI(); updateAllStatsUI(); updateProfileUI(); updateClaimTimer(); _suppressLogSideEffects = false; renderLogs(); renderQuests(); invalidateStreakDayCache(); saveData(); checkAchievements();
+        if (btnRelapse) btnRelapse.style.display = '';
+        if (btnRelapseRecalc) btnRelapseRecalc.style.display = '';
+        recalculateLevel(); updateRankUI(); updateAllStatsUI(); updateProfileUI(); updateClaimTimer(); updateCrisisButtonUI(); _suppressLogSideEffects = false; renderLogs(); renderQuests(); invalidateStreakDayCache(); saveData(); checkAchievements();
         showAppNotification('Успех', 'Перерасчёт базы завершён!', '#4facfe'); playSound('claim'); vibrate(100);
     }
 }
@@ -12872,7 +13114,8 @@ async function claimReward() {
     const start = new Date(userProfile.startDate); const today = new Date(); let lastClaimed = userProfile.lastClaimedDate ? new Date(userProfile.lastClaimedDate) : start;
     let unclaimedDays = Math.floor((today - lastClaimed) / (1000 * 60 * 60 * 24)); if (isNaN(unclaimedDays) || unclaimedDays <= 0) return;
     playSound('claim'); vibrate(50);
-    isClaiming = true; btnClaim.disabled = true; const btnRelapse = document.getElementById('btn-relapse'); btnRelapse.disabled = true; 
+    isClaiming = true; btnClaim.disabled = true; const btnRelapse = document.getElementById('btn-relapse'); if (btnRelapse) { btnRelapse.disabled = true; btnRelapse.style.display = 'none'; }
+    const btnCrisisClaim = document.getElementById('btn-crisis-toggle'); if (btnCrisisClaim) btnCrisisClaim.style.display = 'none';
     document.getElementById('claim-btn-wrapper').classList.remove('ready'); document.getElementById('claim-timer').innerText = 'Начисление наград...'; document.getElementById('claim-timer').classList.remove('ready');
     _suppressLogSideEffects = true;
     try {
@@ -12915,7 +13158,7 @@ async function claimReward() {
         }
         flushSegment(); userProfile.bestStreak = Math.max(userProfile.bestStreak || 0, userProfile.currentStreak); userProfile.totalClaims = (userProfile.totalClaims || 0) + 1; lastClaimed.setDate(lastClaimed.getDate() + unclaimedDays); userProfile.lastClaimedDate = getLocalDateTimeString(lastClaimed);
         invalidateStreakDayCache(); renderCalendarNotes(); renderCalendar(); checkAchievements();
-    } catch (e) { console.error("Ошибка при начислении:", e); } finally { _suppressLogSideEffects = false; renderLogs(); renderQuests(); if (typeof updatePhaseBannerUI === 'function') updatePhaseBannerUI(); isClaiming = false; const btnR = document.getElementById('btn-relapse'); if (btnR) btnR.disabled = false; updateClaimTimer(); saveData(); }
+    } catch (e) { console.error("Ошибка при начислении:", e); } finally { _suppressLogSideEffects = false; renderLogs(); renderQuests(); if (typeof updatePhaseBannerUI === 'function') updatePhaseBannerUI(); isClaiming = false; const btnR = document.getElementById('btn-relapse'); if (btnR) { btnR.disabled = false; btnR.style.display = ''; } updateClaimTimer(); updateCrisisButtonUI(); saveData(); }
 }
 
 function openStartDateModal() { if (isClaiming) return; playSound('click'); let dateStr, timeStr; if (userProfile.startDate) { [dateStr, timeStr] = userProfile.startDate.split('T'); } else { const now = new Date(); const offset = now.getTimezoneOffset() * 60000; const isoStr = new Date(now.getTime() - offset).toISOString(); dateStr = isoStr.split('T')[0]; timeStr = isoStr.slice(11, 16); } const [hh, mm] = timeStr.split(':'); const daysInput = document.getElementById('days-ago-input'); if (daysInput) daysInput.value = ''; document.getElementById('start-date-picker').value = dateStr; document.getElementById('start-hour-picker').value = hh; document.getElementById('start-minute-picker').value = mm; document.getElementById('start-date-modal').style.display = 'flex'; }
@@ -12985,7 +13228,7 @@ function updateClaimTimer() {
     else { if(btn) { btn.innerText = 'Ждём 24 часа...'; btn.classList.remove('active'); btn.disabled = true; } if(wrapper) wrapper.classList.remove('ready'); let percent = (unclaimedMs / (1000 * 60 * 60 * 24)) * 100; if(progress) progress.style.width = Math.max(0, Math.min(100, percent)) + '%'; let remainingMs = (1000 * 60 * 60 * 24) - unclaimedMs; let hours = Math.floor(remainingMs / (1000 * 60 * 60)); let minutes = Math.floor((remainingMs % (1000 * 60 * 60)) / (1000 * 60)); let seconds = Math.floor((remainingMs % (1000 * 60)) / 1000); if(timerText) { timerText.innerText = `⏳ ${String(hours).padStart(2,'0')}:${String(minutes).padStart(2,'0')}:${String(seconds).padStart(2,'0')}`; timerText.classList.remove('ready'); } }
 }
 
-function syncStartDateInputs() { const btn = document.getElementById('btn-start-date'); if (!btn) return; if (userProfile.startDate) btn.innerText = 'Изменить дату и время начала'; else btn.innerText = 'Установить дату и время начала'; }
+function syncStartDateInputs() { const btn = document.getElementById('btn-start-date'); if (!btn) return; if (userProfile.startDate) btn.innerText = 'Изменить дату начала учёта'; else btn.innerText = 'Выбрать дату начала учёта'; }
 function toggleLogHeight() { playSound('click'); const panel = document.getElementById('log-panel'); const btn = document.getElementById('toggle-log-btn'); if(!panel || !btn) return; panel.classList.toggle('expanded'); btn.innerText = panel.classList.contains('expanded') ? '▲' : '▼'; }
 
 function switchTab(tabName) {
