@@ -1892,34 +1892,54 @@
             line-height: 1.1;
         }
         .cal-display-accordion {
-            margin-bottom: 14px;
+            width: 100%;
+            box-sizing: border-box;
+            margin-top: 2px;
+            margin-bottom: 12px;
             background-color: #202020;
-            border: 1px solid #333;
+            border: 1px solid #f8b500;
             border-radius: 10px;
+            text-align: left;
+            overflow: hidden;
         }
         .cal-display-accordion .accordion-header {
             padding: 10px 14px;
+            text-align: left;
+            background: linear-gradient(135deg, #ffd166 0%, #f8b500 55%, #e69c00 100%);
+            color: #111;
+        }
+        .cal-display-accordion .accordion-header:hover,
+        .cal-display-accordion .accordion-header.active {
+            background: linear-gradient(135deg, #ffe08a 0%, #ffbe1a 55%, #f0a500 100%);
         }
         .cal-display-accordion .accordion-header h3 {
             font-size: 13px;
-            color: #e5e5e5;
+            color: #111;
+            text-align: left;
+        }
+        .cal-display-accordion .accordion-arrow {
+            border-top-color: #111;
         }
         .cal-display-accordion .accordion-content {
             padding: 0 12px;
+            text-align: left;
+            background-color: #202020;
         }
         .cal-display-accordion .accordion-content.active {
-            padding-top: 8px;
+            padding-top: 10px;
             padding-bottom: 12px;
         }
         .cal-display-modes-row {
             display: flex;
-            justify-content: center;
+            justify-content: flex-start;
+            align-items: flex-start;
             gap: 8px;
             flex-wrap: wrap;
         }
         .cal-display-modes-row .chart-period-btn {
             font-size: 11px;
             padding: 6px 11px;
+            text-align: left;
         }
         .changelog-ver-block { background: #232323; border: 1px solid #383838; border-left: 4px solid #f8b500; border-radius: 10px; padding: 12px 14px; margin-bottom: 12px; }
         .changelog-ver-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-weight: bold; color: #fff; font-size: 14px; }
@@ -1978,7 +1998,7 @@
         <!-- БРЕНДИНГ ПРИЛОЖЕНИЯ -->
         <div class="app-branding">
             <h1 class="app-title">
-                <span class="accent-bracket">[</span> THE RESPAWN <span class="accent-bracket">]</span><button type="button" class="app-version-tag" id="app-version-tag" onclick="openChangelogModal()" title="Что нового в обновлении">v500</button>
+                <span class="accent-bracket">[</span> THE RESPAWN <span class="accent-bracket">]</span><button type="button" class="app-version-tag" id="app-version-tag" onclick="openChangelogModal()" title="Что нового в обновлении">v506</button>
             </h1>
             <div class="app-subtitle">Трекер Восстановления</div>
         </div>
@@ -2457,20 +2477,6 @@
         <button class="cal-nav-btn" onclick="changeMonth(1)">▶</button>
     </div>
 
-    <div class="settings-accordion cal-display-accordion">
-        <div class="accordion-header" data-section="calendarDisplayMode" onclick="toggleAccordion(this)">
-            <h3>🎛️ Режим отображения</h3>
-            <span class="accordion-arrow"></span>
-        </div>
-        <div class="accordion-content">
-            <div class="cal-display-modes-row">
-                <button type="button" class="chart-period-btn" id="cal-mode-diff-btn" onclick="toggleCalendarModeDifficulty()">🎨 Сложность дня: ВКЛ</button>
-                <button type="button" class="chart-period-btn" id="cal-mode-crisis-btn" onclick="toggleCalendarModeCrises()">⚡ Показывать ломки: ВЫКЛ</button>
-                <button type="button" class="chart-period-btn" id="cal-mode-relapse-btn" onclick="toggleCalendarModeRelapses()">💥 Показывать срывы: ВКЛ</button>
-            </div>
-        </div>
-    </div>
-
     <div class="calendar-grid" id="calendar-grid">
         <div class="cal-day-header">Пн</div>
         <div class="cal-day-header">Вт</div>
@@ -2481,9 +2487,23 @@
         <div class="cal-day-header">Вс</div>
     </div>
 
+    <div class="settings-accordion cal-display-accordion">
+        <div class="accordion-header" data-section="calendarDisplayMode" onclick="toggleAccordion(this)">
+            <h3>🎛️ Режим отображения</h3>
+            <span class="accordion-arrow"></span>
+        </div>
+        <div class="accordion-content">
+            <div class="cal-display-modes-row">
+                <button type="button" class="chart-period-btn active" id="cal-mode-all-btn" onclick="setCalendarFilter('all')">📅 Все дни: ВКЛ</button>
+                <button type="button" class="chart-period-btn" id="cal-mode-notes-btn" onclick="toggleCalendarNotesFilter()">📝 С заметками: ВЫКЛ</button>
+                <button type="button" class="chart-period-btn" id="cal-mode-diff-btn" onclick="toggleCalendarModeDifficulty()">🎨 Сложность дня: ВКЛ</button>
+                <button type="button" class="chart-period-btn" id="cal-mode-crisis-btn" onclick="toggleCalendarModeCrises()">⚡ Показывать ломки: ВЫКЛ</button>
+                <button type="button" class="chart-period-btn" id="cal-mode-relapse-btn" onclick="toggleCalendarModeRelapses()">💥 Показывать срывы: ВКЛ</button>
+            </div>
+        </div>
+    </div>
+
     <div class="calendar-filters">
-        <button class="filter-btn active" id="filter-all" onclick="setCalendarFilter('all')">Все дни</button>
-        <button class="filter-btn" id="filter-notes" onclick="setCalendarFilter('notes')">С заметками</button>
         <input type="text" id="calendar-search" class="search-input" placeholder="🔍 Поиск по всем месяцам..." oninput="setCalendarSearch(this.value)">
     </div>
 
@@ -2540,8 +2560,8 @@
 
                 <b style="color:#fff;">🎨 Настройки отображения:</b><br>
                 • <b>Сложность (ВКЛ):</b> Закрашивает дни цветами твоей оценки сложности. <i>(Чтобы увидеть номер дня, наведи или кликни).</i><br>
-                • <b>Срывы (ВКЛ):</b> Режим «Сапер». В днях со срывами вместо порядкового номера показывается <b>количество срывов</b> за этот день.<br>
-                • <b>Ломки (ВКЛ):</b> Закрашивает клетки в процентном соотношении от длительности и силы ломки за сутки (1–3 🟢, 4–7 🟡, 8–10 🔴).
+                • <b>Срывы (ВКЛ):</b> Выделяет дни со срывами красным цветом и показывает <b>количество срывов</b> вместо порядкового номера.<br>
+                • <b>Ломки (ВКЛ):</b> Закрашивает клетки в процентном соотношении от длительности и силы ломки за сутки (1–3 🟢, 4–7 🟡, 8–10 🔴). При совместном включении со сложностью на днях с ломками показываются только цвета ломки.
             </div>
         </div>
         
@@ -2553,10 +2573,18 @@
         </div>
 
         <!-- Режимы отображения -->
-        <div style="display: flex; justify-content: center; gap: 10px; margin-bottom: 15px; flex-wrap: wrap;">
-            <button class="chart-period-btn" id="heatmap-diff-btn" onclick="toggleHeatmapDifficulty()" style="font-size: 11px; padding: 6px 12px;">🎨 Сложность: ВКЛ</button>
-            <button class="chart-period-btn" id="heatmap-relapse-btn" onclick="toggleHeatmapRelapseCount()" style="font-size: 11px; padding: 6px 12px;">💥 Срывы: ВЫКЛ</button>
-            <button class="chart-period-btn" id="heatmap-crisis-btn" onclick="toggleHeatmapCrises()" style="font-size: 11px; padding: 6px 12px;">⚡ Ломки: ВЫКЛ</button>
+        <div class="settings-accordion cal-display-accordion" style="margin-bottom: 14px;">
+            <div class="accordion-header" data-section="heatmapDisplayMode" onclick="toggleAccordion(this)">
+                <h3>🎛️ Режим отображения</h3>
+                <span class="accordion-arrow"></span>
+            </div>
+            <div class="accordion-content">
+                <div class="cal-display-modes-row">
+                    <button type="button" class="chart-period-btn" id="heatmap-diff-btn" onclick="toggleHeatmapDifficulty()">🎨 Сложность: ВКЛ</button>
+                    <button type="button" class="chart-period-btn" id="heatmap-relapse-btn" onclick="toggleHeatmapRelapseCount()">💥 Срывы: ВЫКЛ</button>
+                    <button type="button" class="chart-period-btn" id="heatmap-crisis-btn" onclick="toggleHeatmapCrises()">⚡ Ломки: ВЫКЛ</button>
+                </div>
+            </div>
         </div>
 
         <div class="heatmap-container">
@@ -2928,11 +2956,6 @@
             </div>
             
             <div class="toggle-row" style="margin-top: 15px; border-top: 1px solid #333; padding-top: 15px;">
-                <label>Показывать сложность на квадратиках</label>
-                <label class="switch"><input type="checkbox" id="cal-show-difficulty-toggle" checked onchange="toggleCalendarDifficulty(this.checked)"><span class="slider"></span></label>
-            </div>
-            
-            <div class="toggle-row" style="margin-top: 15px; border-top: 1px solid #333; padding-top: 15px;">
                 <label>Режим эмоций (Свои)</label>
                 <label class="switch"><input type="checkbox" id="emoji-mode-toggle" onchange="toggleEmojiMode(this.checked)"><span class="slider"></span></label>
             </div>
@@ -3152,19 +3175,9 @@
         <h2 class="modal-title" style="color: #10b981;">⚡ Активная фаза ломки</h2>
         <div class="crisis-preview-box" id="crisis-end-summary" style="border-color: rgba(248,181,0,0.35);"></div>
 
-        <label style="display: block; margin-bottom: 5px;">Завершить ломку (дата и время, когда отступила):</label>
-        <div class="time-input-row" style="flex-direction: column; gap: 6px; align-items: stretch;">
-            <input type="date" id="crisis-end-date" oninput="updateCrisisEndPreview()">
-            <input type="time" id="crisis-end-time" oninput="updateCrisisEndPreview()">
-        </div>
+        <div id="crisis-end-timeline"></div>
 
-        <div class="crisis-preview-box" id="crisis-end-preview" style="border-color: rgba(16,185,129,0.4);"></div>
-
-        <div style="display: flex; gap: 10px;">
-            <button type="button" class="action-btn" style="background-color: #333; color: #fff; border: 1px solid #555;" onclick="closeCrisisEndModal(event)">Закрыть</button>
-            <button type="button" class="action-btn" style="background: linear-gradient(135deg, #10b981, #059669); color: #fff;" onclick="confirmCrisisEnd()">✅ Ломка отступила</button>
-        </div>
-        <div style="margin-top: 10px;">
+        <div style="margin-top: 12px;">
             <button type="button" class="action-btn" id="btn-crisis-edit-start-toggle" style="width: 100%; background: linear-gradient(135deg, #f8b500, #d97706); color: #111; border: none; font-weight: bold;" onclick="toggleActiveCrisisStartEdit()">📅 Изменить дату начала ломки</button>
         </div>
         <div id="crisis-start-edit-panel" class="crisis-live-edit-box" style="display: none; margin-top: 10px; margin-bottom: 0; border-color: rgba(79,172,254,0.38); background: rgba(79,172,254,0.06);">
@@ -3190,7 +3203,28 @@
             <button type="button" class="action-btn" id="btn-crisis-edit-intensity-toggle" style="width: 100%; background: linear-gradient(135deg, #8b5cf6, #6d28d9); color: #fff; border: none; font-weight: bold;" onclick="openCrisisLiveIntensityModal()">🎛️ Изменить силу ломки</button>
         </div>
 
-        <div id="crisis-end-timeline"></div>
+        <div style="display: flex; gap: 10px; margin-top: 12px;">
+            <button type="button" class="action-btn" style="background-color: #333; color: #fff; border: 1px solid #555;" onclick="closeCrisisEndModal(event)">Закрыть</button>
+            <button type="button" class="action-btn" id="btn-crisis-finish-open" style="background: linear-gradient(135deg, #10b981, #059669); color: #fff;" onclick="openCrisisFinishModal()">✅ Завершить ломку</button>
+        </div>
+    </div>
+</div>
+
+<!-- Модалка подтверждения завершения активной ломки -->
+<div id="crisis-finish-confirm-modal" class="modal-overlay" style="display: none; z-index: 2300;" onclick="closeCrisisFinishModal(event)">
+    <div class="modal-content" onclick="event.stopPropagation()" style="max-width: 400px;">
+        <button class="modal-close" onclick="closeCrisisFinishModal(event)">×</button>
+        <h2 class="modal-title" style="color: #10b981;">✅ Завершить ломку</h2>
+        <label style="display: block; margin-bottom: 5px;">Завершить ломку (дата и время, когда отступила):</label>
+        <div class="time-input-row" style="flex-direction: column; gap: 6px; align-items: stretch;">
+            <input type="date" id="crisis-end-date" oninput="updateCrisisEndPreview()">
+            <input type="time" id="crisis-end-time" oninput="updateCrisisEndPreview()">
+        </div>
+        <div class="crisis-preview-box" id="crisis-end-preview" style="border-color: rgba(16,185,129,0.4);"></div>
+        <div style="display: flex; gap: 10px; margin-top: 10px;">
+            <button type="button" class="action-btn" style="background-color: #333; color: #fff; border: 1px solid #555;" onclick="closeCrisisFinishModal(event)">Отмена</button>
+            <button type="button" class="action-btn" style="background: linear-gradient(135deg, #10b981, #059669); color: #fff; border: none; font-weight: bold;" onclick="confirmCrisisEnd()">✅ Ломка отступила</button>
+        </div>
     </div>
 </div>
 
@@ -3465,22 +3499,78 @@
         <h2 class="modal-title" style="color: #ffd166;">✨ История обновлений</h2>
         <div class="changelog-ver-block">
             <div class="changelog-ver-head">
-                <span>Версия v500</span>
+                <span>Версия v506</span>
                 <span class="changelog-ver-badge">Актуальная</span>
             </div>
             <ul class="changelog-list">
-                <li><b>Режим отображения в календаре:</b> добавлен компактный аккордеон «Режим отображения» с тремя кнопками (Сложность дня, Показывать ломки, Показывать срывы). При включённых ломках клетки календаря закрашиваются по часам суток (00:00–24:00) в цвета силы волны (зелёный 1–3, жёлтый 4–7, красный 8–10).</li>
-                <li><b>Мини-квадраты дней в окне ломки:</b> на шкале силы ломки добавлен блок упрощённых квадратов по дням (1 день — 1 квадрат, 3 дня — 3, максимум 10 последних дней), наглядно показывающий долю часов разной силы в каждые сутки.</li>
-                <li><b>Ломки на карте периодов в статистике:</b> к кнопкам «Сложность» и «Срывы» добавлена третья кнопка «Ломки: ВКЛ/ВЫКЛ» с такой же суточной раскраской клеток.</li>
+                <li><b>Восстановлен архив обновлений:</b> возвращены все пропавшие записи версий (v495–v502), история изменений теперь идёт полностью подряд без пропусков.</li>
             </ul>
         </div>
         <div class="changelog-ver-block" style="border-left-color: #4facfe; opacity: 0.9;">
             <div class="changelog-ver-head">
-                <span>Версия v499</span>
+                <span>Версия v505</span>
                 <span class="changelog-ver-badge" style="color:#9cd2ff; background:rgba(79,172,254,0.14); border-color:rgba(79,172,254,0.35);">Предыдущая</span>
             </div>
             <ul class="changelog-list">
-                <li><b>Стартовая сила в изменении начала ломки:</b> в блок «Изменить дату начала ломки» добавлен ползунок стартовой силы (1–10) — теперь можно исправить не только дату и время старта, но и значение самого первого периода на шкале внизу (с пересчётом стартового скачка тревоги и тяги).</li>
+                <li><b>Очистка настроек:</b> из вкладки «Настройки» убран дублирующий переключатель «Показывать сложность на квадратиках» — теперь отображение сложности на календаре управляется прямо в аккордеоне «Режим отображения».</li>
+            </ul>
+        </div>
+        <div class="changelog-ver-block" style="border-left-color: #888; opacity: 0.8;">
+            <div class="changelog-ver-head">
+                <span>Версия v504</span>
+                <span class="changelog-ver-badge" style="color:#bbb; background:rgba(255,255,255,0.08); border-color:rgba(255,255,255,0.2);">Архив</span>
+            </div>
+            <ul class="changelog-list">
+                <li><b>Разгружено окно активной ломки:</b> таблица со шкалой силы и квадратами дней поднята наверх, а ввод даты/времени завершения и расчёт награды вынесены в отдельное окно при нажатии на кнопку «Завершить ломку» внизу.</li>
+            </ul>
+        </div>
+        <div class="changelog-ver-block" style="border-left-color: #888; opacity: 0.8;">
+            <div class="changelog-ver-head">
+                <span>Версия v503</span>
+                <span class="changelog-ver-badge" style="color:#bbb; background:rgba(255,255,255,0.08); border-color:rgba(255,255,255,0.2);">Архив</span>
+            </div>
+            <ul class="changelog-list">
+                <li><b>Значки ломки на календаре:</b> иконки ⚠️ на днях больше не отображаются, если кнопка «Показывать ломки» выключена.</li>
+                <li><b>«Режим отображения» в статистике:</b> 3 кнопки режимов карты периодов перенесены в такой же жёлтый аккордеон, как в календаре.</li>
+                <li><b>Приоритет ломок над сложностью и скрытие срывов:</b> на карте периодов при одновременном включении ломок и сложности в дни с ломкой показываются только цвета самой ломки, а при выключении показа срывов красная заливка полностью убирается (клетки остаются чёрными/чистыми).</li>
+            </ul>
+        </div>
+        <div class="changelog-ver-block" style="border-left-color: #888; opacity: 0.8;">
+            <div class="changelog-ver-head">
+                <span>Версия v502</span>
+                <span class="changelog-ver-badge" style="color:#bbb; background:rgba(255,255,255,0.08); border-color:rgba(255,255,255,0.2);">Архив</span>
+            </div>
+            <ul class="changelog-list">
+                <li><b>Жёлтая заливка кнопки «Режим отображения»:</b> заголовок аккордеона под календарём получил заметную жёлтую градиентную заливку с тёмным текстом и стрелкой.</li>
+            </ul>
+        </div>
+        <div class="changelog-ver-block" style="border-left-color: #888; opacity: 0.8;">
+            <div class="changelog-ver-head">
+                <span>Версия v501</span>
+                <span class="changelog-ver-badge" style="color:#bbb; background:rgba(255,255,255,0.08); border-color:rgba(255,255,255,0.2);">Архив</span>
+            </div>
+            <ul class="changelog-list">
+                <li><b>Перенос «Режима отображения» под календарь:</b> аккордеон настроек вида перемещён вниз под сетку календаря, а фильтры «Все дни» и «С заметками» перенесены внутрь первыми двумя кнопками в формате ВКЛ/ВЫКЛ с выравниванием по левому краю.</li>
+            </ul>
+        </div>
+        <div class="changelog-ver-block" style="border-left-color: #888; opacity: 0.8;">
+            <div class="changelog-ver-head">
+                <span>Версия v500</span>
+                <span class="changelog-ver-badge" style="color:#bbb; background:rgba(255,255,255,0.08); border-color:rgba(255,255,255,0.2);">Архив</span>
+            </div>
+            <ul class="changelog-list">
+                <li><b>Почасовая раскраска ломок в % за сутки:</b> клетки календаря и карты периодов в статистике закрашиваются по времени (00:00–24:00) цветами силы ломки (🟢 1–3, 🟡 4–7, 🔴 8–10) без полоски снизу.</li>
+                <li><b>Квадраты по дням в окне ломки:</b> в таблицу шкалы силы добавлена мини-сетка дней (до 10 последних дней) с почасовой раскраской каждого дня.</li>
+                <li><b>Панель «Режим отображения» и кнопка «⚡ Ломки»:</b> добавлен аккордеон переключателей ВКЛ/ВЫКЛ в календаре («Сложность дня», «Показывать ломки», «Показывать срывы») и 3-я кнопка «⚡ Ломки» в карте периодов статистики.</li>
+            </ul>
+        </div>
+        <div class="changelog-ver-block" style="border-left-color: #888; opacity: 0.8;">
+            <div class="changelog-ver-head">
+                <span>Версия v499</span>
+                <span class="changelog-ver-badge" style="color:#bbb; background:rgba(255,255,255,0.08); border-color:rgba(255,255,255,0.2);">Архив</span>
+            </div>
+            <ul class="changelog-list">
+                <li><b>Изменение стартовой силы ломки:</b> в панель «Изменить дату начала ломки» добавлен ползунок стартовой силы (1–10), позволяющий редактировать самый первый блок (старт) на шкале времени.</li>
             </ul>
         </div>
         <div class="changelog-ver-block" style="border-left-color: #888; opacity: 0.8;">
@@ -3489,7 +3579,34 @@
                 <span class="changelog-ver-badge" style="color:#bbb; background:rgba(255,255,255,0.08); border-color:rgba(255,255,255,0.2);">Архив</span>
             </div>
             <ul class="changelog-list">
-                <li><b>Аддитивное сложение бонуса зоны силы:</b> прибавка за жёлтую (до +10%) и красную (до +25%) зоны теперь складывается с базой 1.00 вместе с коэффициентом длительности (максимум 2.00 + 0.25 = ×2.25 вместо ×2.50), чтобы на максимальной длительности бонус зоны давал ровно +25% к шкалам и XP, а не +50%.</li>
+                <li><b>Улучшение шкалы и редактирования периодов ломки:</b> доработано отображение отрезков разной силы (🟢/🟡/🔴), подпись средней интенсивности и мгновенное обновление шкалы после правок.</li>
+            </ul>
+        </div>
+        <div class="changelog-ver-block" style="border-left-color: #888; opacity: 0.8;">
+            <div class="changelog-ver-head">
+                <span>Версия v497</span>
+                <span class="changelog-ver-badge" style="color:#bbb; background:rgba(255,255,255,0.08); border-color:rgba(255,255,255,0.2);">Архив</span>
+            </div>
+            <ul class="changelog-list">
+                <li><b>Точный расчёт бонуса к шкалам (+25% к базе 1.00):</b> зональная надбавка (+10% / +25%) прибавляется к коэффициенту длительности (максимум ×2.25 вместо лишнего перемножения) и одинаково учитывается как для XP, так и для шкал характеристик.</li>
+            </ul>
+        </div>
+        <div class="changelog-ver-block" style="border-left-color: #888; opacity: 0.8;">
+            <div class="changelog-ver-head">
+                <span>Версия v496</span>
+                <span class="changelog-ver-badge" style="color:#bbb; background:rgba(255,255,255,0.08); border-color:rgba(255,255,255,0.2);">Архив</span>
+            </div>
+            <ul class="changelog-list">
+                <li><b>Зональный бонус и «🎯 Укрощение пика»:</b> введена доплата к множителю награды за долю времени в жёлтой (+10%) и красной (+25%) зонах, а также бонус +25 XP за снижение пиковой волны (8–10) до спокойного уровня (1–4).</li>
+            </ul>
+        </div>
+        <div class="changelog-ver-block" style="border-left-color: #888; opacity: 0.8;">
+            <div class="changelog-ver-head">
+                <span>Версия v495</span>
+                <span class="changelog-ver-badge" style="color:#bbb; background:rgba(255,255,255,0.08); border-color:rgba(255,255,255,0.2);">Архив</span>
+            </div>
+            <ul class="changelog-list">
+                <li><b>Отдельное окно изменения силы ломки:</b> управление текущей интенсивностью перенесено в отдельную модалку с сегментированным ползунком (1–10) и выбором времени начала новой силы.</li>
             </ul>
         </div>
         <div class="changelog-ver-block" style="border-left-color: #888; opacity: 0.8;">
@@ -3931,7 +4048,7 @@
 <div id="toast-container" class="toast-container"></div>
 
 <script>
-const APP_VERSION = '500';
+const APP_VERSION = '506';
 const MIN_CRISIS_REWARD_HOURS = 0.5;
 
 // =========================================================
@@ -3960,7 +4077,7 @@ let trackerSettings = {
     noteTitleBorderColor: '#444444', noteTitleBorderAlpha: 100, noteTitleBgColor: '#1e1e1e', noteTitleBgAlpha: 100, noteTitleAccentColor: '#f8b500',
     calendarShowDifficulty: true, calendarShowCrises: false, calendarShowRelapses: true, statsVisibility: { selfcontrol: true, anxiety: true, craving: true, pfk: true, energy: true, mindfulness: true, reward: true, clarity: true, motivation: true, esteem: true },
     statColors: { selfcontrol: '#00FF00', anxiety: '#ff416c', craving: '#ff7a33', pfk: '#4facfe', energy: '#FFFF00', mindfulness: '#10b981', reward: '#00FFFF', clarity: '#0000FF', motivation: '#ff6b35', esteem: '#FFA500' },
-    accordionState: { profile: true, appearance: false, scales: false, calendar: false, calendarDisplayMode: false, statsSettings: false, tooltips: false, data: false, notifications: false, feedback: false, donate: false, riskSettings: false, experimental: false },
+    accordionState: { profile: true, appearance: false, scales: false, calendar: false, calendarDisplayMode: false, heatmapDisplayMode: false, statsSettings: false, tooltips: false, data: false, notifications: false, feedback: false, donate: false, riskSettings: false, experimental: false },
     hideTimer: false, hideStreak: false, hideRank: false, hidePhase: false,
     hideTooltipsTracker: false, hideTooltipsGlossary: false, hideTooltipsCalendar: false, hideTooltipsHof: false, hideTooltipsStats: false,
     
@@ -11277,6 +11394,7 @@ function openCrisisEndModal() {
     }
     toggleActiveCrisisStartEdit(false, true);
     closeCrisisLiveIntensityModal(null, true);
+    closeCrisisFinishModal(null, true);
     updateCrisisLiveEditPreview();
     refreshCrisisEndModalHeader(active);
     updateCrisisEndPreview();
@@ -11284,9 +11402,30 @@ function openCrisisEndModal() {
     document.getElementById('crisis-end-modal').style.display = 'flex';
 }
 
-function closeCrisisEndModal(event) {
+function closeCrisisEndModal(event, silent = false) {
+    if (!silent) playSound('click');
+    const modal = document.getElementById('crisis-end-modal');
+    if (modal) modal.style.display = 'none';
+}
+
+function openCrisisFinishModal() {
+    const active = getActiveCrisisEpisode();
+    if (!active) return;
     playSound('click');
-    document.getElementById('crisis-end-modal').style.display = 'none';
+    const [dStr, tStr] = getLocalDateTimeString(new Date()).split('T');
+    const dEl = document.getElementById('crisis-end-date');
+    const tEl = document.getElementById('crisis-end-time');
+    if (dEl) dEl.value = dStr;
+    if (tEl) tEl.value = tStr;
+    updateCrisisEndPreview();
+    const modal = document.getElementById('crisis-finish-confirm-modal');
+    if (modal) modal.style.display = 'flex';
+}
+
+function closeCrisisFinishModal(event, silent = false) {
+    if (!silent) playSound('click');
+    const modal = document.getElementById('crisis-finish-confirm-modal');
+    if (modal) modal.style.display = 'none';
 }
 
 function updateCrisisEndPreview() {
@@ -11377,7 +11516,8 @@ function confirmCrisisEnd() {
         playSound('click');
         vibrate(40);
     }
-    closeCrisisEndModal();
+    closeCrisisFinishModal(null, true);
+    closeCrisisEndModal(null, true);
 
     const lastClaimedStr = userProfile.lastClaimedDate ? userProfile.lastClaimedDate.split('T')[0] : '';
     const startStr = userProfile.startDate ? userProfile.startDate.split('T')[0] : '';
@@ -12525,7 +12665,6 @@ function applySettings() {
     if (customMoodsInput && trackerSettings.customMoods && trackerSettings.customMoods.length > 0) { customMoodsInput.value = trackerSettings.customMoods.map(m => `${m.emoji} - ${m.label}`).join('\n'); } else if (customMoodsInput && (!trackerSettings.customMoods || trackerSettings.customMoods.length === 0)) { customMoodsInput.value = ''; }
     const chartCard = document.getElementById('stats-chart-card'); if (chartCard) chartCard.style.display = trackerSettings.showChart ? 'block' : 'none';
     const heatmapCard = document.getElementById('heatmap-card'); if (heatmapCard) heatmapCard.style.display = trackerSettings.showHeatmap ? 'block' : 'none';
-    const calShowDiffToggle = document.getElementById('cal-show-difficulty-toggle'); if (calShowDiffToggle) calShowDiffToggle.checked = !!trackerSettings.calendarShowDifficulty;
     if (typeof updateCalendarModeButtonsUI === 'function') updateCalendarModeButtonsUI();
     if (typeof updateHeatmapButtonsUI === 'function') updateHeatmapButtonsUI();
     
@@ -12637,11 +12776,22 @@ function toggleHideTooltips(section, val) {
 
 function toggleChartVisibility(val) { playSound('click'); trackerSettings.showChart = val; applySettings(); if (document.getElementById('stats-view').classList.contains('active')) renderStats(); saveData(); }
 function toggleHeatmapVisibility(val) { playSound('click'); trackerSettings.showHeatmap = val; applySettings(); if (document.getElementById('stats-view').classList.contains('active')) renderStats(); saveData(); }
-function toggleCalendarDifficulty(val) { playSound('click'); trackerSettings.calendarShowDifficulty = val; applySettings(); renderCalendar(); saveData(); }
 function toggleCalendarModeDifficulty() { playSound('click'); trackerSettings.calendarShowDifficulty = !trackerSettings.calendarShowDifficulty; applySettings(); renderCalendar(); saveData(); }
 function toggleCalendarModeCrises() { playSound('click'); trackerSettings.calendarShowCrises = !trackerSettings.calendarShowCrises; updateCalendarModeButtonsUI(); renderCalendar(); saveData(); }
 function toggleCalendarModeRelapses() { playSound('click'); trackerSettings.calendarShowRelapses = (trackerSettings.calendarShowRelapses === false); updateCalendarModeButtonsUI(); renderCalendar(); saveData(); }
 function updateCalendarModeButtonsUI() {
+    const allBtn = document.getElementById('cal-mode-all-btn');
+    if (allBtn) {
+        const on = calendarFilter === 'all';
+        allBtn.classList.toggle('active', on);
+        allBtn.innerText = on ? '📅 Все дни: ВКЛ' : '📅 Все дни: ВЫКЛ';
+    }
+    const notesBtn = document.getElementById('cal-mode-notes-btn');
+    if (notesBtn) {
+        const on = calendarFilter === 'notes';
+        notesBtn.classList.toggle('active', on);
+        notesBtn.innerText = on ? '📝 С заметками: ВКЛ' : '📝 С заметками: ВЫКЛ';
+    }
     const diffBtn = document.getElementById('cal-mode-diff-btn');
     if (diffBtn) {
         const on = !!trackerSettings.calendarShowDifficulty;
@@ -12711,11 +12861,14 @@ function saveCustomMoods() { playSound('click'); const val = document.getElement
 
 function setCalendarFilter(mode) { 
     playSound('click'); 
-    calendarFilter = mode;
-    document.getElementById('filter-all').classList.toggle('active', mode === 'all'); 
-    document.getElementById('filter-notes').classList.toggle('active', mode === 'notes'); 
+    calendarFilter = (mode === 'notes') ? 'notes' : 'all';
+    updateCalendarModeButtonsUI();
     renderCalendar(); 
     renderCalendarNotes(); 
+}
+
+function toggleCalendarNotesFilter() {
+    setCalendarFilter(calendarFilter === 'notes' ? 'all' : 'notes');
 }
 
 function setCalendarSearch(query) { 
@@ -13332,22 +13485,22 @@ function renderHeatmap() {
         let onclickAttr = '';
 
         const isRelapse = (typeof calendarData[dateStr] === 'number');
+        const showRelapses = !!trackerSettings.heatmapShowRelapseCount;
         const diffLevel = calendarDifficulty[dateStr];
-        const isShowDiff = trackerSettings.heatmapShowDifficulty && diffLevel && !isRelapse && loopDate <= today;
+        const crisisSegs = (trackerSettings.heatmapShowCrises && loopDate <= today && typeof getDayCrisisSegments24h === 'function')
+            ? getDayCrisisSegments24h(dateStr)
+            : [];
+        const hasDayCrisis = crisisSegs.length > 0;
+        const isShowDiff = trackerSettings.heatmapShowDifficulty && diffLevel && !hasDayCrisis && (!isRelapse || !showRelapses) && loopDate <= today;
 
         if (loopDate > today) {
             cls += ' empty';
             if (baseOpacity < 100) inlineStyle += `color: rgba(68, 68, 68, ${baseOpacity/100});`;
             if (baseOpacity === 0) inlineStyle += `text-shadow: none;`;
-        } else if (isRelapse) {
+        } else if (isRelapse && showRelapses) {
             cls += ' relapse';
-            if (trackerSettings.heatmapShowRelapseCount) {
-                text = calendarData[dateStr];
-            } else if (baseOpacity < 100) {
-                inlineStyle += `color: rgba(255, 255, 255, ${baseOpacity/100});`;
-                if (baseOpacity === 0) inlineStyle += `text-shadow: none;`;
-            }
-        } else if (calendarData[dateStr] === 'clean') {
+            text = calendarData[dateStr];
+        } else if (calendarData[dateStr] === 'clean' || (isRelapse && !showRelapses)) {
             cls += ' clean';
             if (isShowDiff) {
                 cls += ' diff-mode';
@@ -13373,17 +13526,13 @@ function renderHeatmap() {
             }
         }
 
-        if (trackerSettings.heatmapShowCrises && loopDate <= today && typeof getDayCrisisSegments24h === 'function') {
-            const crisisSegs = getDayCrisisSegments24h(dateStr);
-            if (crisisSegs.length > 0) {
-                const crisisOverlay = buildCrisisOverlayGradient(crisisSegs);
-                let cellBaseBg = '#1a1a1a';
-                if (isShowDiff) cellBaseBg = getDiffColor(diffLevel);
-                else if (isRelapse) cellBaseBg = trackerSettings.calRelapseColor || '#ff4444';
-                else if (calendarData[dateStr] === 'clean') cellBaseBg = trackerSettings.calCleanColor || '#000000';
-                inlineStyle += ` background: ${crisisOverlay}, ${cellBaseBg}; text-shadow: 0 0 3px rgba(0,0,0,0.95);`;
-                title += ' · ⚡ ломка';
-            }
+        if (hasDayCrisis) {
+            const crisisOverlay = buildCrisisOverlayGradient(crisisSegs);
+            let cellBaseBg = '#1a1a1a';
+            if (isRelapse && showRelapses) cellBaseBg = trackerSettings.calRelapseColor || '#ff4444';
+            else if (calendarData[dateStr] === 'clean' || (isRelapse && !showRelapses)) cellBaseBg = trackerSettings.calCleanColor || '#000000';
+            inlineStyle += ` background: ${crisisOverlay}, ${cellBaseBg}; text-shadow: 0 0 3px rgba(0,0,0,0.95);`;
+            title += ' · ⚡ ломка';
         }
 
         html += `<div class="${cls}" style="${inlineStyle}" ${onclickAttr} title="${title}">${text}</div>`;
@@ -13441,7 +13590,7 @@ function getDayGradient(dateStr) {
     };
 
     if (isPastOutside) return withCrisisOverlay(ARCHIVE_COLOR);
-    if (isRelapse && !showRelapses) return withCrisisOverlay('#242424');
+    if (isRelapse && !showRelapses) return withCrisisOverlay(dateStr < startDateStr ? ARCHIVE_COLOR : (trackerSettings.calCleanColor || '#000000'));
     
     let isStartDay = (dateStr === startDateStr); let isToday = (dateStr === todayStr); 
     let startPercent = 0; if (isStartDay) startPercent = ((start.getHours() + start.getMinutes() / 60) / 24) * 100;
@@ -13533,6 +13682,8 @@ function renderCalendar() {
                     countSpan.className = 'cal-relapse-count'; 
                     countSpan.innerText = val; 
                     cell.appendChild(countSpan); 
+                } else if (!isPastOutside && !isBeforeLowest) {
+                    cell.classList.add('clean');
                 }
             } else if (!isPastOutside && !isBeforeLowest) { 
                 if (isToday) { 
@@ -13559,7 +13710,7 @@ function renderCalendar() {
         
         const dateSpan = document.createElement('span'); dateSpan.className = 'cal-date'; dateSpan.innerText = i; cell.appendChild(dateSpan);
         if (!isFuture && !isGhost && hasNote && !isBeforeLowest) { const noteIcon = document.createElement('span'); noteIcon.className = 'cal-note-indicator'; noteIcon.innerText = '✏️'; cell.appendChild(noteIcon); }
-        if (!isFuture && !isGhost && !isBeforeLowest && typeof getCrisesOnDate === 'function' && getCrisesOnDate(dateStr).length > 0) {
+        if (!isFuture && !isGhost && !isBeforeLowest && trackerSettings.calendarShowCrises && typeof getCrisesOnDate === 'function' && getCrisesOnDate(dateStr).length > 0) {
             const crisisIcon = document.createElement('span');
             crisisIcon.className = 'cal-crisis-indicator';
             crisisIcon.innerText = '⚠️';
