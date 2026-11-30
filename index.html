@@ -1692,6 +1692,235 @@
             flex-shrink: 0;
         }
         .note-crisis-edit-btn:hover { background: rgba(248, 181, 0, 0.3); color: #fff; }
+        .crisis-live-edit-box {
+            background: rgba(248, 181, 0, 0.06);
+            border: 1px solid rgba(248, 181, 0, 0.32);
+            border-radius: 10px;
+            padding: 10px 12px;
+            margin-bottom: 12px;
+        }
+        .crisis-live-edit-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            font-weight: bold;
+            color: #ffd166;
+            margin-bottom: 8px;
+        }
+        .crisis-timeline-card {
+            background: #171717;
+            border: 1px solid #353535;
+            border-radius: 10px;
+            padding: 10px 12px;
+            margin-top: 12px;
+        }
+        .crisis-timeline-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            font-size: 12px;
+            font-weight: bold;
+            color: #e5e5e5;
+            margin-bottom: 7px;
+        }
+        .crisis-timeline-avg {
+            display: inline-flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            column-gap: 4px;
+            row-gap: 1px;
+            font-size: 11px;
+            font-family: monospace;
+            line-height: 1.25;
+            color: #ffd166;
+            background: rgba(248, 181, 0, 0.14);
+            border: 1px solid rgba(248, 181, 0, 0.35);
+            border-radius: 999px;
+            padding: 4px 10px;
+        }
+        .crisis-timeline-bar {
+            display: flex;
+            align-items: stretch;
+            gap: 2px;
+            height: 18px;
+            width: 100%;
+            background: #101010;
+            border: 1px solid #2e2e2e;
+            border-radius: 999px;
+            overflow: hidden;
+            margin-bottom: 8px;
+        }
+        .crisis-timeline-bar.compact {
+            height: 11px;
+            margin: 5px 0 4px 0;
+        }
+        .crisis-timeline-seg {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            font-weight: bold;
+            white-space: nowrap;
+            overflow: hidden;
+            min-width: 10px;
+            transition: width 0.25s ease;
+        }
+        .crisis-timeline-seg.tier-high { background: linear-gradient(90deg, #ef4444, #ff6b6b); color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,0.65); }
+        .crisis-timeline-seg.tier-mid { background: linear-gradient(90deg, #eab308, #facc15); color: #161616; }
+        .crisis-timeline-seg.tier-low { background: linear-gradient(90deg, #10b981, #34d399); color: #092016; }
+        .crisis-timeline-labels {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+        .crisis-timeline-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            font-size: 11px;
+            color: #d4d4d4;
+            background: #202020;
+            border: 1px solid #2f2f2f;
+            border-left-width: 3px;
+            border-radius: 7px;
+            padding: 5px 8px;
+        }
+        .crisis-timeline-item.tier-high { border-left-color: #ef4444; }
+        .crisis-timeline-item.tier-mid { border-left-color: #eab308; }
+        .crisis-timeline-item.tier-low { border-left-color: #10b981; }
+        .crisis-timeline-item-left {
+            display: flex;
+            flex-direction: column;
+            gap: 1px;
+            min-width: 0;
+        }
+        .crisis-timeline-item-right {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+        .crisis-timeline-lvl-badge {
+            font-family: monospace;
+            font-weight: bold;
+            font-size: 11px;
+            padding: 2px 7px;
+            border-radius: 999px;
+        }
+        .crisis-timeline-lvl-badge.tier-high { background: rgba(239, 68, 68, 0.2); color: #ff8a8a; }
+        .crisis-timeline-lvl-badge.tier-mid { background: rgba(234, 179, 8, 0.2); color: #fde047; }
+        .crisis-timeline-lvl-badge.tier-low { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; }
+        .crisis-seg-del-btn {
+            background: rgba(255, 68, 68, 0.14);
+            border: 1px solid rgba(255, 68, 68, 0.45);
+            color: #ff9a9a;
+            border-radius: 5px;
+            width: 20px;
+            height: 20px;
+            line-height: 16px;
+            text-align: center;
+            font-size: 12px;
+            cursor: pointer;
+            padding: 0;
+        }
+        .crisis-seg-del-btn:hover { background: rgba(255, 68, 68, 0.35); color: #fff; }
+        .crisis-seg-edit-btn {
+            background: rgba(248, 181, 0, 0.14);
+            border: 1px solid rgba(248, 181, 0, 0.42);
+            color: #ffd166;
+            border-radius: 5px;
+            width: 24px;
+            height: 22px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            cursor: pointer;
+            padding: 0;
+        }
+        .crisis-seg-edit-btn:hover { background: rgba(248, 181, 0, 0.32); color: #fff; }
+        .crisis-days-wrap {
+            margin: 2px 0 10px 0;
+            padding: 8px 9px;
+            background: #141414;
+            border: 1px solid #2b2b2b;
+            border-radius: 8px;
+        }
+        .crisis-days-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            font-size: 11px;
+            color: #bdbdbd;
+            margin-bottom: 7px;
+        }
+        .crisis-days-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(40px, 1fr));
+            gap: 6px;
+        }
+        .crisis-day-square-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 3px;
+        }
+        .crisis-day-square {
+            width: 34px;
+            height: 34px;
+            border-radius: 6px;
+            border: 1px solid #444;
+            background-color: #242424;
+            box-shadow: inset 0 0 0 1px rgba(255,255,255,0.04);
+        }
+        .crisis-day-square-date {
+            font-size: 10px;
+            font-family: monospace;
+            color: #e2e2e2;
+            line-height: 1.1;
+        }
+        .crisis-day-square-dur {
+            font-size: 9px;
+            color: #8f8f8f;
+            line-height: 1.1;
+        }
+        .cal-display-accordion {
+            margin-bottom: 14px;
+            background-color: #202020;
+            border: 1px solid #333;
+            border-radius: 10px;
+        }
+        .cal-display-accordion .accordion-header {
+            padding: 10px 14px;
+        }
+        .cal-display-accordion .accordion-header h3 {
+            font-size: 13px;
+            color: #e5e5e5;
+        }
+        .cal-display-accordion .accordion-content {
+            padding: 0 12px;
+        }
+        .cal-display-accordion .accordion-content.active {
+            padding-top: 8px;
+            padding-bottom: 12px;
+        }
+        .cal-display-modes-row {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .cal-display-modes-row .chart-period-btn {
+            font-size: 11px;
+            padding: 6px 11px;
+        }
         .changelog-ver-block { background: #232323; border: 1px solid #383838; border-left: 4px solid #f8b500; border-radius: 10px; padding: 12px 14px; margin-bottom: 12px; }
         .changelog-ver-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-weight: bold; color: #fff; font-size: 14px; }
         .changelog-ver-badge { font-size: 11px; padding: 2px 8px; border-radius: 999px; background: rgba(248,181,0,0.18); color: #ffd166; border: 1px solid rgba(248,181,0,0.45); }
@@ -1749,7 +1978,7 @@
         <!-- БРЕНДИНГ ПРИЛОЖЕНИЯ -->
         <div class="app-branding">
             <h1 class="app-title">
-                <span class="accent-bracket">[</span> THE RESPAWN <span class="accent-bracket">]</span><button type="button" class="app-version-tag" id="app-version-tag" onclick="openChangelogModal()" title="Что нового в обновлении">v488</button>
+                <span class="accent-bracket">[</span> THE RESPAWN <span class="accent-bracket">]</span><button type="button" class="app-version-tag" id="app-version-tag" onclick="openChangelogModal()" title="Что нового в обновлении">v500</button>
             </h1>
             <div class="app-subtitle">Трекер Восстановления</div>
         </div>
@@ -2228,6 +2457,20 @@
         <button class="cal-nav-btn" onclick="changeMonth(1)">▶</button>
     </div>
 
+    <div class="settings-accordion cal-display-accordion">
+        <div class="accordion-header" data-section="calendarDisplayMode" onclick="toggleAccordion(this)">
+            <h3>🎛️ Режим отображения</h3>
+            <span class="accordion-arrow"></span>
+        </div>
+        <div class="accordion-content">
+            <div class="cal-display-modes-row">
+                <button type="button" class="chart-period-btn" id="cal-mode-diff-btn" onclick="toggleCalendarModeDifficulty()">🎨 Сложность дня: ВКЛ</button>
+                <button type="button" class="chart-period-btn" id="cal-mode-crisis-btn" onclick="toggleCalendarModeCrises()">⚡ Показывать ломки: ВЫКЛ</button>
+                <button type="button" class="chart-period-btn" id="cal-mode-relapse-btn" onclick="toggleCalendarModeRelapses()">💥 Показывать срывы: ВКЛ</button>
+            </div>
+        </div>
+    </div>
+
     <div class="calendar-grid" id="calendar-grid">
         <div class="cal-day-header">Пн</div>
         <div class="cal-day-header">Вт</div>
@@ -2297,7 +2540,8 @@
 
                 <b style="color:#fff;">🎨 Настройки отображения:</b><br>
                 • <b>Сложность (ВКЛ):</b> Закрашивает дни цветами твоей оценки сложности. <i>(Чтобы увидеть номер дня, наведи или кликни).</i><br>
-                • <b>Срывы (ВКЛ):</b> Режим «Сапер». В днях со срывами вместо порядкового номера показывается <b>количество срывов</b> за этот день.
+                • <b>Срывы (ВКЛ):</b> Режим «Сапер». В днях со срывами вместо порядкового номера показывается <b>количество срывов</b> за этот день.<br>
+                • <b>Ломки (ВКЛ):</b> Закрашивает клетки в процентном соотношении от длительности и силы ломки за сутки (1–3 🟢, 4–7 🟡, 8–10 🔴).
             </div>
         </div>
         
@@ -2312,6 +2556,7 @@
         <div style="display: flex; justify-content: center; gap: 10px; margin-bottom: 15px; flex-wrap: wrap;">
             <button class="chart-period-btn" id="heatmap-diff-btn" onclick="toggleHeatmapDifficulty()" style="font-size: 11px; padding: 6px 12px;">🎨 Сложность: ВКЛ</button>
             <button class="chart-period-btn" id="heatmap-relapse-btn" onclick="toggleHeatmapRelapseCount()" style="font-size: 11px; padding: 6px 12px;">💥 Срывы: ВЫКЛ</button>
+            <button class="chart-period-btn" id="heatmap-crisis-btn" onclick="toggleHeatmapCrises()" style="font-size: 11px; padding: 6px 12px;">⚡ Ломки: ВЫКЛ</button>
         </div>
 
         <div class="heatmap-container">
@@ -2869,7 +3114,7 @@
         <button class="modal-close" onclick="closeCrisisStartModal(event)">×</button>
         <h2 class="modal-title" style="color: #f8b500;">⚡ Фиксация фазы ломки</h2>
         <p style="font-size: 13px; color: #bbb; margin-top: 0; line-height: 1.45;">
-            Укажите время начала острой волны и субъективную силу. Ломка — это не срыв: при удержании без срыва <b>ПФК</b> и <b>Самоконтроль</b> получают повышенную закалку.
+            Укажите время начала острой волны и субъективную силу. Ломка — это не срыв: при удержании без срыва от <b>30 минут подряд</b> <b>ПФК</b> и <b>Самоконтроль</b> получают повышенную закалку.
         </p>
 
         <label style="display: block; margin-bottom: 5px;">Дата и время начала ломки:</label>
@@ -2900,14 +3145,14 @@
     </div>
 </div>
 
-<!-- Модалка подтверждения завершения ломки -->
+<!-- Модалка управления и завершения активной ломки -->
 <div id="crisis-end-modal" class="modal-overlay" style="display: none;" onclick="closeCrisisEndModal(event)">
-    <div class="modal-content" onclick="event.stopPropagation()">
+    <div class="modal-content" onclick="event.stopPropagation()" style="max-height: 90vh; overflow-y: auto;">
         <button class="modal-close" onclick="closeCrisisEndModal(event)">×</button>
-        <h2 class="modal-title" style="color: #10b981;">✅ Завершение фазы ломки</h2>
+        <h2 class="modal-title" style="color: #10b981;">⚡ Активная фаза ломки</h2>
         <div class="crisis-preview-box" id="crisis-end-summary" style="border-color: rgba(248,181,0,0.35);"></div>
 
-        <label style="display: block; margin-bottom: 5px;">Укажите дату и время, когда ломка отступила:</label>
+        <label style="display: block; margin-bottom: 5px;">Завершить ломку (дата и время, когда отступила):</label>
         <div class="time-input-row" style="flex-direction: column; gap: 6px; align-items: stretch;">
             <input type="date" id="crisis-end-date" oninput="updateCrisisEndPreview()">
             <input type="time" id="crisis-end-time" oninput="updateCrisisEndPreview()">
@@ -2916,15 +3161,73 @@
         <div class="crisis-preview-box" id="crisis-end-preview" style="border-color: rgba(16,185,129,0.4);"></div>
 
         <div style="display: flex; gap: 10px;">
-            <button type="button" class="action-btn" style="background-color: #333; color: #fff; border: 1px solid #555;" onclick="closeCrisisEndModal(event)">Отмена</button>
-            <button type="button" class="action-btn" style="background: linear-gradient(135deg, #10b981, #059669); color: #fff;" onclick="confirmCrisisEnd()">✅ Подтвердить завершение</button>
+            <button type="button" class="action-btn" style="background-color: #333; color: #fff; border: 1px solid #555;" onclick="closeCrisisEndModal(event)">Закрыть</button>
+            <button type="button" class="action-btn" style="background: linear-gradient(135deg, #10b981, #059669); color: #fff;" onclick="confirmCrisisEnd()">✅ Ломка отступила</button>
+        </div>
+        <div style="margin-top: 10px;">
+            <button type="button" class="action-btn" id="btn-crisis-edit-start-toggle" style="width: 100%; background: linear-gradient(135deg, #f8b500, #d97706); color: #111; border: none; font-weight: bold;" onclick="toggleActiveCrisisStartEdit()">📅 Изменить дату начала ломки</button>
+        </div>
+        <div id="crisis-start-edit-panel" class="crisis-live-edit-box" style="display: none; margin-top: 10px; margin-bottom: 0; border-color: rgba(79,172,254,0.38); background: rgba(79,172,254,0.06);">
+            <div class="crisis-live-edit-title" style="color: #9cd2ff;">
+                <span>📅 Старт ломки: дата, время и сила</span>
+            </div>
+            <div class="time-input-row" style="display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 8px;">
+                <input type="date" id="crisis-start-edit-date" style="margin:0;">
+                <input type="time" id="crisis-start-edit-time" style="margin:0;">
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
+                <label style="margin: 0; font-size: 12px; color: #9cd2ff;">Стартовая сила ломки (1–10):</label>
+                <span class="crisis-intensity-badge" id="crisis-start-edit-intensity-badge" style="background: rgba(248,181,0,0.2); color: #ffd166;">5 / 10</span>
+            </div>
+            <input type="range" id="crisis-start-edit-intensity" class="crisis-range" min="1" max="10" step="1" value="5" oninput="updateCrisisStartEditIntensityPreview()" style="margin-bottom: 8px;">
+            <div id="crisis-start-edit-hint" style="display: none; font-size: 11px; color: #9cd2ff; margin-bottom: 8px; line-height: 1.35;">ℹ️ Все добавленные смены силы на шкале сдвинутся автоматически на ту же разницу времени.</div>
+            <div style="display: flex; gap: 8px;">
+                <button type="button" class="action-btn" style="background: #333; color: #ddd; border: 1px solid #555; padding: 8px 10px; font-size: 12px;" onclick="toggleActiveCrisisStartEdit(false)">Отмена</button>
+                <button type="button" class="action-btn" style="background: linear-gradient(135deg, #4facfe, #0072ff); color: #fff; border: none; padding: 8px 10px; font-size: 12px;" onclick="applyActiveCrisisStartDateChange()">💾 Сохранить начало</button>
+            </div>
+        </div>
+        <div style="margin-top: 8px;">
+            <button type="button" class="action-btn" id="btn-crisis-edit-intensity-toggle" style="width: 100%; background: linear-gradient(135deg, #8b5cf6, #6d28d9); color: #fff; border: none; font-weight: bold;" onclick="openCrisisLiveIntensityModal()">🎛️ Изменить силу ломки</button>
+        </div>
+
+        <div id="crisis-end-timeline"></div>
+    </div>
+</div>
+
+<!-- Модалка изменения текущей силы активной ломки -->
+<div id="crisis-live-intensity-modal" class="modal-overlay" style="display: none; z-index: 2300;" onclick="closeCrisisLiveIntensityModal(event)">
+    <div class="modal-content" onclick="event.stopPropagation()" style="max-width: 400px;">
+        <button class="modal-close" onclick="closeCrisisLiveIntensityModal(event)">×</button>
+        <h2 class="modal-title" style="color: #c4b5fd;">🎛️ Изменить текущую силу ломки</h2>
+        <div class="crisis-live-edit-box" style="margin-bottom: 12px; border-color: rgba(139,92,246,0.4); background: rgba(139,92,246,0.08);">
+            <div class="crisis-live-edit-title" style="color: #ddd6fe;">
+                <span>Сила волны сейчас:</span>
+                <span class="crisis-intensity-badge" id="crisis-live-intensity-badge" style="background: rgba(248,181,0,0.2); color: #ffd166;">5 / 10</span>
+            </div>
+            <div class="urge-slider-container" style="margin-bottom: 6px;">
+                <input type="range" id="crisis-live-intensity-input" class="segmented-slider" min="1" max="10" value="5" oninput="updateCrisisLiveEditPreview()">
+            </div>
+            <div style="display: flex; justify-content: space-between; font-size: 10px; color: #888; margin-bottom: 10px;">
+                <span>1–3 🟢 слабая</span>
+                <span>4–7 🟡 средняя</span>
+                <span>8–10 🔴 сильная</span>
+            </div>
+            <label style="display: block; font-size: 11px; color: #bbb; margin-bottom: 4px;">С какого времени действует новая сила:</label>
+            <div class="time-input-row" style="display: grid; grid-template-columns: 1fr 1fr; gap: 6px;">
+                <input type="date" id="crisis-live-change-date" style="margin:0;" oninput="updateCrisisLiveEditPreview()">
+                <input type="time" id="crisis-live-change-time" style="margin:0;" oninput="updateCrisisLiveEditPreview()">
+            </div>
+        </div>
+        <div style="display: flex; gap: 10px;">
+            <button type="button" class="action-btn" style="background: #444; border: none;" onclick="closeCrisisLiveIntensityModal(event)">Отмена</button>
+            <button type="button" class="action-btn" style="background: linear-gradient(135deg, #8b5cf6, #6d28d9); color: #fff; border: none; font-weight: bold;" onclick="applyActiveCrisisIntensityChange()">📝 Применить новую силу</button>
         </div>
     </div>
 </div>
 
 <!-- Модалка редактирования записи о ломке -->
 <div id="edit-crisis-modal" class="modal-overlay" style="display: none; z-index: 2150;" onclick="closeEditCrisisModal(event)">
-    <div class="modal-content" onclick="event.stopPropagation()">
+    <div class="modal-content" onclick="event.stopPropagation()" style="max-height: 90vh; overflow-y: auto;">
         <button class="modal-close" onclick="closeEditCrisisModal(event)">×</button>
         <h2 class="modal-title" style="color: #ffd166;">✏️ Редактировать ломку</h2>
 
@@ -2935,7 +3238,7 @@
         </div>
 
         <div class="crisis-intensity-head">
-            <label style="margin: 0;">Сила ломки (1–10):</label>
+            <label style="margin: 0;" id="edit-crisis-intensity-label">Начальная сила ломки (1–10):</label>
             <span class="crisis-intensity-badge" id="edit-crisis-intensity-badge">5 / 10</span>
         </div>
         <input type="range" id="edit-crisis-intensity-input" class="crisis-range" min="1" max="10" step="1" value="5" oninput="updateEditCrisisPreview()" style="margin-bottom: 12px;">
@@ -2957,10 +3260,52 @@
 
         <div class="crisis-preview-box" id="edit-crisis-preview"></div>
 
+        <div class="crisis-live-edit-box" style="margin-bottom: 12px;">
+            <div class="crisis-live-edit-title">
+                <span>➕ Добавить смену силы по времени</span>
+                <span class="crisis-intensity-badge" id="edit-crisis-seg-badge" style="background: rgba(248,181,0,0.2); color: #ffd166;">5 / 10</span>
+            </div>
+            <input type="range" id="edit-crisis-seg-intensity" class="crisis-range" min="1" max="10" step="1" value="5" oninput="updateEditCrisisSegBadge()" style="margin-bottom: 8px;">
+            <div class="time-input-row" style="display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 8px;">
+                <input type="date" id="edit-crisis-seg-date" style="margin:0;">
+                <input type="time" id="edit-crisis-seg-time" style="margin:0;">
+            </div>
+            <button type="button" class="action-btn" style="background: #2b2b2b; color: #ffd166; border: 1px solid rgba(248,181,0,0.45); padding: 8px 10px; font-size: 12px;" onclick="addEditCrisisSegment()">➕ Добавить смену силы на шкалу</button>
+        </div>
+
         <div style="display: flex; gap: 10px;">
             <button type="button" class="action-btn" style="background: #444; border: none;" onclick="closeEditCrisisModal(event)">Отмена</button>
             <button type="button" class="action-btn" style="background: linear-gradient(135deg, #ffd166, #f8b500); color: #111; border: none;" onclick="confirmEditCrisis()">💾 Сохранить</button>
         </div>
+
+        <div id="edit-crisis-timeline"></div>
+    </div>
+</div>
+
+<!-- Модалка редактирования / удаления периода на шкале ломки -->
+<div id="edit-crisis-segment-modal" class="modal-overlay" style="display: none; z-index: 2300;" onclick="closeCrisisSegmentModal(event)">
+    <div class="modal-content" onclick="event.stopPropagation()" style="max-width: 390px;">
+        <button class="modal-close" onclick="closeCrisisSegmentModal(event)">×</button>
+        <h2 class="modal-title" style="color: #ffd166;">✏️ Редактировать период</h2>
+        <div class="crisis-preview-box" id="seg-edit-info" style="margin-bottom: 12px; border-color: rgba(248,181,0,0.35);"></div>
+
+        <label style="display: block; margin-bottom: 5px;">Время начала периода:</label>
+        <div class="time-input-row" style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px;">
+            <input type="date" id="seg-edit-date" style="margin:0;">
+            <input type="time" id="seg-edit-time" style="margin:0;">
+        </div>
+
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+            <label style="margin: 0;">Сила ломки (1–10):</label>
+            <span class="crisis-intensity-badge" id="seg-edit-intensity-badge">5 / 10</span>
+        </div>
+        <input type="range" id="seg-edit-intensity-input" class="crisis-range" min="1" max="10" step="1" value="5" oninput="updateCrisisSegmentEditBadge()" style="margin-bottom: 14px;">
+
+        <div style="display: flex; gap: 10px; margin-bottom: 10px;">
+            <button type="button" class="action-btn" style="background: #444; border: none;" onclick="closeCrisisSegmentModal(event)">Отмена</button>
+            <button type="button" class="action-btn" style="background: linear-gradient(135deg, #ffd166, #f8b500); color: #111; border: none; font-weight: bold;" onclick="saveCrisisSegmentFromModal()">💾 Сохранить</button>
+        </div>
+        <button type="button" class="action-btn" style="width: 100%; background: rgba(255, 68, 68, 0.16); color: #ff8a8a; border: 1px solid rgba(255, 68, 68, 0.45);" onclick="deleteCrisisSegmentFromEditModal()">🗑️ Удалить</button>
     </div>
 </div>
 
@@ -3120,18 +3465,105 @@
         <h2 class="modal-title" style="color: #ffd166;">✨ История обновлений</h2>
         <div class="changelog-ver-block">
             <div class="changelog-ver-head">
-                <span>Версия v488</span>
+                <span>Версия v500</span>
                 <span class="changelog-ver-badge">Актуальная</span>
+            </div>
+            <ul class="changelog-list">
+                <li><b>Режим отображения в календаре:</b> добавлен компактный аккордеон «Режим отображения» с тремя кнопками (Сложность дня, Показывать ломки, Показывать срывы). При включённых ломках клетки календаря закрашиваются по часам суток (00:00–24:00) в цвета силы волны (зелёный 1–3, жёлтый 4–7, красный 8–10).</li>
+                <li><b>Мини-квадраты дней в окне ломки:</b> на шкале силы ломки добавлен блок упрощённых квадратов по дням (1 день — 1 квадрат, 3 дня — 3, максимум 10 последних дней), наглядно показывающий долю часов разной силы в каждые сутки.</li>
+                <li><b>Ломки на карте периодов в статистике:</b> к кнопкам «Сложность» и «Срывы» добавлена третья кнопка «Ломки: ВКЛ/ВЫКЛ» с такой же суточной раскраской клеток.</li>
+            </ul>
+        </div>
+        <div class="changelog-ver-block" style="border-left-color: #4facfe; opacity: 0.9;">
+            <div class="changelog-ver-head">
+                <span>Версия v499</span>
+                <span class="changelog-ver-badge" style="color:#9cd2ff; background:rgba(79,172,254,0.14); border-color:rgba(79,172,254,0.35);">Предыдущая</span>
+            </div>
+            <ul class="changelog-list">
+                <li><b>Стартовая сила в изменении начала ломки:</b> в блок «Изменить дату начала ломки» добавлен ползунок стартовой силы (1–10) — теперь можно исправить не только дату и время старта, но и значение самого первого периода на шкале внизу (с пересчётом стартового скачка тревоги и тяги).</li>
+            </ul>
+        </div>
+        <div class="changelog-ver-block" style="border-left-color: #888; opacity: 0.8;">
+            <div class="changelog-ver-head">
+                <span>Версия v498</span>
+                <span class="changelog-ver-badge" style="color:#bbb; background:rgba(255,255,255,0.08); border-color:rgba(255,255,255,0.2);">Архив</span>
+            </div>
+            <ul class="changelog-list">
+                <li><b>Аддитивное сложение бонуса зоны силы:</b> прибавка за жёлтую (до +10%) и красную (до +25%) зоны теперь складывается с базой 1.00 вместе с коэффициентом длительности (максимум 2.00 + 0.25 = ×2.25 вместо ×2.50), чтобы на максимальной длительности бонус зоны давал ровно +25% к шкалам и XP, а не +50%.</li>
+            </ul>
+        </div>
+        <div class="changelog-ver-block" style="border-left-color: #888; opacity: 0.8;">
+            <div class="changelog-ver-head">
+                <span>Версия v494</span>
+                <span class="changelog-ver-badge" style="color:#bbb; background:rgba(255,255,255,0.08); border-color:rgba(255,255,255,0.2);">Архив</span>
+            </div>
+            <ul class="changelog-list">
+                <li><b>Редактирование периодов на шкале ломки:</b> вместо красных крестиков справа у периодов теперь отображается кнопка карандаша ✏️ — при нажатии открывается окно, где можно изменить время (и силу) периода или удалить его.</li>
+            </ul>
+        </div>
+        <div class="changelog-ver-block" style="border-left-color: #888; opacity: 0.8;">
+            <div class="changelog-ver-head">
+                <span>Версия v493</span>
+                <span class="changelog-ver-badge" style="color:#bbb; background:rgba(255,255,255,0.08); border-color:rgba(255,255,255,0.2);">Архив</span>
+            </div>
+            <ul class="changelog-list">
+                <li><b>Оформление окна активной ломки:</b> кнопка «Изменить дату начала ломки» получила жёлтую заливку для лучшей заметности, а в овале средней силы ломки текст центрирован и «ср.» заменено на «Средняя».</li>
+            </ul>
+        </div>
+        <div class="changelog-ver-block" style="border-left-color: #888; opacity: 0.8;">
+            <div class="changelog-ver-head">
+                <span>Версия v492</span>
+                <span class="changelog-ver-badge" style="color:#bbb; background:rgba(255,255,255,0.08); border-color:rgba(255,255,255,0.2);">Архив</span>
+            </div>
+            <ul class="changelog-list">
+                <li><b>Изменение даты начала активной ломки:</b> в окно активной фазы ломки под кнопками управления добавлена кнопка «Изменить дату начала ломки» — теперь дату и время старта можно исправить сразу на месте, не завершая волну и не удаляя запись через календарь.</li>
+            </ul>
+        </div>
+        <div class="changelog-ver-block" style="border-left-color: #888; opacity: 0.8;">
+            <div class="changelog-ver-head">
+                <span>Версия v491</span>
+                <span class="changelog-ver-badge" style="color:#bbb; background:rgba(255,255,255,0.08); border-color:rgba(255,255,255,0.2);">Архив</span>
+            </div>
+            <ul class="changelog-list">
+                <li><b>Редактирование запущенной ломки и шкала периодов:</b> прямо во время активной волны (и при редактировании записи) теперь можно менять силу ломки с указанием времени — внизу окна и в журнале появляется цветная шкала времени (🟢 1–3, 🟡 4–7, 🔴 8–10) с периодами и расчётом средневзвешенной силы.</li>
+                <li><b>График синхронизирован с ломками и фазами:</b> график динамики в статистике теперь учитывает все зафиксированные фазы ломки (стартовый скачок и бонус за удержание от 30 минут), фазы восстановления/погони и точные формулы перерасчёта.</li>
+                <li><b>Достижения за жетоны квестов:</b> добавлена серия из 7 достижений за баланс жетонов 🪙 — от 5 до 250 жетонов (мифическая редкость).</li>
+            </ul>
+        </div>
+        <div class="changelog-ver-block" style="border-left-color: #888; opacity: 0.8;">
+            <div class="changelog-ver-head">
+                <span>Версия v490</span>
+                <span class="changelog-ver-badge" style="color:#bbb; background:rgba(255,255,255,0.08); border-color:rgba(255,255,255,0.2);">Архив</span>
+            </div>
+            <ul class="changelog-list">
+                <li><b>Защитный коэффициент для положительных шкал при срыве:</b> для шкал «Самоконтроль», «Эмоциональная стабильность (ПФК)», «Свободная энергия» и «Осознанность» введён плавный коэффициент смягчения урона вблизи нуля (ниже 25% урон снижается пропорционально текущему запасу) и неснижаемый минимум <b>0.01%</b> (включая от 1% на стартовой калибровке), чтобы срыв не сбрасывал самоконтроль в абсолютный 0%.</li>
+            </ul>
+        </div>
+        <div class="changelog-ver-block" style="border-left-color: #888; opacity: 0.8;">
+            <div class="changelog-ver-head">
+                <span>Версия v489</span>
+                <span class="changelog-ver-badge" style="color:#bbb; background:rgba(255,255,255,0.08); border-color:rgba(255,255,255,0.2);">Архив</span>
+            </div>
+            <ul class="changelog-list">
+                <li><b>Защита от абуза ломки:</b> награда за преодоление волны (ПФК, Самоконтроль, Самооценка, откат тревоги/тяги и XP) теперь начисляется только при длительности ломки <b>от 30 минут подряд</b>; короткие запуски/прерывания не дают прироста.</li>
+                <li><b>Перерасчёт при удалении ломки:</b> удаление записи о ломке теперь корректно сбрасывает начисленный эффект и выводит кнопку «Сделать перерасчёт» (или пересчитывает базу автоматически при включённом автоперерасчёте).</li>
+                <li><b>Честные заметки в календаре:</b> оценка сложности дня, настроение или теги больше не рисуют значок карандаша ✏️ и не попадают в фильтр «С заметками», если пользователь не ввёл ни одного символа текста или заголовка.</li>
+            </ul>
+        </div>
+        <div class="changelog-ver-block" style="border-left-color: #888; opacity: 0.8;">
+            <div class="changelog-ver-head">
+                <span>Версия v488</span>
+                <span class="changelog-ver-badge" style="color:#bbb; background:rgba(255,255,255,0.08); border-color:rgba(255,255,255,0.2);">Архив</span>
             </div>
             <ul class="changelog-list">
                 <li><b>Уточнена формулировка даты старта:</b> «выбрать / изменить дату начала учёта» вместо «даты начала воздержания», чтобы не путать точку старта с периодом чистоты.</li>
                 <li><b>Чистый экран при перерасчёте:</b> во время анимации перерасчёта (и начисления дней) кнопки срыва и фиксации ломки скрываются, оставляя кнопку «⏭️ Пропустить анимацию» на виду.</li>
             </ul>
         </div>
-        <div class="changelog-ver-block" style="border-left-color: #4facfe; opacity: 0.9;">
+        <div class="changelog-ver-block" style="border-left-color: #888; opacity: 0.8;">
             <div class="changelog-ver-head">
                 <span>Версия v487</span>
-                <span class="changelog-ver-badge" style="color:#9cd2ff; background:rgba(79,172,254,0.14); border-color:rgba(79,172,254,0.35);">Предыдущая</span>
+                <span class="changelog-ver-badge" style="color:#bbb; background:rgba(255,255,255,0.08); border-color:rgba(255,255,255,0.2);">Архив</span>
             </div>
             <ul class="changelog-list">
                 <li><b>Сохранение бэкапа в нужную папку:</b> добавлена кнопка выбора папки / системного сохранения («Файлы», Проводник, Диск) без обязательного переноса из «Загрузок», а на поддерживаемых браузерах — запоминание выбранной папки для сохранения в 1 клик.</li>
@@ -3499,7 +3931,8 @@
 <div id="toast-container" class="toast-container"></div>
 
 <script>
-const APP_VERSION = '488';
+const APP_VERSION = '500';
+const MIN_CRISIS_REWARD_HOURS = 0.5;
 
 // =========================================================
 // [ЧАСТЬ 35] JS: Переменные профиля и настроек
@@ -3525,9 +3958,9 @@ let trackerSettings = {
     calDateColor: '#ffffff', calDateStroke: true, calDateStrokeColor: '#000000', calDateStrokeWidth: 2,
     noteTextBorderColor: '#444444', noteTextBorderAlpha: 100, noteTextBgColor: '#1e1e1e', noteTextBgAlpha: 100,
     noteTitleBorderColor: '#444444', noteTitleBorderAlpha: 100, noteTitleBgColor: '#1e1e1e', noteTitleBgAlpha: 100, noteTitleAccentColor: '#f8b500',
-    calendarShowDifficulty: true, statsVisibility: { selfcontrol: true, anxiety: true, craving: true, pfk: true, energy: true, mindfulness: true, reward: true, clarity: true, motivation: true, esteem: true },
+    calendarShowDifficulty: true, calendarShowCrises: false, calendarShowRelapses: true, statsVisibility: { selfcontrol: true, anxiety: true, craving: true, pfk: true, energy: true, mindfulness: true, reward: true, clarity: true, motivation: true, esteem: true },
     statColors: { selfcontrol: '#00FF00', anxiety: '#ff416c', craving: '#ff7a33', pfk: '#4facfe', energy: '#FFFF00', mindfulness: '#10b981', reward: '#00FFFF', clarity: '#0000FF', motivation: '#ff6b35', esteem: '#FFA500' },
-    accordionState: { profile: true, appearance: false, scales: false, calendar: false, statsSettings: false, tooltips: false, data: false, notifications: false, feedback: false, donate: false, riskSettings: false, experimental: false },
+    accordionState: { profile: true, appearance: false, scales: false, calendar: false, calendarDisplayMode: false, statsSettings: false, tooltips: false, data: false, notifications: false, feedback: false, donate: false, riskSettings: false, experimental: false },
     hideTimer: false, hideStreak: false, hideRank: false, hidePhase: false,
     hideTooltipsTracker: false, hideTooltipsGlossary: false, hideTooltipsCalendar: false, hideTooltipsHof: false, hideTooltipsStats: false,
     
@@ -3551,6 +3984,7 @@ let trackerSettings = {
     heatmapPeriod: '365',
     heatmapShowDifficulty: true,
     heatmapShowRelapseCount: false,
+    heatmapShowCrises: false,
     heatmap180StartDate: null,
     heatmapDiffOpacity: 65,
     heatmapBaseOpacity: 100,
@@ -3568,6 +4002,7 @@ let trackerSettings = {
 // =========================================================
 const BASE_ANXIETY = 7;
 const MIN_ANXIETY = 0.01;
+const MIN_POSITIVE_STAT = 0.01;
 let stats = { selfcontrol: 0, anxiety: BASE_ANXIETY, craving: 0, pfk: 0, energy: 0, mindfulness: 0, reward: 0, clarity: 0, motivation: 0, esteem: 0 };
 let logs = [], questLogs = [], activeLogTab = 'days', calendarNotes = {}, calendarNoteTitles = {}, calendarMoods = {}, calendarDifficulty = {}, relapseReasons = {}, relapseTimes = {}, relapseDetails = {};
 let currentNoteDateStr = null, currentSelectedMoods = [], currentSelectedDifficulty = 0;
@@ -7620,7 +8055,14 @@ function generateAchievements() {
         { id: 'quest_50', title: 'Железный режим', desc: 'Выполнить 50 ежедневных квестов', icon: '⚔️', rarity: 'epic', req: 50, type: 'questTotalCompleted', unit: ' кв.' },
         { id: 'quest_hard_5', title: 'Испытание огнём', desc: 'Выполнить 5 сложных квестов (3 ч)', icon: '🔥', rarity: 'rare', req: 5, type: 'questHardCompleted', unit: ' кв.' },
         { id: 'quest_hard_20', title: 'Титан воли', desc: 'Выполнить 20 сложных квестов (3 ч)', icon: '🏔️', rarity: 'legendary', req: 20, type: 'questHardCompleted', unit: ' кв.' },
-        { id: 'quest_perfect_3', title: 'Идеальные дни', desc: 'Закрыть все 3/3 квестов за день 3 раза', icon: '🪙', rarity: 'epic', req: 3, type: 'questPerfectDays', unit: ' дн.' }
+        { id: 'quest_perfect_3', title: 'Идеальные дни', desc: 'Закрыть все 3/3 квестов за день 3 раза', icon: '🪙', rarity: 'epic', req: 3, type: 'questPerfectDays', unit: ' дн.' },
+        { id: 'quest_tokens_5', title: 'Первая горсть жетонов', desc: 'Накопить 5 жетонов квестов на балансе', icon: '🪙', rarity: 'common', req: 5, type: 'questTokens', unit: ' 🪙' },
+        { id: 'quest_tokens_10', title: 'Жетонная заначка', desc: 'Накопить 10 жетонов квестов на балансе', icon: '💰', rarity: 'uncommon', req: 10, type: 'questTokens', unit: ' 🪙' },
+        { id: 'quest_tokens_15', title: 'Запас прочности', desc: 'Накопить 15 жетонов квестов на балансе', icon: '🏅', rarity: 'rare', req: 15, type: 'questTokens', unit: ' 🪙' },
+        { id: 'quest_tokens_25', title: 'Коллекционер жетонов', desc: 'Накопить 25 жетонов квестов на балансе', icon: '💎', rarity: 'rare', req: 25, type: 'questTokens', unit: ' 🪙' },
+        { id: 'quest_tokens_50', title: 'Хранитель резерва', desc: 'Накопить 50 жетонов квестов на балансе', icon: '👑', rarity: 'epic', req: 50, type: 'questTokens', unit: ' 🪙' },
+        { id: 'quest_tokens_100', title: 'Золотой фонд', desc: 'Накопить 100 жетонов квестов на балансе', icon: '🏛️', rarity: 'legendary', req: 100, type: 'questTokens', unit: ' 🪙' },
+        { id: 'quest_tokens_250', title: 'Легендарный казначей', desc: 'Накопить 250 жетонов квестов на балансе', icon: '🌌', rarity: 'mythic', req: 250, type: 'questTokens', unit: ' 🪙' }
     ];
     generated.push({ category: '🎯 Квесты', items: questAchItems });
     
@@ -7669,7 +8111,8 @@ function getAchievementValues() {
         bestCalmStreak: userProfile.bestCalmStreak || 0,
         questTotalCompleted: userProfile.questTotalCompleted || 0,
         questHardCompleted: userProfile.questHardCompleted || 0,
-        questPerfectDays: userProfile.questPerfectDays || 0
+        questPerfectDays: userProfile.questPerfectDays || 0,
+        questTokens: userProfile.questTokens || 0
     };
 }
 function checkAchievements() {
@@ -7803,6 +8246,20 @@ function applyUncappedStatGrowth(currentVal, baseGain, mult) {
     if (currentVal >= MAX_UNCAPPED_STAT) return currentVal;
     const ceilingFactor = currentVal >= 300 ? Math.max(0, (MAX_UNCAPPED_STAT - currentVal) / (MAX_UNCAPPED_STAT - 300)) : 1;
     return Math.min(MAX_UNCAPPED_STAT, Math.max(0, currentVal + (baseGain * mult * ceilingFactor)));
+}
+function getPositivePenaltyMult(val) {
+    const v = Math.max(0, Number(val) || 0);
+    const excess = Math.max(0, v - MIN_POSITIVE_STAT);
+    if (excess <= 0) return 0;
+    const lowFactor = Math.min(1, excess / 25);
+    const highFactor = Math.max(0.25, (100 - v) / 100);
+    return Number((lowFactor * highFactor).toFixed(4));
+}
+function applyPositivePenaltyFloor(prevVal, dVal) {
+    const p = Math.max(0, Number(prevVal) || 0);
+    if (p <= 0) return 0;
+    const floor = Math.min(p, MIN_POSITIVE_STAT);
+    return Math.max(floor, p + dVal);
 }
 function applySecondaryStatGrowth(currentVal, baseGain, mult) {
     if (currentVal >= MAX_SECONDARY_STAT) return currentVal;
@@ -8086,33 +8543,52 @@ function renderCrisisLogs(container) {
                     metaParts.push(`<span style="color:#ff8a8a;">Старт: 😰 +${impA.toFixed(2)}% · 🔥 +${impC.toFixed(2)}%</span>`);
                 }
             }
+            const effIntensity = getCrisisEffectiveIntensity(ep);
+            const hasMultiSegs = Array.isArray(ep.segments) && ep.segments.length > 1;
+            const intensityLabel = hasMultiSegs
+                ? `Сила ${ep.intensity}/10 (ср. ${effIntensity.toFixed(1)}/10)`
+                : `Сила ${ep.intensity}/10`;
+            const timelineCompactHtml = hasMultiSegs
+                ? renderCrisisIntensityTimelineHTML(ep, ep.endAt || getLocalDateTimeString(new Date()), { compact: true })
+                : '';
+
             if (ep.outcome === 'survived') {
-                let b = ep.survivalBonus;
-                if (!b || typeof b !== 'object') {
-                    const sim = { ...stats };
-                    b = applyCrisisSurvivalBonus(sim, ep.intensity, getCurrentJourneyDayNum(), durHrs);
+                if (durHrs + 1e-9 < MIN_CRISIS_REWARD_HOURS) {
+                    metaParts.push(`<span style="color:#888;">⏱️ &lt; 30 мин — награда не начислена</span>`);
+                } else {
+                    let b = ep.survivalBonus;
+                    if (!b || typeof b !== 'object') {
+                        const sim = { ...stats };
+                        b = applyCrisisSurvivalBonus(sim, effIntensity, getCurrentJourneyDayNum(), durHrs, { episode: ep, refEndAt: ep.endAt });
+                    }
+                    const xpVal = Number(b.xp) || 0;
+                    const df = Number(b.durationFactor) || getCrisisDurationBonusFactor(durHrs);
+                    const zf = Number(b.zoneFactor) || 1;
+                    const tf = Number(b.totalFactor) || Number((df + Math.max(0, zf - 1)).toFixed(2));
+                    const zPct = Math.round((zf - 1) * 100);
+                    dayXp += xpVal;
+                    metaParts.push(
+                        `<span style="color:#4CAF50;">Откат: 😰 ${Number(b.anxiety || 0).toFixed(2)}% · 🔥 ${Number(b.craving || 0).toFixed(2)}%</span>` +
+                        `<span style="color:#00f2fe;">🧠 +${Number(b.pfk || 0).toFixed(2)}%</span>` +
+                        `<span style="color:#96c93d;">🛡️ +${Number(b.selfcontrol || 0).toFixed(2)}%</span>` +
+                        `<span style="color:#b224ef; font-weight:bold;">⭐ +${xpVal} XP</span>` +
+                        `<span style="color:#ffd166;">×${tf.toFixed(2)}</span>` +
+                        (zPct > 0 ? `<span style="color:${zf >= 1.15 ? '#ff8a8a' : '#ffd166'};">зона +${zPct}%</span>` : '') +
+                        (b.tamedPeak ? `<span style="color:#6ee7b7;">🎯 Пик укрощён (+${Number(b.tamedPeakXp) || 25} XP)</span>` : '')
+                    );
                 }
-                const xpVal = Number(b.xp) || 0;
-                const df = Number(b.durationFactor) || getCrisisDurationBonusFactor(durHrs);
-                dayXp += xpVal;
-                metaParts.push(
-                    `<span style="color:#4CAF50;">Откат: 😰 ${Number(b.anxiety || 0).toFixed(2)}% · 🔥 ${Number(b.craving || 0).toFixed(2)}%</span>` +
-                    `<span style="color:#00f2fe;">🧠 +${Number(b.pfk || 0).toFixed(2)}%</span>` +
-                    `<span style="color:#96c93d;">🛡️ +${Number(b.selfcontrol || 0).toFixed(2)}%</span>` +
-                    `<span style="color:#b224ef; font-weight:bold;">⭐ +${xpVal} XP</span>` +
-                    `<span style="color:#ffd166;">×${df.toFixed(2)}</span>`
-                );
             }
 
             return `<div class="crisis-log-row">
                 <div class="crisis-log-row-top">
-                    <span>${statusBadge} · Сила ${ep.intensity}/10</span>
+                    <span>${statusBadge} · ${intensityLabel}</span>
                     <div class="crisis-log-actions">
                         <button type="button" class="crisis-log-edit-btn" title="Редактировать запись" onclick="openEditCrisisModal('${ep.id}')">✏️</button>
                         <button type="button" class="crisis-log-del-btn" title="Удалить запись" onclick="requestDeleteCrisisEpisode('${ep.id}')">Удалить</button>
                     </div>
                 </div>
                 <div class="crisis-log-row-time">${timeLine}</div>
+                ${timelineCompactHtml}
                 ${metaParts.length > 0 ? `<div class="crisis-log-row-meta">${metaParts.join('')}</div>` : ''}
             </div>`;
         }).join('');
@@ -9183,27 +9659,425 @@ const CHASER_STREAK_THRESHOLD = 14;
 const CHASER_WINDOW_DAYS = 7;
 const CHASER_DURATION_DAYS = 5;
 
+function normalizeCrisisSegments(rawSegments, startAt, endAt, fallbackIntensity) {
+    const baseLvl = Math.min(10, Math.max(1, Math.round(Number(fallbackIntensity) || 5)));
+    const startStr = (typeof startAt === 'string' && startAt.length >= 10) ? startAt.slice(0, 16) : '';
+    const endStr = (typeof endAt === 'string' && endAt.length >= 10) ? endAt.slice(0, 16) : null;
+    if (!startStr) return [{ at: startAt || '', intensity: baseLvl }];
+
+    const startMs = new Date(startStr).getTime();
+    const endMs = endStr ? new Date(endStr).getTime() : null;
+    let pts = [];
+    if (Array.isArray(rawSegments) && rawSegments.length > 0) {
+        rawSegments.forEach(seg => {
+            if (!seg || typeof seg !== 'object' || typeof seg.at !== 'string' || seg.at.length < 10) return;
+            const atClean = seg.at.slice(0, 16);
+            const atMs = new Date(atClean).getTime();
+            if (isNaN(atMs)) return;
+            if (!isNaN(startMs) && atMs < startMs) return;
+            if (endMs !== null && !isNaN(endMs) && atMs >= endMs) return;
+            pts.push({
+                at: atClean,
+                intensity: Math.min(10, Math.max(1, Math.round(Number(seg.intensity) || baseLvl)))
+            });
+        });
+    }
+
+    if (pts.length === 0) {
+        return [{ at: startStr, intensity: baseLvl }];
+    }
+
+    pts.sort((a, b) => a.at.localeCompare(b.at));
+    if (pts[0].at !== startStr) {
+        pts.unshift({ at: startStr, intensity: baseLvl });
+    }
+
+    // При совпадении времени до минуты оставляем последнее изменение, а затем склеиваем одинаковые соседние уровни
+    const dedupByTime = [];
+    pts.forEach(p => {
+        if (dedupByTime.length > 0 && dedupByTime[dedupByTime.length - 1].at === p.at) {
+            dedupByTime[dedupByTime.length - 1].intensity = p.intensity;
+        } else {
+            dedupByTime.push({ at: p.at, intensity: p.intensity });
+        }
+    });
+
+    const merged = [];
+    dedupByTime.forEach(p => {
+        if (merged.length === 0 || merged[merged.length - 1].intensity !== p.intensity) {
+            merged.push(p);
+        }
+    });
+    return merged.length > 0 ? merged : [{ at: startStr, intensity: baseLvl }];
+}
+
+function getCrisisInitialIntensity(ep) {
+    if (!ep) return 5;
+    if (Array.isArray(ep.segments) && ep.segments.length > 0) {
+        return Math.min(10, Math.max(1, Math.round(Number(ep.segments[0].intensity) || Number(ep.intensity) || 5)));
+    }
+    return Math.min(10, Math.max(1, Math.round(Number(ep.intensity) || 5)));
+}
+
+function getCrisisCurrentIntensity(ep) {
+    if (!ep) return 5;
+    if (Array.isArray(ep.segments) && ep.segments.length > 0) {
+        return Math.min(10, Math.max(1, Math.round(Number(ep.segments[ep.segments.length - 1].intensity) || Number(ep.intensity) || 5)));
+    }
+    return Math.min(10, Math.max(1, Math.round(Number(ep.intensity) || 5)));
+}
+
+function getCrisisTimelineBreakdown(ep, refEndAt = null) {
+    if (!ep || !ep.startAt) return [];
+    const startMs = new Date(ep.startAt).getTime();
+    if (isNaN(startMs)) return [];
+    let endStr = refEndAt || ep.endAt;
+    if (!endStr) endStr = getLocalDateTimeString(new Date());
+    let endMs = new Date(endStr).getTime();
+    if (isNaN(endMs) || endMs < startMs) endMs = startMs;
+
+    const segs = normalizeCrisisSegments(ep.segments, ep.startAt, ep.outcome === 'active' ? null : ep.endAt, ep.intensity);
+    const result = [];
+    for (let i = 0; i < segs.length; i++) {
+        const cur = segs[i];
+        const curStartMs = Math.max(startMs, new Date(cur.at).getTime());
+        if (curStartMs > endMs && i > 0) break;
+        const nextSeg = segs[i + 1];
+        const curEndMs = nextSeg ? Math.min(endMs, Math.max(curStartMs, new Date(nextSeg.at).getTime())) : endMs;
+        const durationMs = Math.max(0, curEndMs - curStartMs);
+        result.push({
+            index: i,
+            at: cur.at,
+            endAt: nextSeg ? nextSeg.at : endStr,
+            startOffsetMs: Math.max(0, curStartMs - startMs),
+            endOffsetMs: Math.max(0, curEndMs - startMs),
+            durationMs,
+            durationHrs: durationMs / 3600000,
+            intensity: cur.intensity,
+            isOngoing: ep.outcome === 'active' && i === segs.length - 1
+        });
+    }
+    return result;
+}
+
+function getCrisisEffectiveIntensity(ep, refEndAt = null) {
+    if (!ep) return 5;
+    const breakdown = getCrisisTimelineBreakdown(ep, refEndAt);
+    if (breakdown.length === 0) return Math.min(10, Math.max(1, Number(ep.intensity) || 5));
+    let totalDur = 0;
+    let weightedSum = 0;
+    breakdown.forEach(item => {
+        totalDur += item.durationMs;
+        weightedSum += item.durationMs * item.intensity;
+    });
+    if (totalDur <= 0) {
+        return getCrisisCurrentIntensity(ep);
+    }
+    return Math.min(10, Math.max(1, Number((weightedSum / totalDur).toFixed(2))));
+}
+
+function getCrisisIntensityTier(lvl) {
+    const n = Math.min(10, Math.max(1, Number(lvl) || 5));
+    if (n >= 8) return { cls: 'tier-high', dot: '🔴', label: 'Сильная' };
+    if (n >= 4) return { cls: 'tier-mid', dot: '🟡', label: 'Средняя' };
+    return { cls: 'tier-low', dot: '🟢', label: 'Слабая' };
+}
+
+function renderCrisisIntensityTimelineHTML(ep, refEndAt = null, options = null) {
+    if (!ep) return '';
+    const opts = options || {};
+    const compact = !!opts.compact;
+    const editable = !!opts.editable;
+    const onEditFn = opts.onEditFn || 'openCrisisSegmentModal';
+    const breakdown = getCrisisTimelineBreakdown(ep, refEndAt);
+    if (breakdown.length === 0) return '';
+
+    const eff = getCrisisEffectiveIntensity(ep, refEndAt);
+    const totalMs = breakdown.reduce((acc, s) => acc + s.durationMs, 0);
+
+    // Чтобы новый активный сегмент (даже при 0 мин в момент переключения) сразу был виден на цветной шкале
+    const rawWeights = breakdown.map(item => {
+        if (totalMs <= 0) return 100 / breakdown.length;
+        if (item.durationMs === 0) return item.isOngoing ? 14 : 6;
+        return Math.max(8, (item.durationMs / totalMs) * 100);
+    });
+    const weightSum = rawWeights.reduce((a, b) => a + b, 0) || 100;
+
+    const segHtml = breakdown.map((item, idx) => {
+        const tier = getCrisisIntensityTier(item.intensity);
+        const wPct = (rawWeights[idx] / weightSum) * 100;
+        const barTitle = `${item.intensity}/10 · ${formatCrisisDurationShort(item.durationHrs)}`;
+        const innerText = (!compact && wPct >= 14) ? `${item.intensity}/10` : '';
+        return `<div class="crisis-timeline-seg ${tier.cls}" style="width: ${wPct.toFixed(2)}%;" title="${barTitle}">${innerText}</div>`;
+    }).join('');
+
+    if (compact) {
+        const partsText = breakdown.map(item => {
+            const tier = getCrisisIntensityTier(item.intensity);
+            const durText = item.isOngoing && item.durationMs < 60000 ? 'сейчас' : formatCrisisDurationShort(item.durationHrs);
+            return `${tier.dot} ${durText} (${item.intensity}/10)`;
+        }).join(' → ');
+        return `<div style="margin: 4px 0 6px 0;">
+            <div class="crisis-timeline-bar compact">${segHtml}</div>
+            <div style="font-size: 11px; color: #bdbdbd; line-height: 1.35;">${partsText}</div>
+        </div>`;
+    }
+
+    const fmtOffset = (ms) => {
+        const mins = Math.max(0, Math.floor(ms / 60000));
+        const h = Math.floor(mins / 60);
+        const m = mins % 60;
+        return h > 0 ? `${h}ч ${String(m).padStart(2, '0')}м` : `${m}м`;
+    };
+    const distinctDates = new Set();
+    breakdown.forEach(item => {
+        if (typeof item.at === 'string' && item.at.length >= 10) distinctDates.add(item.at.slice(0, 10));
+        if (typeof item.endAt === 'string' && item.endAt.length >= 10) distinctDates.add(item.endAt.slice(0, 10));
+    });
+    const isMultiDay = distinctDates.size > 1;
+    const fmtClock = (dtStr) => {
+        if (typeof dtStr !== 'string' || !dtStr.includes('T')) return '';
+        const [dPart, tPart] = dtStr.split('T');
+        const hm = (tPart || '').slice(0, 5);
+        if (!isMultiDay) return hm;
+        const p = dPart.split('-');
+        return p.length === 3 ? `${p[2]}.${p[1]} ${hm}` : hm;
+    };
+
+    const labelsHtml = breakdown.map((item, idx) => {
+        const tier = getCrisisIntensityTier(item.intensity);
+        const durTxt = formatCrisisDurationShort(item.durationHrs);
+        let rangeTitle = '';
+        if (breakdown.length === 1) {
+            rangeTitle = item.isOngoing ? `С начала · идёт ${durTxt}` : `Весь период · ${durTxt}`;
+        } else if (idx === 0) {
+            rangeTitle = `Первые ${durTxt}`;
+        } else if (item.isOngoing) {
+            rangeTitle = `С ${fmtOffset(item.startOffsetMs)} · идёт ${durTxt} (сейчас)`;
+        } else {
+            rangeTitle = `С ${fmtOffset(item.startOffsetMs)} до ${fmtOffset(item.endOffsetMs)} (${durTxt})`;
+        }
+        const clockStart = fmtClock(item.at);
+        const clockEnd = item.isOngoing ? 'сейчас' : fmtClock(item.endAt);
+        const clockSub = clockStart ? `${clockStart} → ${clockEnd}` : '';
+        const actionBtn = (editable && idx > 0)
+            ? `<button type="button" class="crisis-seg-edit-btn" title="Изменить время или удалить период" onclick="${onEditFn}('${ep.id}', '${item.at}')">✏️</button>`
+            : '';
+
+        return `<div class="crisis-timeline-item ${tier.cls}">
+            <div class="crisis-timeline-item-left">
+                <div><b>${tier.dot} ${rangeTitle}</b></div>
+                ${clockSub ? `<div style="font-size:10px; color:#8e8e8e; font-family:monospace;">${clockSub}</div>` : ''}
+            </div>
+            <div class="crisis-timeline-item-right">
+                <span class="crisis-timeline-lvl-badge ${tier.cls}">${item.intensity}/10</span>
+                ${actionBtn}
+            </div>
+        </div>`;
+    }).join('');
+
+    const dailySquaresHtml = renderCrisisDaySquaresHTML(ep, refEndAt);
+
+    return `<div class="crisis-timeline-card">
+        <div class="crisis-timeline-head">
+            <span>📊 Шкала силы ломки по времени</span>
+            <span class="crisis-timeline-avg">${breakdown.length > 1 ? `<span>Средняя</span><span>${eff.toFixed(1)}/10</span>` : `<span>${eff.toFixed(0)}/10</span>`}</span>
+        </div>
+        <div class="crisis-timeline-bar">${segHtml}</div>
+        ${dailySquaresHtml}
+        <div class="crisis-timeline-labels">${labelsHtml}</div>
+    </div>`;
+}
+
+function getCrisisTierColor(lvl) {
+    const n = Math.min(10, Math.max(1, Number(lvl) || 5));
+    if (n >= 8) return '#ef4444';
+    if (n >= 4) return '#f8b500';
+    return '#10b981';
+}
+
+function getDayCrisisSegments24h(dateStr, crisesList = null, activeEndOverride = null) {
+    if (!dateStr) return [];
+    const list = Array.isArray(crisesList)
+        ? crisesList
+        : ((userProfile && Array.isArray(userProfile.cravingEpisodes)) ? userProfile.cravingEpisodes : []);
+    if (list.length === 0) return [];
+
+    const dayStartMs = new Date(dateStr + 'T00:00').getTime();
+    if (isNaN(dayStartMs)) return [];
+    const DAY_MS = 86400000;
+    const dayEndMs = dayStartMs + DAY_MS;
+    const todayStr = getLocalDateString(new Date());
+    const activeFallbackEnd = activeEndOverride || getLocalDateTimeString(new Date());
+
+    const rawSegs = [];
+    list.forEach(ep => {
+        if (!ep || !ep.startAt) return;
+        const epEndRef = ep.outcome === 'active' ? activeFallbackEnd : ep.endAt;
+        const breakdown = getCrisisTimelineBreakdown(ep, epEndRef);
+        breakdown.forEach(item => {
+            const sMs = new Date(item.at).getTime();
+            const eMs = new Date(item.endAt).getTime();
+            if (isNaN(sMs) || isNaN(eMs)) return;
+            const clipStart = Math.max(dayStartMs, sMs);
+            const clipEnd = Math.min(dayEndMs, eMs);
+            if (clipEnd > clipStart || (item.isOngoing && dateStr === todayStr && sMs >= dayStartMs && sMs < dayEndMs)) {
+                const startPct = Math.max(0, Math.min(100, ((clipStart - dayStartMs) / DAY_MS) * 100));
+                let endPct = Math.max(startPct, Math.min(100, ((clipEnd - dayStartMs) / DAY_MS) * 100));
+                if (item.isOngoing && (endPct - startPct) < 1.5) {
+                    endPct = Math.min(100, startPct + 2.5);
+                }
+                if (endPct > startPct) {
+                    rawSegs.push({
+                        startPct,
+                        endPct,
+                        intensity: item.intensity,
+                        durationMs: Math.max(0, clipEnd - clipStart),
+                        color: getCrisisTierColor(item.intensity)
+                    });
+                }
+            }
+        });
+    });
+
+    if (rawSegs.length === 0) return [];
+    if (rawSegs.length === 1) return rawSegs;
+
+    // Слияние возможных перекрытий между несколькими ломками за одни сутки (приоритет более высокой силе)
+    const points = new Set();
+    rawSegs.forEach(s => {
+        points.add(s.startPct);
+        points.add(s.endPct);
+    });
+    const sortedPts = Array.from(points).sort((a, b) => a - b);
+    const merged = [];
+    for (let i = 0; i < sortedPts.length - 1; i++) {
+        const a = sortedPts[i];
+        const b = sortedPts[i + 1];
+        if (b - a <= 1e-6) continue;
+        const mid = (a + b) / 2;
+        let maxInt = 0;
+        rawSegs.forEach(s => {
+            if (s.startPct <= mid && s.endPct >= mid && s.intensity > maxInt) {
+                maxInt = s.intensity;
+            }
+        });
+        if (maxInt > 0) {
+            const color = getCrisisTierColor(maxInt);
+            const durMs = ((b - a) / 100) * DAY_MS;
+            if (merged.length > 0 && Math.abs(merged[merged.length - 1].endPct - a) < 1e-4 && merged[merged.length - 1].color === color) {
+                merged[merged.length - 1].endPct = b;
+                merged[merged.length - 1].durationMs += durMs;
+                merged[merged.length - 1].intensity = Math.max(merged[merged.length - 1].intensity, maxInt);
+            } else {
+                merged.push({ startPct: a, endPct: b, intensity: maxInt, durationMs: durMs, color });
+            }
+        }
+    }
+    return merged;
+}
+
+function buildCrisisOverlayGradient(segments) {
+    if (!Array.isArray(segments) || segments.length === 0) return '';
+    const stops = [];
+    let cursor = 0;
+    segments.forEach(seg => {
+        const s = Math.max(cursor, Math.min(100, seg.startPct));
+        const e = Math.max(s, Math.min(100, seg.endPct));
+        if (s > cursor + 0.01) {
+            stops.push(`transparent ${cursor.toFixed(2)}%`);
+            stops.push(`transparent ${s.toFixed(2)}%`);
+        }
+        stops.push(`${seg.color} ${s.toFixed(2)}%`);
+        stops.push(`${seg.color} ${e.toFixed(2)}%`);
+        cursor = e;
+    });
+    if (cursor < 99.99) {
+        stops.push(`transparent ${cursor.toFixed(2)}%`);
+        stops.push(`transparent 100%`);
+    }
+    return `linear-gradient(to right, ${stops.join(', ')})`;
+}
+
+function renderCrisisDaySquaresHTML(ep, refEndAt = null) {
+    if (!ep || !ep.startAt) return '';
+    const startDateStr = ep.startAt.slice(0, 10);
+    const endRefStr = refEndAt || ep.endAt || getLocalDateTimeString(new Date());
+    let endDateStr = endRefStr.slice(0, 10);
+    if (endDateStr < startDateStr) endDateStr = startDateStr;
+
+    const startObj = new Date(startDateStr + 'T00:00:00');
+    const endObj = new Date(endDateStr + 'T00:00:00');
+    if (isNaN(startObj.getTime()) || isNaN(endObj.getTime())) return '';
+
+    const dayDates = [];
+    const cursor = new Date(startObj);
+    let safety = 0;
+    while (cursor <= endObj && safety < 366) {
+        dayDates.push(getLocalDateString(cursor));
+        cursor.setDate(cursor.getDate() + 1);
+        safety++;
+    }
+    if (dayDates.length === 0) dayDates.push(startDateStr);
+
+    const totalDays = dayDates.length;
+    const shownDates = totalDays > 10 ? dayDates.slice(-10) : dayDates;
+    const epEndOverride = ep.outcome === 'active' ? endRefStr : null;
+
+    const squaresHtml = shownDates.map(dStr => {
+        const segs = getDayCrisisSegments24h(dStr, [ep], epEndOverride);
+        const overlay = buildCrisisOverlayGradient(segs);
+        const dayMs = segs.reduce((acc, s) => acc + (s.durationMs || 0), 0);
+        const dayHrs = dayMs / 3600000;
+        const shortDate = dStr.length === 10 ? `${dStr.slice(8, 10)}.${dStr.slice(5, 7)}` : dStr;
+        const durBadge = dayHrs >= (1 / 60) ? formatCrisisDurationShort(dayHrs) : (ep.outcome === 'active' ? 'сейчас' : '0м');
+        const bgStyle = overlay ? `${overlay}, #242424` : '#242424';
+        return `<div class="crisis-day-square-item" title="${shortDate} · ${durBadge}">
+            <div class="crisis-day-square" style="background: ${bgStyle};"></div>
+            <div class="crisis-day-square-date">${shortDate}</div>
+            <div class="crisis-day-square-dur">${durBadge}</div>
+        </div>`;
+    }).join('');
+
+    const countLabel = totalDays > 10 ? `Последние 10 из ${totalDays} дн.` : `${totalDays} дн.`;
+    return `<div class="crisis-days-wrap">
+        <div class="crisis-days-head">
+            <span>📅 По дням (00:00–24:00)</span>
+            <span>${countLabel}</span>
+        </div>
+        <div class="crisis-days-grid">${squaresHtml}</div>
+    </div>`;
+}
+
 function sanitizeCravingEpisodes(raw) {
     if (!Array.isArray(raw)) return [];
     return raw
         .filter(ep => ep && typeof ep === 'object' && typeof ep.startAt === 'string' && ep.startAt.length >= 10)
         .map((ep, idx) => {
-            const intensity = Math.min(10, Math.max(1, Math.round(Number(ep.intensity) || 5)));
+            const rawIntensity = Math.min(10, Math.max(1, Math.round(Number(ep.intensity) || 5)));
             const outcome = (ep.outcome === 'survived' || ep.outcome === 'relapsed') ? ep.outcome : 'active';
+            const cleanStart = ep.startAt.slice(0, 16);
+            const cleanEnd = (typeof ep.endAt === 'string' && ep.endAt.length >= 10) ? ep.endAt.slice(0, 16) : null;
+            const segs = normalizeCrisisSegments(ep.segments, cleanStart, outcome === 'active' ? null : cleanEnd, rawIntensity);
+            const currentLvl = segs.length > 0 ? segs[segs.length - 1].intensity : rawIntensity;
             const cleanEp = {
                 id: ep.id || ('crisis_' + ep.startAt + '_' + idx),
-                startAt: ep.startAt.slice(0, 16),
-                endAt: (typeof ep.endAt === 'string' && ep.endAt.length >= 10) ? ep.endAt.slice(0, 16) : null,
-                intensity,
+                startAt: cleanStart,
+                endAt: cleanEnd,
+                intensity: currentLvl,
                 outcome
             };
-            if (ep.startImpact && typeof ep.startImpact === 'object') {
+            if (segs.length > 1 || (Array.isArray(ep.segments) && ep.segments.length > 0)) {
+                cleanEp.segments = segs;
+            }
+            const cleanDurationOk = !(outcome === 'survived' && cleanEp.endAt && getCrisisDurationHours(cleanEp.startAt, cleanEp.endAt) + 1e-9 < MIN_CRISIS_REWARD_HOURS);
+            if (cleanDurationOk && ep.startImpact && typeof ep.startImpact === 'object') {
                 cleanEp.startImpact = {
                     anxiety: Number(ep.startImpact.anxiety) || 0,
                     craving: Number(ep.startImpact.craving) || 0
                 };
             }
-            if (ep.survivalBonus && typeof ep.survivalBonus === 'object') {
+            if (cleanDurationOk && ep.survivalBonus && typeof ep.survivalBonus === 'object') {
                 cleanEp.survivalBonus = {
                     anxiety: Number(ep.survivalBonus.anxiety) || 0,
                     craving: Number(ep.survivalBonus.craving) || 0,
@@ -9212,7 +10086,11 @@ function sanitizeCravingEpisodes(raw) {
                     esteem: Number(ep.survivalBonus.esteem) || 0,
                     xp: Number(ep.survivalBonus.xp) || 0,
                     durationFactor: Number(ep.survivalBonus.durationFactor) || 1,
-                    durationHours: Number(ep.survivalBonus.durationHours) || 0
+                    durationHours: Number(ep.survivalBonus.durationHours) || 0,
+                    zoneFactor: Number(ep.survivalBonus.zoneFactor) || 1,
+                    totalFactor: Number(ep.survivalBonus.totalFactor) || Number(((Number(ep.survivalBonus.durationFactor) || 1) + Math.max(0, (Number(ep.survivalBonus.zoneFactor) || 1) - 1)).toFixed(2)),
+                    tamedPeak: !!ep.survivalBonus.tamedPeak,
+                    tamedPeakXp: Number(ep.survivalBonus.tamedPeakXp) || 0
                 };
             }
             return cleanEp;
@@ -9239,10 +10117,34 @@ function getCrisesOnDate(dateStr) {
     });
 }
 
-function getCrisisForDayIndex(dateStr) {
-    const list = getCrisesOnDate(dateStr);
+function getCrisisForDayIndex(dateStr, customList = null) {
+    let list;
+    if (Array.isArray(customList)) {
+        const todayStr = getLocalDateString(new Date());
+        list = customList.filter(ep => {
+            const sDate = ep.startAt.split('T')[0];
+            let eDate = ep.endAt ? ep.endAt.split('T')[0] : todayStr;
+            if (eDate < sDate) eDate = sDate;
+            return dateStr >= sDate && dateStr <= eDate;
+        });
+    } else {
+        list = getCrisesOnDate(dateStr);
+    }
+    list = list.filter(ep => {
+        if (ep.outcome === 'active') return true;
+        if (ep.outcome === 'survived') {
+            return getCrisisDurationHours(ep.startAt, ep.endAt) + 1e-9 >= MIN_CRISIS_REWARD_HOURS;
+        }
+        return true;
+    });
     if (list.length === 0) return null;
-    return list.reduce((best, cur) => (!best || cur.intensity > best.intensity) ? cur : best, null);
+    const best = list.reduce((acc, cur) => {
+        const curEff = getCrisisEffectiveIntensity(cur);
+        const accEff = acc ? getCrisisEffectiveIntensity(acc) : -1;
+        return (!acc || curEff > accEff) ? cur : acc;
+    }, null);
+    if (!best) return null;
+    return { ...best, intensity: getCrisisEffectiveIntensity(best) };
 }
 
 function createPhaseTimelineState() {
@@ -9449,20 +10351,128 @@ function getCrisisDurationHours(startAt, endAt) {
 
 function getCrisisDurationBonusFactor(durationHours) {
     const hrs = Math.max(0, Number(durationHours) || 0);
-    if (hrs <= 0.25) return 1.0;
-    // Мягкий рост за выдержку до потолка 2.00x (~11.4ч+), чтобы длинные волны ценились выше, но без эксплойта
-    return Number((1 + Math.min(1.0, Math.sqrt(hrs - 0.25) * 0.30)).toFixed(2));
+    if (hrs + 1e-9 < MIN_CRISIS_REWARD_HOURS) return 0;
+    // Мягкий рост за выдержку от 30 минут (×1.00) до потолка ×2.00 (~11.6ч+), чтобы длинные волны ценились выше, но без эксплойта
+    return Number((1 + Math.min(1.0, Math.sqrt(Math.max(0, hrs - MIN_CRISIS_REWARD_HOURS)) * 0.30)).toFixed(2));
 }
 
-function applyCrisisSurvivalBonus(targetStats, intensity, dayNum = 0, durationHours = 0) {
+function getCrisisIntensityBonusProfile(ep, refEndAt = null) {
+    if (!ep) {
+        return {
+            zoneFactor: 1,
+            midShare: 0,
+            highShare: 0,
+            lowMs: 0,
+            midMs: 0,
+            highMs: 0,
+            totalMs: 0,
+            peakIntensity: 5,
+            finalIntensity: 5,
+            tamedPeak: false,
+            tamedPeakXp: 0
+        };
+    }
+    const breakdown = getCrisisTimelineBreakdown(ep, refEndAt);
+    if (breakdown.length === 0) {
+        const lvl = Math.min(10, Math.max(1, Number(ep.intensity) || 5));
+        const zoneFactor = lvl >= 8 ? 1.25 : (lvl >= 4 ? 1.10 : 1.00);
+        return {
+            zoneFactor,
+            midShare: lvl >= 4 && lvl <= 7 ? 1 : 0,
+            highShare: lvl >= 8 ? 1 : 0,
+            lowMs: 0,
+            midMs: 0,
+            highMs: 0,
+            totalMs: 0,
+            peakIntensity: lvl,
+            finalIntensity: lvl,
+            tamedPeak: false,
+            tamedPeakXp: 0
+        };
+    }
+    let totalMs = 0;
+    let lowMs = 0;
+    let midMs = 0;
+    let highMs = 0;
+    let peakIntensity = 1;
+    breakdown.forEach(item => {
+        totalMs += item.durationMs;
+        if (item.intensity >= 8) highMs += item.durationMs;
+        else if (item.intensity >= 4) midMs += item.durationMs;
+        else lowMs += item.durationMs;
+        if (item.intensity > peakIntensity) peakIntensity = item.intensity;
+    });
+    const finalIntensity = breakdown[breakdown.length - 1].intensity;
+    let midShare = 0;
+    let highShare = 0;
+    if (totalMs > 0) {
+        midShare = midMs / totalMs;
+        highShare = highMs / totalMs;
+    } else {
+        const lvl = Math.min(10, Math.max(1, Number(ep.intensity) || 5));
+        if (lvl >= 8) highShare = 1;
+        else if (lvl >= 4) midShare = 1;
+    }
+    const zoneFactor = Number((1 + midShare * 0.10 + highShare * 0.25).toFixed(2));
+    const minDurationOk = (totalMs / 3600000) + 1e-9 >= MIN_CRISIS_REWARD_HOURS;
+    const meaningfulPeakTime = (highMs >= 5 * 60000) || (highShare >= 0.10);
+    const tamedPeak = Boolean(minDurationOk && breakdown.length > 1 && peakIntensity >= 8 && finalIntensity <= 4 && meaningfulPeakTime);
+    const tamedPeakXp = tamedPeak ? 25 : 0;
+    return {
+        zoneFactor,
+        midShare,
+        highShare,
+        lowMs,
+        midMs,
+        highMs,
+        totalMs,
+        peakIntensity,
+        finalIntensity,
+        tamedPeak,
+        tamedPeakXp
+    };
+}
+
+function applyCrisisSurvivalBonus(targetStats, intensity, dayNum = 0, durationHours = 0, bonusOpts = null) {
     const s = targetStats || stats;
     const lvl = Math.min(10, Math.max(1, Number(intensity) || 5));
     const dNum = Math.max(0, Number(dayNum) || 0);
     const durHrs = Math.max(0, Number(durationHours) || 0);
+    if (durHrs + 1e-9 < MIN_CRISIS_REWARD_HOURS) {
+        return {
+            anxiety: 0,
+            craving: 0,
+            pfk: 0,
+            selfcontrol: 0,
+            esteem: 0,
+            xp: 0,
+            durationFactor: 0,
+            durationHours: durHrs,
+            zoneFactor: 1,
+            totalFactor: 0,
+            tamedPeak: false,
+            tamedPeakXp: 0,
+            belowMinDuration: true
+        };
+    }
+
+    let profile;
+    if (bonusOpts && bonusOpts.episode) {
+        profile = getCrisisIntensityBonusProfile(bonusOpts.episode, bonusOpts.refEndAt || null);
+    } else if (bonusOpts && typeof bonusOpts.zoneFactor === 'number') {
+        profile = bonusOpts;
+    } else {
+        const fallbackZoneFactor = lvl >= 8 ? 1.25 : (lvl >= 4 ? 1.10 : 1.00);
+        profile = { zoneFactor: fallbackZoneFactor, tamedPeak: false, tamedPeakXp: 0 };
+    }
+
     const durFactor = getCrisisDurationBonusFactor(durHrs);
-    const reliefDurFactor = 1 + (durFactor - 1) * 0.5; // откат тревоги и тяги до 1.50x
+    const zoneFactor = Math.max(1, Number(profile.zoneFactor) || 1);
+    const zoneBonus = Math.max(0, zoneFactor - 1);
+    const totalFactor = Number((durFactor + zoneBonus).toFixed(2));
+    const reliefDurFactor = 1 + (durFactor - 1) * 0.5 + zoneBonus * 0.5;
     const timeFactor = Math.max(0.25, Math.sqrt(getMultiplier(dNum)));
-    const baseGain = (0.12 + lvl * 0.025) * durFactor;
+    const baseGain = (0.12 + lvl * 0.025) * totalFactor;
 
     const old = { ...s };
     const excessAnx = Math.max(0, (s.anxiety || MIN_ANXIETY) - MIN_ANXIETY);
@@ -9477,7 +10487,9 @@ function applyCrisisSurvivalBonus(targetStats, intensity, dayNum = 0, durationHo
     s.selfcontrol = applyUncappedStatGrowth(s.selfcontrol || 0, baseGain, timeFactor);
     s.esteem = applySecondaryStatGrowth(s.esteem || 0, baseGain * 0.7, timeFactor);
 
-    const xp = Math.round((20 + lvl * 8) * durFactor);
+    const tamedPeak = Boolean(profile.tamedPeak);
+    const tamedPeakXp = tamedPeak ? (Number(profile.tamedPeakXp) || 25) : 0;
+    const xp = Math.round((20 + lvl * 8) * totalFactor) + tamedPeakXp;
     return {
         anxiety: s.anxiety - old.anxiety,
         craving: s.craving - old.craving,
@@ -9486,7 +10498,11 @@ function applyCrisisSurvivalBonus(targetStats, intensity, dayNum = 0, durationHo
         esteem: s.esteem - old.esteem,
         xp,
         durationFactor: durFactor,
-        durationHours: durHrs
+        durationHours: durHrs,
+        zoneFactor,
+        totalFactor,
+        tamedPeak,
+        tamedPeakXp
     };
 }
 
@@ -9519,7 +10535,10 @@ function getCurrentPhaseInfo() {
     const wProf = getWithdrawalProfile();
     const activeCrisis = getActiveCrisisEpisode();
     if (activeCrisis) {
-        const mods = getPhaseModifiers({ key: 'crisis', intensity: activeCrisis.intensity });
+        const curLvl = getCrisisCurrentIntensity(activeCrisis);
+        const effLvl = getCrisisEffectiveIntensity(activeCrisis);
+        const hasMultiSegs = Array.isArray(activeCrisis.segments) && activeCrisis.segments.length > 1;
+        const mods = getPhaseModifiers({ key: 'crisis', intensity: effLvl });
         const startMs = new Date(activeCrisis.startAt).getTime();
         const elapsedMs = Math.max(0, Date.now() - (isNaN(startMs) ? Date.now() : startMs));
         const hrs = Math.floor(elapsedMs / 3600000);
@@ -9527,10 +10546,12 @@ function getCurrentPhaseInfo() {
         return {
             key: 'crisis',
             icon: '⚡',
-            title: `Фаза ломки (Сила ${activeCrisis.intensity}/10)`,
-            sub: `идёт ${hrs}ч ${String(mins).padStart(2, '0')}м · держитесь, это не срыв`,
+            title: hasMultiSegs
+                ? `Фаза ломки (Сейчас ${curLvl}/10 · ср. ${effLvl.toFixed(1)})`
+                : `Фаза ломки (Сила ${curLvl}/10)`,
+            sub: `идёт ${hrs}ч ${String(mins).padStart(2, '0')}м · нажмите на кнопку ломки для правки или завершения`,
             mods,
-            tooltip: `<b>⚡ Фаза ломки (Сила ${activeCrisis.intensity}/10)</b><br>Зафиксирована вами вручную. Высший приоритет над остальными фазами.<br><br><b>Влияние на шкалы:</b><br>• ПФК / Самоконтроль / Осознанность: <b>${mods.willpower.toFixed(2)}×</b> (закалка воли)<br>• Вознаграждение / Ясность / Мотивация: <b>${mods.secondary.toFixed(2)}×</b><br>• Энергия: <b>${mods.energy.toFixed(2)}×</b><br>• При завершении без срыва — откат тяги/тревоги и бонус XP + ПФК.`
+            tooltip: `<b>⚡ Фаза ломки (Сейчас ${curLvl}/10${hasMultiSegs ? `, ср. ${effLvl.toFixed(1)}/10` : ''})</b><br>Зафиксирована вами вручную. Высший приоритет над остальными фазами.<br><br><b>Влияние на шкалы:</b><br>• ПФК / Самоконтроль / Осознанность: <b>${mods.willpower.toFixed(2)}×</b> (закалка воли)<br>• Вознаграждение / Ясность / Мотивация: <b>${mods.secondary.toFixed(2)}×</b><br>• Энергия: <b>${mods.energy.toFixed(2)}×</b><br>• При завершении без срыва — откат тяги/тревоги и бонус XP + ПФК с учётом всех периодов силы.`
         };
     }
 
@@ -9675,8 +10696,13 @@ function updateCrisisButtonUI() {
         const elapsedMs = Math.max(0, Date.now() - (isNaN(startMs) ? Date.now() : startMs));
         const hrs = Math.floor(elapsedMs / 3600000);
         const mins = Math.floor((elapsedMs % 3600000) / 60000);
+        const curLvl = getCrisisCurrentIntensity(active);
         btn.classList.add('active-crisis');
-        btn.innerText = `✅ Ломка отступила (${hrs}ч ${String(mins).padStart(2, '0')}м · ${active.intensity}/10)`;
+        if (elapsedMs < MIN_CRISIS_REWARD_HOURS * 3600000) {
+            btn.innerText = `⏳ Ломка (${mins}/30 мин · ${curLvl}/10 · ✏️)`;
+        } else {
+            btn.innerText = `✅ Ломка (${hrs}ч ${String(mins).padStart(2, '0')}м · ${curLvl}/10 · ✏️)`;
+        }
     } else {
         btn.classList.remove('active-crisis');
         btn.innerText = '⚡ Зафиксировать ломку';
@@ -9731,7 +10757,7 @@ function updateCrisisStartPreview() {
     const mods = getPhaseModifiers({ key: 'crisis', intensity: lvl });
     box.innerHTML = `<b>Эффект старта при силе ${lvl}/10:</b><br>` +
         `😰 Тревожность: <b>+${estAnx.toFixed(2)}%</b> · 🔥 Тяга: <b>+${estCrav.toFixed(2)}%</b><br>` +
-        `🛡️ Пока держитесь: ПФК и Самоконтроль растут на <b>${mods.willpower.toFixed(2)}×</b>, квесты чаще поддерживают Тягу и Тревогу.`;
+        `🛡️ При удержании от <b>30 мин подряд</b>: ПФК и Самоконтроль растут на <b>${mods.willpower.toFixed(2)}×</b> + бонус стойкости при завершении.`;
 }
 
 function confirmCrisisStart() {
@@ -9760,6 +10786,7 @@ function confirmCrisisStart() {
         startAt,
         endAt: null,
         intensity,
+        segments: [{ at: startAt, intensity }],
         outcome: 'active'
     };
     userProfile.cravingEpisodes.push(ep);
@@ -9789,7 +10816,8 @@ function confirmCrisisStart() {
     }
 
     const impact = applyCrisisStartImpact(stats, intensity);
-    ep.startImpact = impact;
+    const savedEp = userProfile.cravingEpisodes.find(item => item.id === ep.id) || ep;
+    savedEp.startImpact = impact;
     updatePeakStats(stats, userProfile.currentStreak || 0);
     updateAllStatsUI();
     showFloatingText('anxiety', impact.anxiety, true, 1200);
@@ -9807,7 +10835,423 @@ function confirmCrisisStart() {
     renderCalendarNotes();
     renderLogs();
     saveData();
-    showAppNotification('⚡ Фаза ломки началась', `Сила ${intensity}/10 · Держитесь! Когда отступит — нажмите кнопку завершения.`, '#f8b500', 2600);
+    showAppNotification('⚡ Фаза ломки началась', `Сила ${intensity}/10 · Держитесь! Нажмите на кнопку ломки, чтобы изменить силу или завершить.`, '#f8b500', 2600);
+}
+
+function updateCrisisLiveEditPreview() {
+    const slider = document.getElementById('crisis-live-intensity-input');
+    const badge = document.getElementById('crisis-live-intensity-badge');
+    if (!slider || !badge) return;
+    const lvl = Math.min(10, Math.max(1, parseInt(slider.value) || 5));
+    const tier = getCrisisIntensityTier(lvl);
+    let color = '#ffd166', bg = 'rgba(248,181,0,0.2)';
+    if (lvl <= 3) { color = '#6ee7b7'; bg = 'rgba(16,185,129,0.2)'; }
+    else if (lvl >= 8) { color = '#ff8a8a'; bg = 'rgba(255,68,68,0.22)'; }
+    badge.innerText = `${lvl} / 10 · ${tier.label}`;
+    badge.style.color = color;
+    badge.style.background = bg;
+}
+
+function renderActiveCrisisEndTimeline(active) {
+    const wrap = document.getElementById('crisis-end-timeline');
+    if (!wrap) return;
+    if (!active) { wrap.innerHTML = ''; return; }
+    wrap.innerHTML = renderCrisisIntensityTimelineHTML(active, getLocalDateTimeString(new Date()), {
+        editable: true,
+        onDeleteFn: 'removeCrisisSegmentFromModal'
+    });
+}
+
+function refreshCrisisEndModalHeader(active) {
+    const sumEl = document.getElementById('crisis-end-summary');
+    if (!sumEl || !active) return;
+    const sDate = new Date(active.startAt);
+    const startFmt = isNaN(sDate.getTime()) ? active.startAt : sDate.toLocaleString('ru-RU', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+    const curLvl = getCrisisCurrentIntensity(active);
+    const effLvl = getCrisisEffectiveIntensity(active);
+    const hasMulti = Array.isArray(active.segments) && active.segments.length > 1;
+    sumEl.innerHTML = `<b>Активная ломка:</b> старт ${startFmt} · Сейчас <b>${curLvl}/10</b>${hasMulti ? ` · Ср. <b>${effLvl.toFixed(1)}/10</b>` : ''}`;
+}
+
+function openCrisisLiveIntensityModal() {
+    const active = getActiveCrisisEpisode();
+    if (!active) return;
+    playSound('click');
+    toggleActiveCrisisStartEdit(false, true);
+    const [dStr, tStr] = getLocalDateTimeString(new Date()).split('T');
+    document.getElementById('crisis-live-change-date').value = dStr;
+    document.getElementById('crisis-live-change-time').value = tStr;
+    document.getElementById('crisis-live-intensity-input').value = getCrisisCurrentIntensity(active);
+    updateCrisisLiveEditPreview();
+    document.getElementById('crisis-live-intensity-modal').style.display = 'flex';
+}
+
+function closeCrisisLiveIntensityModal(event, silent = false) {
+    if (event && !silent) playSound('click');
+    const modal = document.getElementById('crisis-live-intensity-modal');
+    if (modal) modal.style.display = 'none';
+}
+
+function applyActiveCrisisIntensityChange() {
+    const active = getActiveCrisisEpisode();
+    if (!active) return;
+    const slider = document.getElementById('crisis-live-intensity-input');
+    const cDate = document.getElementById('crisis-live-change-date').value;
+    const cTime = document.getElementById('crisis-live-change-time').value;
+    if (!cDate || !cTime) {
+        showAppNotification('Ошибка', 'Укажите дату и время смены силы ломки.', '#ff4444');
+        return;
+    }
+    const changeAt = `${cDate}T${cTime}`;
+    const startMs = new Date(active.startAt).getTime();
+    const changeMs = new Date(changeAt).getTime();
+    if (isNaN(changeMs) || changeMs < startMs) {
+        showAppNotification('Ошибка', 'Время смены силы не может быть раньше старта ломки.', '#ff4444');
+        return;
+    }
+    if (changeMs > Date.now() + 60000) {
+        showAppNotification('Ошибка', 'Нельзя указать время смены в будущем.', '#ff4444');
+        return;
+    }
+    const newLvl = Math.min(10, Math.max(1, parseInt(slider.value) || 5));
+    const currentSegs = normalizeCrisisSegments(active.segments, active.startAt, null, active.intensity);
+    currentSegs.push({ at: changeAt, intensity: newLvl });
+    active.segments = normalizeCrisisSegments(currentSegs, active.startAt, null, active.intensity);
+    active.intensity = getCrisisCurrentIntensity(active);
+    userProfile.cravingEpisodes = sanitizeCravingEpisodes(userProfile.cravingEpisodes);
+
+    const updatedActive = getActiveCrisisEpisode();
+    playSound('click');
+    vibrate(45);
+    closeCrisisLiveIntensityModal(null, true);
+    refreshCrisisEndModalHeader(updatedActive);
+    updateCrisisEndPreview();
+    renderActiveCrisisEndTimeline(updatedActive);
+    updateCrisisButtonUI();
+    if (typeof updatePhaseBannerUI === 'function') updatePhaseBannerUI();
+    renderLogs();
+    if (currentNoteDateStr) renderNoteModalCrises(currentNoteDateStr);
+    if (document.getElementById('stats-view') && document.getElementById('stats-view').classList.contains('active')) renderStats();
+    saveData();
+    showAppNotification('Сила обновлена', `С ${cTime} установлена сила ${newLvl}/10. Шкала времени обновлена.`, '#a78bfa', 2200);
+}
+
+let editingCrisisSegState = { episodeId: null, segAt: null };
+
+function updateCrisisSegmentEditBadge() {
+    const slider = document.getElementById('seg-edit-intensity-input');
+    const badge = document.getElementById('seg-edit-intensity-badge');
+    if (!slider || !badge) return;
+    const lvl = Math.min(10, Math.max(1, parseInt(slider.value) || 5));
+    const tier = getCrisisIntensityTier(lvl);
+    let color = '#ffd166', bg = 'rgba(248,181,0,0.2)';
+    if (lvl <= 3) { color = '#6ee7b7'; bg = 'rgba(16,185,129,0.2)'; }
+    else if (lvl >= 8) { color = '#ff8a8a'; bg = 'rgba(255,68,68,0.22)'; }
+    badge.innerText = `${lvl} / 10 · ${tier.label}`;
+    badge.style.color = color;
+    badge.style.background = bg;
+}
+
+function openCrisisSegmentModal(episodeId, segAt) {
+    if (!userProfile || !Array.isArray(userProfile.cravingEpisodes)) return;
+    const ep = userProfile.cravingEpisodes.find(item => item.id === episodeId);
+    if (!ep || !Array.isArray(ep.segments)) return;
+    const seg = ep.segments.find(s => s.at === segAt);
+    if (!seg) return;
+
+    playSound('click');
+    editingCrisisSegState = { episodeId, segAt };
+    const [dPart, tPart] = (seg.at || '').split('T');
+    document.getElementById('seg-edit-date').value = dPart || '';
+    document.getElementById('seg-edit-time').value = (tPart || '00:00').slice(0, 5);
+    document.getElementById('seg-edit-intensity-input').value = seg.intensity;
+    updateCrisisSegmentEditBadge();
+
+    const infoEl = document.getElementById('seg-edit-info');
+    if (infoEl) {
+        const tier = getCrisisIntensityTier(seg.intensity);
+        infoEl.innerHTML = `<b>Выбранный период:</b> ${tier.dot} ${seg.intensity}/10 · старт ${formatCrisisDateRU(dPart)} ${(tPart || '').slice(0, 5)}`;
+    }
+    document.getElementById('edit-crisis-segment-modal').style.display = 'flex';
+}
+
+function closeCrisisSegmentModal(event) {
+    if (event) playSound('click');
+    editingCrisisSegState = { episodeId: null, segAt: null };
+    const modal = document.getElementById('edit-crisis-segment-modal');
+    if (modal) modal.style.display = 'none';
+}
+
+function saveCrisisSegmentFromModal() {
+    const { episodeId, segAt } = editingCrisisSegState || {};
+    if (!episodeId || !segAt || !userProfile || !Array.isArray(userProfile.cravingEpisodes)) return;
+    const ep = userProfile.cravingEpisodes.find(item => item.id === episodeId);
+    if (!ep || !Array.isArray(ep.segments)) { closeCrisisSegmentModal(); return; }
+
+    const newDate = document.getElementById('seg-edit-date').value;
+    const newTime = document.getElementById('seg-edit-time').value;
+    const newLvl = Math.min(10, Math.max(1, parseInt(document.getElementById('seg-edit-intensity-input').value) || 5));
+    if (!newDate || !newTime) {
+        showAppNotification('Ошибка', 'Укажите дату и время периода.', '#ff4444');
+        return;
+    }
+
+    const newAt = `${newDate}T${newTime}`;
+    const newMs = new Date(newAt).getTime();
+    const startMs = new Date(ep.startAt).getTime();
+    if (isNaN(newMs)) {
+        showAppNotification('Ошибка', 'Некорректные дата или время.', '#ff4444');
+        return;
+    }
+    if (!isNaN(startMs) && newMs <= startMs) {
+        showAppNotification('Ошибка', 'Время периода должно быть позже начала ломки.', '#ff4444');
+        return;
+    }
+    if (ep.outcome !== 'active' && ep.endAt) {
+        const endMs = new Date(ep.endAt).getTime();
+        if (!isNaN(endMs) && newMs >= endMs) {
+            showAppNotification('Ошибка', 'Время периода должно быть раньше окончания ломки.', '#ff4444');
+            return;
+        }
+    } else if (ep.outcome === 'active' && newMs > Date.now() + 60000) {
+        showAppNotification('Ошибка', 'Нельзя указать время смены в будущем.', '#ff4444');
+        return;
+    }
+
+    const nextSegs = ep.segments.map(s => (s.at === segAt ? { at: newAt, intensity: newLvl } : { ...s }));
+    ep.segments = normalizeCrisisSegments(nextSegs, ep.startAt, ep.outcome === 'active' ? null : ep.endAt, getCrisisInitialIntensity(ep));
+    ep.intensity = getCrisisCurrentIntensity(ep);
+    userProfile.cravingEpisodes = sanitizeCravingEpisodes(userProfile.cravingEpisodes);
+
+    playSound('click');
+    vibrate(40);
+    closeCrisisSegmentModal();
+
+    const freshEp = userProfile.cravingEpisodes.find(item => item.id === episodeId);
+    if (document.getElementById('crisis-end-modal').style.display === 'flex') {
+        refreshCrisisEndModalHeader(freshEp);
+        updateCrisisEndPreview();
+        renderActiveCrisisEndTimeline(freshEp);
+    }
+    if (document.getElementById('edit-crisis-modal').style.display === 'flex' && editingCrisisId === episodeId) {
+        updateEditCrisisPreview();
+    }
+    updateCrisisButtonUI();
+    if (typeof updatePhaseBannerUI === 'function') updatePhaseBannerUI();
+    renderLogs();
+    if (currentNoteDateStr) renderNoteModalCrises(currentNoteDateStr);
+    if (document.getElementById('stats-view') && document.getElementById('stats-view').classList.contains('active')) renderStats();
+    saveData();
+    showAppNotification('Период обновлён', `С ${newTime} установлена сила ${newLvl}/10.`, '#ffd166', 2000);
+}
+
+function deleteCrisisSegmentFromEditModal() {
+    const { episodeId, segAt } = editingCrisisSegState || {};
+    if (!episodeId || !segAt) { closeCrisisSegmentModal(); return; }
+    closeCrisisSegmentModal();
+    removeCrisisSegmentFromModal(episodeId, segAt);
+}
+
+function removeCrisisSegmentFromModal(episodeId, segAt) {
+    if (!userProfile || !Array.isArray(userProfile.cravingEpisodes)) return;
+    const ep = userProfile.cravingEpisodes.find(item => item.id === episodeId);
+    if (!ep || !Array.isArray(ep.segments)) return;
+    const nextSegs = ep.segments.filter(s => s.at !== segAt);
+    ep.segments = normalizeCrisisSegments(nextSegs, ep.startAt, ep.outcome === 'active' ? null : ep.endAt, ep.intensity);
+    ep.intensity = getCrisisCurrentIntensity(ep);
+    userProfile.cravingEpisodes = sanitizeCravingEpisodes(userProfile.cravingEpisodes);
+    playSound('click');
+
+    const freshEp = userProfile.cravingEpisodes.find(item => item.id === episodeId);
+    if (document.getElementById('crisis-end-modal').style.display === 'flex') {
+        refreshCrisisEndModalHeader(freshEp);
+        updateCrisisEndPreview();
+        renderActiveCrisisEndTimeline(freshEp);
+    }
+    if (document.getElementById('edit-crisis-modal').style.display === 'flex' && editingCrisisId === episodeId) {
+        updateEditCrisisPreview();
+    }
+    updateCrisisButtonUI();
+    if (typeof updatePhaseBannerUI === 'function') updatePhaseBannerUI();
+    renderLogs();
+    if (currentNoteDateStr) renderNoteModalCrises(currentNoteDateStr);
+    saveData();
+}
+
+function updateCrisisStartEditIntensityPreview() {
+    const slider = document.getElementById('crisis-start-edit-intensity');
+    const badge = document.getElementById('crisis-start-edit-intensity-badge');
+    if (!slider || !badge) return;
+    const lvl = Math.min(10, Math.max(1, parseInt(slider.value) || 5));
+    const tier = getCrisisIntensityTier(lvl);
+    let color = '#ffd166', bg = 'rgba(248,181,0,0.2)';
+    if (lvl <= 3) { color = '#6ee7b7'; bg = 'rgba(16,185,129,0.2)'; }
+    else if (lvl >= 8) { color = '#ff8a8a'; bg = 'rgba(255,68,68,0.22)'; }
+    badge.innerText = `${lvl} / 10 · ${tier.label}`;
+    badge.style.color = color;
+    badge.style.background = bg;
+}
+
+function toggleActiveCrisisStartEdit(forceState, silent = false) {
+    const panel = document.getElementById('crisis-start-edit-panel');
+    if (!panel) return;
+    const shouldShow = (typeof forceState === 'boolean') ? forceState : (panel.style.display === 'none' || !panel.style.display);
+    if (!silent) playSound('click');
+    if (shouldShow) {
+        const active = getActiveCrisisEpisode();
+        if (active && active.startAt && active.startAt.includes('T')) {
+            const [sDate, sTime] = active.startAt.split('T');
+            const dEl = document.getElementById('crisis-start-edit-date');
+            const tEl = document.getElementById('crisis-start-edit-time');
+            if (dEl) dEl.value = sDate;
+            if (tEl) tEl.value = sTime.slice(0, 5);
+        }
+        const intEl = document.getElementById('crisis-start-edit-intensity');
+        if (intEl && active) {
+            intEl.value = getCrisisInitialIntensity(active);
+            updateCrisisStartEditIntensityPreview();
+        }
+        const hintEl = document.getElementById('crisis-start-edit-hint');
+        if (hintEl) {
+            const hasMulti = !!(active && Array.isArray(active.segments) && active.segments.length > 1);
+            hintEl.style.display = hasMulti ? 'block' : 'none';
+        }
+        panel.style.display = 'block';
+    } else {
+        panel.style.display = 'none';
+    }
+}
+
+function applyActiveCrisisStartDateChange() {
+    const active = getActiveCrisisEpisode();
+    if (!active) return;
+    const dEl = document.getElementById('crisis-start-edit-date');
+    const tEl = document.getElementById('crisis-start-edit-time');
+    const intEl = document.getElementById('crisis-start-edit-intensity');
+    const sDate = dEl ? dEl.value : '';
+    const sTime = tEl ? tEl.value : '';
+    if (!sDate || !sTime) {
+        showAppNotification('Ошибка', 'Укажите дату и время начала ломки.', '#ff4444');
+        return;
+    }
+    const todayStr = getLocalDateString(new Date());
+    if (sDate > todayStr) {
+        showAppNotification('Ошибка', 'Дата начала не может быть в будущем.', '#ff4444');
+        return;
+    }
+    const newStartAt = `${sDate}T${sTime}`;
+    const newStartMs = new Date(newStartAt).getTime();
+    if (isNaN(newStartMs)) {
+        showAppNotification('Ошибка', 'Некорректные дата или время начала.', '#ff4444');
+        return;
+    }
+    const nowLimitMs = Date.now() + 60000;
+    if (newStartMs > nowLimitMs) {
+        showAppNotification('Ошибка', 'Время начала ломки не может быть в будущем.', '#ff4444');
+        return;
+    }
+
+    const oldStartAt = active.startAt || newStartAt;
+    const oldStartMs = new Date(oldStartAt).getTime();
+    const oldSDate = oldStartAt.split('T')[0];
+    const deltaMs = !isNaN(oldStartMs) ? (newStartMs - oldStartMs) : 0;
+    const initLvl = getCrisisInitialIntensity(active);
+    const newStartLvl = intEl ? Math.min(10, Math.max(1, parseInt(intEl.value) || initLvl)) : initLvl;
+    const savedOldImpact = (active.startImpact && typeof active.startImpact === 'object') ? { ...active.startImpact } : null;
+
+    let futureOverflow = false;
+    let shiftedSegs = [];
+    if (Array.isArray(active.segments) && active.segments.length > 0) {
+        for (let idx = 0; idx < active.segments.length; idx++) {
+            const seg = active.segments[idx];
+            if (idx === 0) {
+                shiftedSegs.push({ ...seg, at: newStartAt, intensity: newStartLvl });
+            } else {
+                const segMs = new Date(seg.at).getTime();
+                if (!isNaN(segMs)) {
+                    const nextMs = segMs + deltaMs;
+                    if (nextMs > nowLimitMs) {
+                        futureOverflow = true;
+                        break;
+                    }
+                    shiftedSegs.push({ ...seg, at: getLocalDateTimeString(new Date(nextMs)) });
+                }
+            }
+        }
+    } else {
+        shiftedSegs = [{ at: newStartAt, intensity: newStartLvl }];
+    }
+
+    if (futureOverflow) {
+        showAppNotification('Слишком поздний сдвиг', 'При переносе старта вперёд одна из смен силы уходит в будущее. Сначала скорректируйте или удалите поздние периоды.', '#ff4444', 3200);
+        return;
+    }
+
+    active.startAt = newStartAt;
+    active.segments = normalizeCrisisSegments(shiftedSegs, newStartAt, null, newStartLvl);
+    active.intensity = getCrisisCurrentIntensity(active);
+    userProfile.cravingEpisodes = sanitizeCravingEpisodes(userProfile.cravingEpisodes);
+
+    if (!userProfile.lowestStartDate || sDate < userProfile.lowestStartDate.split('T')[0]) {
+        userProfile.lowestStartDate = sDate;
+    }
+
+    const endDateEl = document.getElementById('crisis-end-date');
+    const endTimeEl = document.getElementById('crisis-end-time');
+    if (endDateEl && endTimeEl && endDateEl.value && endTimeEl.value) {
+        const curEndMs = new Date(`${endDateEl.value}T${endTimeEl.value}`).getTime();
+        const lastSegAt = (active.segments && active.segments.length > 0) ? active.segments[active.segments.length - 1].at : newStartAt;
+        const minValidEndMs = Math.max(newStartMs, new Date(lastSegAt).getTime() || newStartMs);
+        if (!isNaN(curEndMs) && curEndMs < minValidEndMs) {
+            const [nowD, nowT] = getLocalDateTimeString(new Date()).split('T');
+            endDateEl.value = nowD;
+            endTimeEl.value = nowT;
+        }
+    }
+
+    const updatedActive = getActiveCrisisEpisode();
+    playSound('click');
+    vibrate(45);
+    toggleActiveCrisisStartEdit(false, true);
+
+    const lastClaimedStr = userProfile.lastClaimedDate ? userProfile.lastClaimedDate.split('T')[0] : '';
+    const startStr = userProfile.startDate ? userProfile.startDate.split('T')[0] : '';
+    const needDateRecalc = Boolean(oldSDate && oldSDate !== sDate);
+    const coveredByClaim = Boolean(lastClaimedStr && startStr && sDate >= startStr && (sDate <= lastClaimedStr || oldSDate <= lastClaimedStr));
+    if (trackerSettings.autoRecalc && (needDateRecalc || (newStartLvl !== initLvl && coveredByClaim))) {
+        recalculateAll(true);
+        updateAllStatsUI();
+    } else if (needDateRecalc) {
+        if (userProfile.startDate) {
+            isRecalcPending = true;
+            updateClaimTimer();
+        }
+    } else if (newStartLvl !== initLvl && updatedActive) {
+        if (savedOldImpact) {
+            stats.anxiety = Math.max(MIN_ANXIETY, (stats.anxiety || BASE_ANXIETY) - (Number(savedOldImpact.anxiety) || 0));
+            stats.craving = Math.max(0, (stats.craving || 0) - (Number(savedOldImpact.craving) || 0));
+        }
+        updatedActive.startImpact = applyCrisisStartImpact(stats, newStartLvl);
+        updatePeakStats(stats, userProfile.currentStreak || 0);
+        updateAllStatsUI();
+    }
+
+    const freshActive = getActiveCrisisEpisode() || updatedActive;
+    refreshCrisisEndModalHeader(freshActive);
+    updateCrisisEndPreview();
+    renderActiveCrisisEndTimeline(freshActive);
+    updateCrisisButtonUI();
+    if (typeof updatePhaseBannerUI === 'function') updatePhaseBannerUI();
+    renderCalendar();
+    renderCalendarNotes();
+    renderLogs();
+    if (currentNoteDateStr) renderNoteModalCrises(currentNoteDateStr);
+    if (document.getElementById('stats-view') && document.getElementById('stats-view').classList.contains('active')) renderStats();
+    saveData();
+    const shiftedCount = (freshActive && Array.isArray(freshActive.segments)) ? freshActive.segments.length : 1;
+    const lvlHint = newStartLvl !== initLvl ? ` Стартовая сила: ${newStartLvl}/10.` : '';
+    const extraHint = shiftedCount > 1 ? ` Все периоды (${shiftedCount}) сдвинуты синхронно.` : '';
+    showAppNotification('Начало ломки обновлено', `Старт: ${formatCrisisDateRU(sDate)} ${sTime}.${lvlHint}${extraHint}`, '#4facfe', 2600);
 }
 
 function openCrisisEndModal() {
@@ -9818,10 +11262,25 @@ function openCrisisEndModal() {
     const [dStr, tStr] = getLocalDateTimeString(now).split('T');
     document.getElementById('crisis-end-date').value = dStr;
     document.getElementById('crisis-end-time').value = tStr;
-    const sDate = new Date(active.startAt);
-    const startFmt = isNaN(sDate.getTime()) ? active.startAt : sDate.toLocaleString('ru-RU', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
-    document.getElementById('crisis-end-summary').innerHTML = `<b>Активная ломка:</b> старт ${startFmt} · Сила <b>${active.intensity}/10</b>`;
+    document.getElementById('crisis-live-change-date').value = dStr;
+    document.getElementById('crisis-live-change-time').value = tStr;
+    document.getElementById('crisis-live-intensity-input').value = getCrisisCurrentIntensity(active);
+    const [sDate, sTime] = (active.startAt || '').split('T');
+    const startDateInput = document.getElementById('crisis-start-edit-date');
+    const startTimeInput = document.getElementById('crisis-start-edit-time');
+    const startIntInput = document.getElementById('crisis-start-edit-intensity');
+    if (startDateInput) startDateInput.value = sDate || dStr;
+    if (startTimeInput) startTimeInput.value = (sTime || tStr).slice(0, 5);
+    if (startIntInput) {
+        startIntInput.value = getCrisisInitialIntensity(active);
+        updateCrisisStartEditIntensityPreview();
+    }
+    toggleActiveCrisisStartEdit(false, true);
+    closeCrisisLiveIntensityModal(null, true);
+    updateCrisisLiveEditPreview();
+    refreshCrisisEndModalHeader(active);
     updateCrisisEndPreview();
+    renderActiveCrisisEndTimeline(active);
     document.getElementById('crisis-end-modal').style.display = 'flex';
 }
 
@@ -9840,8 +11299,9 @@ function updateCrisisEndPreview() {
         preview.innerHTML = 'Укажите дату и время окончания.';
         return;
     }
+    const endAt = `${dStr}T${tStr}`;
     const startMs = new Date(active.startAt).getTime();
-    const endMs = new Date(`${dStr}T${tStr}`).getTime();
+    const endMs = new Date(endAt).getTime();
     if (isNaN(endMs) || endMs < startMs) {
         preview.innerHTML = '<span style="color:#ff8a8a;">⚠️ Время окончания не может быть раньше времени начала ломки.</span>';
         return;
@@ -9850,11 +11310,23 @@ function updateCrisisEndPreview() {
     const hrs = Math.floor(diffMs / 3600000);
     const mins = Math.floor((diffMs % 3600000) / 60000);
     const durHrs = diffMs / 3600000;
+    if (durHrs + 1e-9 < MIN_CRISIS_REWARD_HOURS) {
+        const leftMins = Math.max(1, Math.ceil((MIN_CRISIS_REWARD_HOURS * 3600000 - diffMs) / 60000));
+        preview.innerHTML = `<b>Длительность волны:</b> ${hrs}ч ${mins}м<br>` +
+            `<span style="color:#ffd166;">⏳ Награда за стойкость начисляется только при длительности от <b>30 мин подряд</b> (осталось ещё ${leftMins} мин). Если завершить сейчас — бонус к ПФК, Самоконтролю и XP не будет начислен.</span>`;
+        return;
+    }
+    const effIntensity = getCrisisEffectiveIntensity(active, endAt);
     const sim = { ...stats };
-    const bonus = applyCrisisSurvivalBonus(sim, active.intensity, getCurrentJourneyDayNum(), durHrs);
-    const durBonusHint = bonus.durationFactor > 1 ? ` <span style="color:#ffd166;">(бонус длит. ×${bonus.durationFactor.toFixed(2)})</span>` : '';
-    preview.innerHTML = `<b>Длительность волны:</b> ${hrs}ч ${mins}м${durBonusHint}<br>` +
-        `<b>Награда за стойкость:</b> 😰 ${bonus.anxiety.toFixed(2)}% · 🔥 ${bonus.craving.toFixed(2)}% · 🧠 +${bonus.pfk.toFixed(2)}% · 🛡️ +${bonus.selfcontrol.toFixed(2)}% · ⭐ +${bonus.xp} XP`;
+    const bonus = applyCrisisSurvivalBonus(sim, effIntensity, getCurrentJourneyDayNum(), durHrs, { episode: active, refEndAt: endAt });
+    const durBonusHint = bonus.durationFactor > 1 ? ` <span style="color:#ffd166;">(длит. ×${bonus.durationFactor.toFixed(2)})</span>` : '';
+    const zonePct = Math.round((bonus.zoneFactor - 1) * 100);
+    const zoneBonusHint = zonePct > 0 ? ` <span style="color:${bonus.zoneFactor >= 1.15 ? '#ff8a8a' : '#ffd166'};">(зона +${zonePct}%)</span>` : '';
+    const totalHint = bonus.totalFactor > 1 && zonePct > 0 && bonus.durationFactor > 1 ? ` <span style="color:#4facfe;">→ ×${bonus.totalFactor.toFixed(2)}</span>` : '';
+    const peakBonusHint = bonus.tamedPeak ? `<br><span style="color:#6ee7b7;">🎯 Укрощение пика: +${bonus.tamedPeakXp} XP</span>` : '';
+    const avgHint = (Array.isArray(active.segments) && active.segments.length > 1) ? ` · ср. сила <b>${effIntensity.toFixed(1)}/10</b>` : '';
+    preview.innerHTML = `<b>Длительность волны:</b> ${hrs}ч ${mins}м${durBonusHint}${zoneBonusHint}${totalHint}${avgHint}<br>` +
+        `<b>Награда за стойкость:</b> 😰 ${bonus.anxiety.toFixed(2)}% · 🔥 ${bonus.craving.toFixed(2)}% · 🧠 +${bonus.pfk.toFixed(2)}% · 🛡️ +${bonus.selfcontrol.toFixed(2)}% · ⭐ +${bonus.xp} XP${peakBonusHint}`;
 }
 
 function confirmCrisisEnd() {
@@ -9879,17 +11351,32 @@ function confirmCrisisEnd() {
         return;
     }
 
-    active.endAt = endAt;
-    active.outcome = 'survived';
-    userProfile.cravingEpisodes = sanitizeCravingEpisodes(userProfile.cravingEpisodes);
-
     const diffMs = endMs - startMs;
     const hrs = Math.floor(diffMs / 3600000);
     const mins = Math.floor((diffMs % 3600000) / 60000);
     const durHrs = diffMs / 3600000;
+    const isRewardEligible = (durHrs + 1e-9 >= MIN_CRISIS_REWARD_HOURS);
 
-    playSound('claim');
-    vibrate([60, 40, 80]);
+    const savedStartImpact = (active.startImpact && typeof active.startImpact === 'object') ? { ...active.startImpact } : null;
+    active.endAt = endAt;
+    active.outcome = 'survived';
+    if (Array.isArray(active.segments) && active.segments.length > 0) {
+        active.segments = normalizeCrisisSegments(active.segments, active.startAt, endAt, active.intensity);
+        active.intensity = getCrisisCurrentIntensity(active);
+    }
+    if (!isRewardEligible) {
+        delete active.survivalBonus;
+    }
+    userProfile.cravingEpisodes = sanitizeCravingEpisodes(userProfile.cravingEpisodes);
+    const updatedEp = userProfile.cravingEpisodes.find(item => item.id === active.id) || active;
+
+    if (isRewardEligible) {
+        playSound('claim');
+        vibrate([60, 40, 80]);
+    } else {
+        playSound('click');
+        vibrate(40);
+    }
     closeCrisisEndModal();
 
     const lastClaimedStr = userProfile.lastClaimedDate ? userProfile.lastClaimedDate.split('T')[0] : '';
@@ -9902,12 +11389,35 @@ function confirmCrisisEnd() {
         saveData();
         renderCalendar();
         renderCalendarNotes();
-        showAppNotification('✅ Ломка пройдена!', `Длительность ${hrs}ч ${mins}м · База пересчитана с бонусом стойкости!`, '#10b981', 2600);
+        if (isRewardEligible) {
+            showAppNotification('✅ Ломка пройдена!', `Длительность ${hrs}ч ${mins}м · База пересчитана с бонусом стойкости!`, '#10b981', 2600);
+        } else {
+            showAppNotification('⏱️ Ломка завершена (< 30 мин)', `Длительность ${hrs}ч ${mins}м · Награда начисляется только от 30 минут подряд.`, '#f8b500', 2800);
+        }
         return;
     }
 
-    const bonus = applyCrisisSurvivalBonus(stats, active.intensity, getCurrentJourneyDayNum(), durHrs);
-    active.survivalBonus = bonus;
+    if (!isRewardEligible) {
+        if (savedStartImpact) {
+            stats.anxiety = Math.max(MIN_ANXIETY, (stats.anxiety || BASE_ANXIETY) - (Number(savedStartImpact.anxiety) || 0));
+            stats.craving = Math.max(0, (stats.craving || 0) - (Number(savedStartImpact.craving) || 0));
+        }
+        delete updatedEp.startImpact;
+        updateAllStatsUI();
+        addLog(`⏱️ Ломка завершена досрочно (${hrs}ч ${mins}м · меньше 30 мин)`, '<span style="color:#888">Награда не начислена (нужно от 30 мин подряд)</span>', '<span style="color:#888">⭐ +0 XP</span>', 'crisis');
+        updateProfileUI();
+        renderQuests();
+        renderCalendar();
+        renderCalendarNotes();
+        renderLogs();
+        saveData();
+        showAppNotification('⏱️ Ломка завершена (< 30 мин)', `Длительность ${hrs}ч ${mins}м — награда начисляется только от 30 минут подряд.`, '#f8b500', 2800);
+        return;
+    }
+
+    const effIntensity = getCrisisEffectiveIntensity(updatedEp, endAt);
+    const bonus = applyCrisisSurvivalBonus(stats, effIntensity, getCurrentJourneyDayNum(), durHrs, { episode: updatedEp, refEndAt: endAt });
+    updatedEp.survivalBonus = bonus;
     userProfile.totalXP = (userProfile.totalXP || 0) + bonus.xp;
     recalculateLevel();
     updatePeakStats(stats, userProfile.currentStreak || 0);
@@ -9918,13 +11428,19 @@ function confirmCrisisEnd() {
     showFloatingText('selfcontrol', bonus.selfcontrol, false, 1200);
 
     const statsHTML = `<span style="color:#4CAF50">🔥 ${bonus.craving.toFixed(2)}%</span> <span style="color:#4CAF50">😰 ${bonus.anxiety.toFixed(2)}%</span> <span style="color:#00f2fe">🧠 +${bonus.pfk.toFixed(2)}%</span> <span style="color:#96c93d">🛡️ +${bonus.selfcontrol.toFixed(2)}%</span>`;
-    addLog(`✅ Ломка отступила (${hrs}ч ${mins}м · Сила ${active.intensity}/10 · ×${bonus.durationFactor.toFixed(2)})`, statsHTML, `<span style="color:#b224ef; font-weight:bold;">⭐ +${bonus.xp} XP</span>`, 'crisis');
+    const hasMulti = Array.isArray(updatedEp.segments) && updatedEp.segments.length > 1;
+    const lvlStr = hasMulti ? `Ср. сила ${effIntensity.toFixed(1)}/10` : `Сила ${updatedEp.intensity}/10`;
+    const zonePct = Math.round((bonus.zoneFactor - 1) * 100);
+    const zoneTxt = zonePct > 0 ? ` · зона +${zonePct}%` : '';
+    const peakTxt = bonus.tamedPeak ? ` <span style="color:#6ee7b7;">(🎯 +${bonus.tamedPeakXp} XP пик)</span>` : '';
+    addLog(`✅ Ломка отступила (${hrs}ч ${mins}м · ${lvlStr} · ×${bonus.totalFactor.toFixed(2)}${zoneTxt})`, statsHTML, `<span style="color:#b224ef; font-weight:bold;">⭐ +${bonus.xp} XP</span>${peakTxt}`, 'crisis');
 
     updateProfileUI();
     renderQuests();
     renderCalendar();
     renderCalendarNotes();
     renderLogs();
+    if (document.getElementById('stats-view') && document.getElementById('stats-view').classList.contains('active')) renderStats();
     saveData();
     checkAchievements();
     showAppNotification('✅ Волна преодолена!', `Длительность ${hrs}ч ${mins}м · +${bonus.xp} XP и бонус к ПФК/Самоконтролю!`, '#10b981', 2800);
@@ -9966,26 +11482,80 @@ function confirmDeleteCrisisEpisode() {
 
 function deleteCrisisEpisode(episodeId) {
     if (!userProfile || !Array.isArray(userProfile.cravingEpisodes)) return;
-    const beforeLen = userProfile.cravingEpisodes.length;
+    const targetEp = userProfile.cravingEpisodes.find(ep => ep.id === episodeId);
+    if (!targetEp) return;
     userProfile.cravingEpisodes = userProfile.cravingEpisodes.filter(ep => ep.id !== episodeId);
-    if (userProfile.cravingEpisodes.length === beforeLen) return;
     playSound('click');
-    if (trackerSettings.autoRecalc) {
-        recalculateAll(true);
-        updateAllStatsUI();
+
+    const startStr = userProfile.startDate ? userProfile.startDate.split('T')[0] : '';
+    const epStartDate = targetEp.startAt ? targetEp.startAt.split('T')[0] : '';
+    const epEndDate = targetEp.endAt ? targetEp.endAt.split('T')[0] : '';
+    const isArchived = Boolean(startStr && epStartDate && epStartDate < startStr && (!epEndDate || epEndDate < startStr));
+
+    if (startStr && !isArchived) {
+        if (trackerSettings.autoRecalc) {
+            recalculateAll(true);
+            updateAllStatsUI();
+            updateProfileUI();
+            updateClaimTimer();
+            renderCalendar();
+            renderCalendarNotes();
+            if (currentNoteDateStr) renderNoteModalCrises(currentNoteDateStr);
+            if (document.getElementById('stats-view') && document.getElementById('stats-view').classList.contains('active')) renderStats();
+            saveData();
+            checkAchievements();
+            showAppNotification('Удалено', 'Запись о ломке удалена. База пересчитана автоматически.', '#4facfe', 2200);
+            return;
+        } else {
+            isRecalcPending = true;
+            stats = createZeroStats();
+            userProfile.totalXP = 0;
+            userProfile.level = 1;
+            userProfile.currentStreak = 0;
+            userProfile.dailyStats = {};
+            updateAllStatsUI();
+            updateProfileUI();
+            updateClaimTimer();
+            renderCalendar();
+            renderCalendarNotes();
+            renderLogs();
+            if (currentNoteDateStr) renderNoteModalCrises(currentNoteDateStr);
+            if (document.getElementById('stats-view') && document.getElementById('stats-view').classList.contains('active')) renderStats();
+            saveData();
+            showAppNotification('Удалено', 'Запись о ломке удалена. Нажмите «Сделать перерасчёт» на главном экране.', '#4facfe', 2400);
+            return;
+        }
     }
+
     updateProfileUI();
+    updateCrisisButtonUI();
+    if (typeof updatePhaseBannerUI === 'function') updatePhaseBannerUI();
     renderCalendar();
     renderCalendarNotes();
     renderLogs();
     if (currentNoteDateStr) {
         renderNoteModalCrises(currentNoteDateStr);
     }
+    if (document.getElementById('stats-view') && document.getElementById('stats-view').classList.contains('active')) renderStats();
     saveData();
     showAppNotification('Удалено', 'Запись о ломке удалена.', '#4facfe', 1800);
 }
 
 let editingCrisisId = null;
+
+function updateEditCrisisSegBadge() {
+    const slider = document.getElementById('edit-crisis-seg-intensity');
+    const badge = document.getElementById('edit-crisis-seg-badge');
+    if (!slider || !badge) return;
+    const lvl = Math.min(10, Math.max(1, parseInt(slider.value) || 5));
+    const tier = getCrisisIntensityTier(lvl);
+    let color = '#ffd166', bg = 'rgba(248,181,0,0.2)';
+    if (lvl <= 3) { color = '#6ee7b7'; bg = 'rgba(16,185,129,0.2)'; }
+    else if (lvl >= 8) { color = '#ff8a8a'; bg = 'rgba(255,68,68,0.22)'; }
+    badge.innerText = `${lvl} / 10 · ${tier.label}`;
+    badge.style.color = color;
+    badge.style.background = bg;
+}
 
 function openEditCrisisModal(episodeId) {
     if (!userProfile || !Array.isArray(userProfile.cravingEpisodes)) return;
@@ -9997,7 +11567,7 @@ function openEditCrisisModal(episodeId) {
     const nowDt = getLocalDateTimeString(new Date()).split('T');
     document.getElementById('edit-crisis-start-date').value = sDate || nowDt[0];
     document.getElementById('edit-crisis-start-time').value = (sTime || '00:00').slice(0, 5);
-    document.getElementById('edit-crisis-intensity-input').value = ep.intensity || 5;
+    document.getElementById('edit-crisis-intensity-input').value = getCrisisInitialIntensity(ep);
     document.getElementById('edit-crisis-outcome').value = ep.outcome || 'survived';
     if (ep.endAt && ep.endAt.includes('T')) {
         const [eDate, eTime] = ep.endAt.split('T');
@@ -10007,6 +11577,10 @@ function openEditCrisisModal(episodeId) {
         document.getElementById('edit-crisis-end-date').value = nowDt[0];
         document.getElementById('edit-crisis-end-time').value = nowDt[1];
     }
+    document.getElementById('edit-crisis-seg-date').value = nowDt[0];
+    document.getElementById('edit-crisis-seg-time').value = nowDt[1];
+    document.getElementById('edit-crisis-seg-intensity').value = getCrisisCurrentIntensity(ep);
+    updateEditCrisisSegBadge();
     toggleEditCrisisEndFields();
     updateEditCrisisPreview();
     document.getElementById('edit-crisis-modal').style.display = 'flex';
@@ -10025,10 +11599,53 @@ function toggleEditCrisisEndFields() {
     if (wrap) wrap.style.display = (outcome === 'active') ? 'none' : 'block';
 }
 
+function addEditCrisisSegment() {
+    if (!editingCrisisId || !userProfile || !Array.isArray(userProfile.cravingEpisodes)) return;
+    const ep = userProfile.cravingEpisodes.find(item => item.id === editingCrisisId);
+    if (!ep) return;
+    const sDate = document.getElementById('edit-crisis-start-date').value;
+    const sTime = document.getElementById('edit-crisis-start-time').value;
+    const cDate = document.getElementById('edit-crisis-seg-date').value;
+    const cTime = document.getElementById('edit-crisis-seg-time').value;
+    const outcome = document.getElementById('edit-crisis-outcome').value;
+    const eDate = document.getElementById('edit-crisis-end-date').value;
+    const eTime = document.getElementById('edit-crisis-end-time').value;
+    const newLvl = Math.min(10, Math.max(1, parseInt(document.getElementById('edit-crisis-seg-intensity').value) || 5));
+
+    if (!sDate || !sTime || !cDate || !cTime) {
+        showAppNotification('Ошибка', 'Заполните дату и время смены силы.', '#ff4444');
+        return;
+    }
+    const startAt = `${sDate}T${sTime}`;
+    const changeAt = `${cDate}T${cTime}`;
+    const startMs = new Date(startAt).getTime();
+    const changeMs = new Date(changeAt).getTime();
+    if (isNaN(changeMs) || changeMs < startMs) {
+        showAppNotification('Ошибка', 'Время смены не может быть раньше начала ломки.', '#ff4444');
+        return;
+    }
+    if (outcome !== 'active' && eDate && eTime) {
+        const endMs = new Date(`${eDate}T${eTime}`).getTime();
+        if (!isNaN(endMs) && changeMs >= endMs) {
+            showAppNotification('Ошибка', 'Время смены должно быть раньше окончания ломки.', '#ff4444');
+            return;
+        }
+    }
+    const initLvl = Math.min(10, Math.max(1, parseInt(document.getElementById('edit-crisis-intensity-input').value) || 5));
+    const baseSegs = normalizeCrisisSegments(ep.segments, startAt, null, initLvl);
+    baseSegs[0].intensity = initLvl;
+    baseSegs.push({ at: changeAt, intensity: newLvl });
+    ep.segments = normalizeCrisisSegments(baseSegs, startAt, null, initLvl);
+    ep.intensity = getCrisisCurrentIntensity(ep);
+    playSound('click');
+    updateEditCrisisPreview();
+}
+
 function updateEditCrisisPreview() {
     const slider = document.getElementById('edit-crisis-intensity-input');
     const badge = document.getElementById('edit-crisis-intensity-badge');
     const preview = document.getElementById('edit-crisis-preview');
+    const tlWrap = document.getElementById('edit-crisis-timeline');
     if (!slider || !badge || !preview) return;
     const lvl = Math.min(10, Math.max(1, parseInt(slider.value) || 5));
     let label = 'Средняя волна', color = '#ffd166', bg = 'rgba(248,181,0,0.2)';
@@ -10043,40 +11660,76 @@ function updateEditCrisisPreview() {
     const outcome = document.getElementById('edit-crisis-outcome').value;
     if (!sDate || !sTime) {
         preview.innerHTML = 'Укажите дату и время старта.';
+        if (tlWrap) tlWrap.innerHTML = '';
         return;
     }
     const startAt = `${sDate}T${sTime}`;
     const startMs = new Date(startAt).getTime();
     if (isNaN(startMs)) {
         preview.innerHTML = '<span style="color:#ff8a8a;">⚠️ Некорректная дата начала.</span>';
+        if (tlWrap) tlWrap.innerHTML = '';
         return;
     }
-    if (outcome === 'active') {
-        const durHrs = Math.max(0, (Date.now() - startMs) / 3600000);
-        preview.innerHTML = `<b>⚡ Активная волна:</b> прошло ${formatCrisisDurationShort(durHrs)} · Сила <b>${lvl}/10</b>`;
-        return;
-    }
+
+    const ep = editingCrisisId && userProfile && Array.isArray(userProfile.cravingEpisodes)
+        ? userProfile.cravingEpisodes.find(item => item.id === editingCrisisId)
+        : null;
     const eDate = document.getElementById('edit-crisis-end-date').value;
     const eTime = document.getElementById('edit-crisis-end-time').value;
+    const endAt = (outcome !== 'active' && eDate && eTime) ? `${eDate}T${eTime}` : null;
+    const simSegs = normalizeCrisisSegments(ep ? ep.segments : null, startAt, endAt, lvl);
+    if (simSegs.length > 0) simSegs[0].intensity = lvl;
+    const simEp = {
+        id: editingCrisisId || 'preview',
+        startAt,
+        endAt,
+        intensity: lvl,
+        segments: simSegs,
+        outcome
+    };
+    const refEnd = outcome === 'active' ? getLocalDateTimeString(new Date()) : endAt;
+    const effLvl = getCrisisEffectiveIntensity(simEp, refEnd);
+    const lblEl = document.getElementById('edit-crisis-intensity-label');
+    if (lblEl) lblEl.innerText = simSegs.length > 1 ? 'Начальная сила ломки (1–10):' : 'Сила ломки (1–10):';
+    if (tlWrap) {
+        tlWrap.innerHTML = (outcome === 'active' || endAt)
+            ? renderCrisisIntensityTimelineHTML(simEp, refEnd, { editable: true, onDeleteFn: 'removeCrisisSegmentFromModal' })
+            : '';
+    }
+
+    if (outcome === 'active') {
+        const durHrs = Math.max(0, (Date.now() - startMs) / 3600000);
+        preview.innerHTML = `<b>⚡ Активная волна:</b> прошло ${formatCrisisDurationShort(durHrs)} · ${simSegs.length > 1 ? `Ср. сила <b>${effLvl.toFixed(1)}/10</b>` : `Сила <b>${lvl}/10</b>`}`;
+        return;
+    }
     if (!eDate || !eTime) {
         preview.innerHTML = 'Укажите дату и время окончания.';
         return;
     }
-    const endMs = new Date(`${eDate}T${eTime}`).getTime();
+    const endMs = new Date(endAt).getTime();
     if (isNaN(endMs) || endMs < startMs) {
         preview.innerHTML = '<span style="color:#ff8a8a;">⚠️ Время окончания не может быть раньше начала ломки.</span>';
         return;
     }
     const durHrs = (endMs - startMs) / 3600000;
     if (outcome === 'relapsed') {
-        preview.innerHTML = `<b>💥 Завершилась срывом:</b> выдержка ${formatCrisisDurationShort(durHrs)} · Сила <b>${lvl}/10</b>`;
+        preview.innerHTML = `<b>💥 Завершилась срывом:</b> выдержка ${formatCrisisDurationShort(durHrs)} · ${simSegs.length > 1 ? `Ср. сила <b>${effLvl.toFixed(1)}/10</b>` : `Сила <b>${lvl}/10</b>`}`;
+        return;
+    }
+    if (durHrs + 1e-9 < MIN_CRISIS_REWARD_HOURS) {
+        preview.innerHTML = `<b>Длительность:</b> ${formatCrisisDurationShort(durHrs)}<br>` +
+            `<span style="color:#ffd166;">⏳ Меньше 30 мин подряд — бонус к ПФК, Самоконтролю и XP не начисляется.</span>`;
         return;
     }
     const sim = { ...stats };
-    const bonus = applyCrisisSurvivalBonus(sim, lvl, getCurrentJourneyDayNum(), durHrs);
-    const durBonusHint = bonus.durationFactor > 1 ? ` <span style="color:#ffd166;">(бонус длит. ×${bonus.durationFactor.toFixed(2)})</span>` : '';
-    preview.innerHTML = `<b>Длительность:</b> ${formatCrisisDurationShort(durHrs)}${durBonusHint}<br>` +
-        `<b>Оценка бонуса:</b> 🧠 +${bonus.pfk.toFixed(2)}% · 🛡️ +${bonus.selfcontrol.toFixed(2)}% · ⭐ +${bonus.xp} XP`;
+    const bonus = applyCrisisSurvivalBonus(sim, effLvl, getCurrentJourneyDayNum(), durHrs, { episode: simEp, refEndAt: endAt });
+    const durBonusHint = bonus.durationFactor > 1 ? ` <span style="color:#ffd166;">(длит. ×${bonus.durationFactor.toFixed(2)})</span>` : '';
+    const zonePct = Math.round((bonus.zoneFactor - 1) * 100);
+    const zoneBonusHint = zonePct > 0 ? ` <span style="color:${bonus.zoneFactor >= 1.15 ? '#ff8a8a' : '#ffd166'};">(зона +${zonePct}%)</span>` : '';
+    const totalHint = bonus.totalFactor > 1 && zonePct > 0 && bonus.durationFactor > 1 ? ` <span style="color:#4facfe;">→ ×${bonus.totalFactor.toFixed(2)}</span>` : '';
+    const peakBonusHint = bonus.tamedPeak ? ` · <span style="color:#6ee7b7;">🎯 пик +${bonus.tamedPeakXp} XP</span>` : '';
+    preview.innerHTML = `<b>Длительность:</b> ${formatCrisisDurationShort(durHrs)}${durBonusHint}${zoneBonusHint}${totalHint}${simSegs.length > 1 ? ` · ср. сила <b>${effLvl.toFixed(1)}/10</b>` : ''}<br>` +
+        `<b>Оценка бонуса:</b> 🧠 +${bonus.pfk.toFixed(2)}% · 🛡️ +${bonus.selfcontrol.toFixed(2)}% · ⭐ +${bonus.xp} XP${peakBonusHint}`;
 }
 
 function confirmEditCrisis() {
@@ -10088,7 +11741,7 @@ function confirmEditCrisis() {
     const sTime = document.getElementById('edit-crisis-start-time').value;
     const eDate = document.getElementById('edit-crisis-end-date').value;
     const eTime = document.getElementById('edit-crisis-end-time').value;
-    const intensity = Math.min(10, Math.max(1, parseInt(document.getElementById('edit-crisis-intensity-input').value) || 5));
+    const initIntensity = Math.min(10, Math.max(1, parseInt(document.getElementById('edit-crisis-intensity-input').value) || 5));
     const outcome = document.getElementById('edit-crisis-outcome').value;
     const todayStr = getLocalDateString(new Date());
 
@@ -10128,9 +11781,14 @@ function confirmEditCrisis() {
 
     ep.startAt = newStartAt;
     ep.endAt = newEndAt;
-    ep.intensity = intensity;
     ep.outcome = outcome;
-    if (outcome !== 'survived') delete ep.survivalBonus;
+    const nextSegs = normalizeCrisisSegments(ep.segments, newStartAt, newEndAt, initIntensity);
+    nextSegs[0].intensity = initIntensity;
+    ep.segments = normalizeCrisisSegments(nextSegs, newStartAt, newEndAt, initIntensity);
+    ep.intensity = getCrisisCurrentIntensity(ep);
+    if (outcome !== 'survived' || getCrisisDurationHours(newStartAt, newEndAt) + 1e-9 < MIN_CRISIS_REWARD_HOURS) {
+        delete ep.survivalBonus;
+    }
     userProfile.cravingEpisodes = sanitizeCravingEpisodes(userProfile.cravingEpisodes);
 
     if (!userProfile.lowestStartDate || sDate < userProfile.lowestStartDate.split('T')[0]) {
@@ -10144,11 +11802,19 @@ function confirmEditCrisis() {
     if (trackerSettings.autoRecalc) {
         recalculateAll(true);
         updateAllStatsUI();
-    } else {
+    } else if (userProfile.startDate) {
         isRecalcPending = true;
+        stats = createZeroStats();
+        userProfile.totalXP = 0;
+        userProfile.level = 1;
+        userProfile.currentStreak = 0;
+        userProfile.dailyStats = {};
+        updateAllStatsUI();
         updateClaimTimer();
     }
     updateProfileUI();
+    updateCrisisButtonUI();
+    if (typeof updatePhaseBannerUI === 'function') updatePhaseBannerUI();
     renderCalendar();
     renderCalendarNotes();
     renderLogs();
@@ -10172,15 +11838,22 @@ function renderNoteModalCrises(dateStr) {
         const sTime = ep.startAt.split('T')[1] || '00:00';
         const ePart = ep.endAt ? ep.endAt.replace('T', ' ') : 'активна';
         const statusTxt = ep.outcome === 'survived' ? '✅ преодолена' : (ep.outcome === 'relapsed' ? '💥 срыв' : '⚡ активна');
-        return `<div class="note-crisis-row">
-            <div>
-                <div><b>⚠️ Фаза ломки (${ep.intensity}/10)</b> · ${statusTxt}</div>
-                <div style="font-size:11px; color:#aaa; font-family:monospace;">Старт: ${ep.startAt.split('T')[0]} ${sTime} → ${ePart}</div>
+        const eff = getCrisisEffectiveIntensity(ep);
+        const hasMulti = Array.isArray(ep.segments) && ep.segments.length > 1;
+        const lvlTxt = hasMulti ? `${ep.intensity}/10 (ср. ${eff.toFixed(1)})` : `${ep.intensity}/10`;
+        const compactBar = hasMulti ? renderCrisisIntensityTimelineHTML(ep, ep.endAt || getLocalDateTimeString(new Date()), { compact: true }) : '';
+        return `<div class="note-crisis-row" style="flex-direction: column; align-items: stretch; gap: 4px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                <div>
+                    <div><b>⚠️ Фаза ломки (${lvlTxt})</b> · ${statusTxt}</div>
+                    <div style="font-size:11px; color:#aaa; font-family:monospace;">Старт: ${ep.startAt.split('T')[0]} ${sTime} → ${ePart}</div>
+                </div>
+                <div class="crisis-log-actions">
+                    <button type="button" class="note-crisis-edit-btn" title="Редактировать" onclick="openEditCrisisModal('${ep.id}')">✏️</button>
+                    <button type="button" class="note-crisis-del-btn" onclick="requestDeleteCrisisEpisode('${ep.id}')">Удалить</button>
+                </div>
             </div>
-            <div class="crisis-log-actions">
-                <button type="button" class="note-crisis-edit-btn" title="Редактировать" onclick="openEditCrisisModal('${ep.id}')">✏️</button>
-                <button type="button" class="note-crisis-del-btn" onclick="requestDeleteCrisisEpisode('${ep.id}')">Удалить</button>
-            </div>
+            ${compactBar}
         </div>`;
     }).join('');
     sec.innerHTML = rows;
@@ -10469,10 +12142,10 @@ function calculateDiagnosticResult(ans) {
 
     const clamp = (v, min, max) => Math.min(max, Math.max(min, Math.round(v)));
     const baseline = {
-        selfcontrol: clamp(16 - (q3 * 3.5 + q1 * 1.2 + q4 * 0.8), 0, 18),
-        pfk: clamp(16 - (q7 * 3.2 + q3 * 1.5 + q11 * 0.8), 0, 18),
-        energy: clamp(16 - (q5 * 3.8 + q11 * 1.2 + q8 * 0.6), 0, 18),
-        mindfulness: clamp(16 - (q10 * 3.6 + q6 * 1.2 + q3 * 0.8), 0, 18),
+        selfcontrol: clamp(16 - (q3 * 3.5 + q1 * 1.2 + q4 * 0.8), 1, 18),
+        pfk: clamp(16 - (q7 * 3.2 + q3 * 1.5 + q11 * 0.8), 1, 18),
+        energy: clamp(16 - (q5 * 3.8 + q11 * 1.2 + q8 * 0.6), 1, 18),
+        mindfulness: clamp(16 - (q10 * 3.6 + q6 * 1.2 + q3 * 0.8), 1, 18),
         reward: clamp(12 - q2 * 9 - q8 * 7 - q1 * 2, -42, 12),
         clarity: clamp(12 - q6 * 10 - q5 * 4 - q10 * 3, -38, 12),
         motivation: clamp(12 - q8 * 9 - q11 * 5 - q5 * 3 - q1 * 1, -40, 12),
@@ -10853,6 +12526,8 @@ function applySettings() {
     const chartCard = document.getElementById('stats-chart-card'); if (chartCard) chartCard.style.display = trackerSettings.showChart ? 'block' : 'none';
     const heatmapCard = document.getElementById('heatmap-card'); if (heatmapCard) heatmapCard.style.display = trackerSettings.showHeatmap ? 'block' : 'none';
     const calShowDiffToggle = document.getElementById('cal-show-difficulty-toggle'); if (calShowDiffToggle) calShowDiffToggle.checked = !!trackerSettings.calendarShowDifficulty;
+    if (typeof updateCalendarModeButtonsUI === 'function') updateCalendarModeButtonsUI();
+    if (typeof updateHeatmapButtonsUI === 'function') updateHeatmapButtonsUI();
     
     // НОВОЕ: Применяем прозрачность и таймер
     const baseOpacityInput = document.getElementById('heatmap-base-opacity-input'); if (baseOpacityInput) baseOpacityInput.value = trackerSettings.heatmapBaseOpacity !== undefined ? trackerSettings.heatmapBaseOpacity : 100;
@@ -10963,6 +12638,29 @@ function toggleHideTooltips(section, val) {
 function toggleChartVisibility(val) { playSound('click'); trackerSettings.showChart = val; applySettings(); if (document.getElementById('stats-view').classList.contains('active')) renderStats(); saveData(); }
 function toggleHeatmapVisibility(val) { playSound('click'); trackerSettings.showHeatmap = val; applySettings(); if (document.getElementById('stats-view').classList.contains('active')) renderStats(); saveData(); }
 function toggleCalendarDifficulty(val) { playSound('click'); trackerSettings.calendarShowDifficulty = val; applySettings(); renderCalendar(); saveData(); }
+function toggleCalendarModeDifficulty() { playSound('click'); trackerSettings.calendarShowDifficulty = !trackerSettings.calendarShowDifficulty; applySettings(); renderCalendar(); saveData(); }
+function toggleCalendarModeCrises() { playSound('click'); trackerSettings.calendarShowCrises = !trackerSettings.calendarShowCrises; updateCalendarModeButtonsUI(); renderCalendar(); saveData(); }
+function toggleCalendarModeRelapses() { playSound('click'); trackerSettings.calendarShowRelapses = (trackerSettings.calendarShowRelapses === false); updateCalendarModeButtonsUI(); renderCalendar(); saveData(); }
+function updateCalendarModeButtonsUI() {
+    const diffBtn = document.getElementById('cal-mode-diff-btn');
+    if (diffBtn) {
+        const on = !!trackerSettings.calendarShowDifficulty;
+        diffBtn.classList.toggle('active', on);
+        diffBtn.innerText = on ? '🎨 Сложность дня: ВКЛ' : '🎨 Сложность дня: ВЫКЛ';
+    }
+    const crisisBtn = document.getElementById('cal-mode-crisis-btn');
+    if (crisisBtn) {
+        const on = !!trackerSettings.calendarShowCrises;
+        crisisBtn.classList.toggle('active', on);
+        crisisBtn.innerText = on ? '⚡ Показывать ломки: ВКЛ' : '⚡ Показывать ломки: ВЫКЛ';
+    }
+    const relapseBtn = document.getElementById('cal-mode-relapse-btn');
+    if (relapseBtn) {
+        const on = trackerSettings.calendarShowRelapses !== false;
+        relapseBtn.classList.toggle('active', on);
+        relapseBtn.innerText = on ? '💥 Показывать срывы: ВКЛ' : '💥 Показывать срывы: ВЫКЛ';
+    }
+}
 
 function toggleStatsSection(key, val) { 
     playSound('click'); 
@@ -11074,6 +12772,14 @@ function toggleHeatmapRelapseCount() {
     saveData();
 }
 
+function toggleHeatmapCrises() {
+    playSound('click');
+    trackerSettings.heatmapShowCrises = !trackerSettings.heatmapShowCrises;
+    updateHeatmapButtonsUI();
+    renderHeatmap();
+    saveData();
+}
+
 // ФУНКЦИЯ С ДИНАМИЧЕСКИМ ТАЙМЕРОМ
 function showHeatmapNumber(el) {
     playSound('click');
@@ -11114,6 +12820,17 @@ function updateHeatmapButtonsUI() {
             relapseBtn.innerText = '💥 Срывы: ВЫКЛ';
         }
     }
+
+    const crisisBtn = document.getElementById('heatmap-crisis-btn');
+    if (crisisBtn) {
+        if (trackerSettings.heatmapShowCrises) {
+            crisisBtn.classList.add('active');
+            crisisBtn.innerText = '⚡ Ломки: ВКЛ';
+        } else {
+            crisisBtn.classList.remove('active');
+            crisisBtn.innerText = '⚡ Ломки: ВЫКЛ';
+        }
+    }
 }
 
 function renderChartFilters() {
@@ -11134,72 +12851,49 @@ function renderChart() {
     let cStats = createZeroStats();
     let cStreak = 0; 
     const startObj = new Date(userProfile.startDate ? userProfile.startDate.split('T')[0] : baseDate); startObj.setHours(0,0,0,0);
+    const startStr = getLocalDateString(startObj);
     const lastClaimedStr = userProfile.lastClaimedDate ? userProfile.lastClaimedDate.split('T')[0] : '';
+    const phaseTimeline = createPhaseTimelineState();
+    const crisesList = sanitizeCravingEpisodes(userProfile.cravingEpisodes);
     
     while (loopDate <= today) {
         const dateStr = getLocalDateString(loopDate); const isRelapse = typeof calendarData[dateStr] === 'number';
         
         if (isRelapse) { 
             const count = calendarData[dateStr]; 
-            
-            let selfRaw = 0, pfkRaw = 0, energyRaw = 0, mindRaw = 0, rewardRaw = 0, clarityRaw = 0, motRaw = 0, esteemRaw = 0, anxRaw = 0, cravRaw = 0;
-            for (let i = 0; i < count; i++) {
-                const d = getRelapseStats(dateStr, i);
-                selfRaw += -(2.5 + (10 - d.sleep) * 0.5);
-                pfkRaw += -(2.5 + (10 - d.sleep) * 0.5);
-                energyRaw += -(2.5 + d.duration * 0.5);
-                mindRaw += -(2.0 + d.duration * 0.45 + d.urge * 0.25);
-                rewardRaw += -(5.0 + d.dopamine * 0.5);
-                clarityRaw += -(3.5 + d.duration * 0.5);
-                motRaw += -(3.5 + d.dopamine * 0.35 + d.duration * 0.35);
-                esteemRaw += -(2.5 + d.shame * 0.5);
-                anxRaw += (2.5 + d.urge * 0.5);
-                cravRaw += (3.0 + d.urge * 0.4 + d.dopamine * 0.3);
-            }
-
-            let selfMult = Math.max(0.25, (100 - Math.abs(cStats.selfcontrol)) / 100);
-            let anxMult = Math.max(0, (100 - Math.abs(cStats.anxiety)) / 100);
-            let cravMult = Math.max(0, (100 - Math.abs(cStats.craving)) / 100);
-            let pfkMult = Math.max(0.25, (100 - Math.abs(cStats.pfk)) / 100);
-            let energyMult = Math.max(0.25, (100 - Math.abs(cStats.energy)) / 100);
-            let mindMult = Math.max(0.25, (100 - Math.abs(cStats.mindfulness)) / 100);
-            let rewardMult = Math.max(0.25, (100 - Math.abs(cStats.reward)) / 100);
-            let clarityMult = Math.max(0.25, (100 - Math.abs(cStats.clarity)) / 100);
-            let motMult = Math.max(0.25, (100 - Math.abs(cStats.motivation)) / 100);
-            let esteemMult = Math.max(0.25, (100 - Math.abs(cStats.esteem)) / 100);
-
-            cStats.selfcontrol = Math.max(0, cStats.selfcontrol + (selfRaw * selfMult)); 
-            cStats.pfk = Math.max(0, cStats.pfk + (pfkRaw * pfkMult)); 
-            cStats.energy = Math.max(0, cStats.energy + (energyRaw * energyMult)); 
-            cStats.mindfulness = Math.max(0, cStats.mindfulness + (mindRaw * mindMult)); 
-            cStats.reward = Math.max(-100, cStats.reward + (rewardRaw * rewardMult)); 
-            cStats.clarity = Math.max(-100, cStats.clarity + (clarityRaw * clarityMult)); 
-            cStats.motivation = Math.max(-100, cStats.motivation + (motRaw * motMult)); 
-            cStats.esteem = Math.max(-100, cStats.esteem + (esteemRaw * esteemMult)); 
-            cStats.anxiety = Math.min(100, cStats.anxiety + (anxRaw * anxMult)); 
-            cStats.craving = Math.min(100, cStats.craving + (cravRaw * cravMult)); 
-            
+            let detailsArray = relapseDetails[dateStr] || [];
+            if (!Array.isArray(detailsArray)) detailsArray = [detailsArray];
+            const phaseRes = advancePhaseTimelineDay(phaseTimeline, dateStr, true, count, 0);
+            applyRelapsePenalty(count, detailsArray, cStats, { inChaser: phaseRes.wasInChaser });
             cStreak = 0; 
         } 
-        else if (dateStr <= lastClaimedStr && dateStr >= getLocalDateString(startObj)) { 
+        else if (dateStr <= lastClaimedStr && dateStr >= startStr) { 
             cStreak++; 
-            const dayNum = Math.floor((loopDate - startObj) / (1000 * 60 * 60 * 24)); 
-            const mult = getMultiplier(dayNum < 0 ? 0 : dayNum); 
-            cStats.selfcontrol = applyUncappedStatGrowth(cStats.selfcontrol, 1.0, mult); 
-            cStats.pfk = applyUncappedStatGrowth(cStats.pfk, 1.0, mult); 
-            cStats.energy = applyUncappedStatGrowth(cStats.energy, 1.0, mult); 
-            cStats.mindfulness = applyUncappedStatGrowth(cStats.mindfulness, 0.9, mult); 
-            cStats.reward = applySecondaryStatGrowth(cStats.reward, 0.5, mult); 
-            cStats.clarity = applySecondaryStatGrowth(cStats.clarity, 0.8, mult); 
-            cStats.motivation = applySecondaryStatGrowth(cStats.motivation, 0.6, mult); 
-            cStats.esteem = applySecondaryStatGrowth(cStats.esteem, 0.4, mult); 
-            
-            cStats.anxiety = updateAnxietyForCleanDay(cStats.anxiety, cStreak);
-            cStats.craving = updateCravingForCleanDay(cStats.craving, cStreak);
+            const dayNum = Math.max(0, Math.floor((loopDate - startObj) / (1000 * 60 * 60 * 24))); 
+            const mult = getMultiplier(dayNum); 
+            const phaseRes = advancePhaseTimelineDay(phaseTimeline, dateStr, false, 0, cStreak, getCrisisForDayIndex(dateStr, crisesList));
+            stepCleanDayWithPhase(cStats, mult, cStreak, phaseRes);
         }
-        if (!isRelapse && dateStr >= getLocalDateString(startObj) && userProfile.questHistoryByDate && userProfile.questHistoryByDate[dateStr]) {
+        if (!isRelapse && dateStr >= startStr) {
+            const cDayNum = Math.max(0, Math.floor((loopDate - startObj) / (1000 * 60 * 60 * 24)));
+            crisesList.forEach(ep => {
+                const epS = ep.startAt.split('T')[0];
+                const epE = ep.endAt ? ep.endAt.split('T')[0] : null;
+                const epDurHrs = (ep.outcome === 'survived' && ep.endAt) ? getCrisisDurationHours(ep.startAt, ep.endAt) : 0;
+                const isShortUnrewarded = (ep.outcome === 'survived' && epDurHrs + 1e-9 < MIN_CRISIS_REWARD_HOURS);
+                if (epS === dateStr && !isShortUnrewarded) {
+                    applyCrisisStartImpact(cStats, getCrisisInitialIntensity(ep));
+                }
+                if (ep.outcome === 'survived' && epE === dateStr && !isShortUnrewarded) {
+                    applyCrisisSurvivalBonus(cStats, getCrisisEffectiveIntensity(ep), cDayNum, epDurHrs, { episode: ep, refEndAt: ep.endAt });
+                }
+            });
+        }
+        if (!isRelapse && dateStr >= startStr && userProfile.questHistoryByDate && userProfile.questHistoryByDate[dateStr]) {
+            const qDayNum = Math.max(0, Math.floor((loopDate - startObj) / (1000 * 60 * 60 * 24)));
             userProfile.questHistoryByDate[dateStr].forEach(q => {
-                applyQuestStatBonus(cStats, q.statKey, q.delta);
+                const effectiveDelta = q.difficulty ? getQuestRewardDelta(q.statKey, q.difficulty, cStats, qDayNum) : q.delta;
+                applyQuestStatBonus(cStats, q.statKey, effectiveDelta);
             });
         }
         timeline.push({ date: new Date(loopDate), stats: { ...cStats } }); loopDate.setDate(loopDate.getDate() + 1);
@@ -11679,6 +13373,19 @@ function renderHeatmap() {
             }
         }
 
+        if (trackerSettings.heatmapShowCrises && loopDate <= today && typeof getDayCrisisSegments24h === 'function') {
+            const crisisSegs = getDayCrisisSegments24h(dateStr);
+            if (crisisSegs.length > 0) {
+                const crisisOverlay = buildCrisisOverlayGradient(crisisSegs);
+                let cellBaseBg = '#1a1a1a';
+                if (isShowDiff) cellBaseBg = getDiffColor(diffLevel);
+                else if (isRelapse) cellBaseBg = trackerSettings.calRelapseColor || '#ff4444';
+                else if (calendarData[dateStr] === 'clean') cellBaseBg = trackerSettings.calCleanColor || '#000000';
+                inlineStyle += ` background: ${crisisOverlay}, ${cellBaseBg}; text-shadow: 0 0 3px rgba(0,0,0,0.95);`;
+                title += ' · ⚡ ломка';
+            }
+        }
+
         html += `<div class="${cls}" style="${inlineStyle}" ${onclickAttr} title="${title}">${text}</div>`;
     }
 
@@ -11719,10 +13426,22 @@ function getDayGradient(dateStr) {
     
     let isRelapse = (typeof calendarData[dateStr] === 'number' && calendarData[dateStr] > 0);
     let isPastOutside = dateStr < startDateStr && !isRelapse;
+    const showRelapses = trackerSettings.calendarShowRelapses !== false;
     
     const ARCHIVE_COLOR = trackerSettings.calArchiveColor || '#252525';
 
-    if (isPastOutside) return ARCHIVE_COLOR;
+    const withCrisisOverlay = (baseBg) => {
+        if (trackerSettings.calendarShowCrises && typeof getDayCrisisSegments24h === 'function') {
+            const segs = getDayCrisisSegments24h(dateStr);
+            if (segs.length > 0) {
+                return `${buildCrisisOverlayGradient(segs)}, ${baseBg}`;
+            }
+        }
+        return baseBg;
+    };
+
+    if (isPastOutside) return withCrisisOverlay(ARCHIVE_COLOR);
+    if (isRelapse && !showRelapses) return withCrisisOverlay('#242424');
     
     let isStartDay = (dateStr === startDateStr); let isToday = (dateStr === todayStr); 
     let startPercent = 0; if (isStartDay) startPercent = ((start.getHours() + start.getMinutes() / 60) / 24) * 100;
@@ -11735,25 +13454,38 @@ function getDayGradient(dateStr) {
     } else if (isToday) { 
         const now = new Date(); endPercent = ((now.getHours() + now.getMinutes() / 60) / 24) * 100; 
     } else if (dateStr > lastClaimedStr) { 
-        return '#3a3a3a'; 
+        return withCrisisOverlay('#3a3a3a'); 
     }
     if (endPercent < startPercent) endPercent = startPercent;
     const GREEN = trackerSettings.calCleanColor || '#000000'; const RED = trackerSettings.calRelapseColor || '#ff4444'; 
     
     const BASE_COLOR = (dateStr < startDateStr) ? ARCHIVE_COLOR : (trackerSettings.calPartialColor || '#ffffff');
 
+    let baseBg;
     if (isRelapse) { 
         if (startPercent > 0) { 
-            if (endPercent < 100) return `linear-gradient(to right, ${BASE_COLOR} 0%, ${BASE_COLOR} ${startPercent}%, ${RED} ${startPercent}%, ${RED} ${endPercent}%, ${BASE_COLOR} ${endPercent}%, ${BASE_COLOR} 100%)`; 
-            else return `linear-gradient(to right, ${BASE_COLOR} 0%, ${BASE_COLOR} ${startPercent}%, ${RED} ${startPercent}%, ${RED} 100%)`; 
+            if (endPercent < 100) baseBg = `linear-gradient(to right, ${BASE_COLOR} 0%, ${BASE_COLOR} ${startPercent}%, ${RED} ${startPercent}%, ${RED} ${endPercent}%, ${BASE_COLOR} ${endPercent}%, ${BASE_COLOR} 100%)`; 
+            else baseBg = `linear-gradient(to right, ${BASE_COLOR} 0%, ${BASE_COLOR} ${startPercent}%, ${RED} ${startPercent}%, ${RED} 100%)`; 
         } else { 
-            if (endPercent < 100) return `linear-gradient(to right, ${RED} 0%, ${RED} ${endPercent}%, ${BASE_COLOR} ${endPercent}%, ${BASE_COLOR} 100%)`; 
-            else return RED; 
+            if (endPercent < 100) baseBg = `linear-gradient(to right, ${RED} 0%, ${RED} ${endPercent}%, ${BASE_COLOR} ${endPercent}%, ${BASE_COLOR} 100%)`; 
+            else baseBg = RED; 
         } 
+        return withCrisisOverlay(baseBg);
     }
-    if (startPercent > 0 && endPercent < 100) return `linear-gradient(to right, ${BASE_COLOR} 0%, ${BASE_COLOR} ${startPercent}%, ${GREEN} ${startPercent}%, ${GREEN} ${endPercent}%, ${BASE_COLOR} ${endPercent}%, ${BASE_COLOR} 100%)`;
-    else if (startPercent > 0) return `linear-gradient(to right, ${BASE_COLOR} 0%, ${BASE_COLOR} ${startPercent}%, ${GREEN} ${startPercent}%, ${GREEN} 100%)`;
-    else if (endPercent < 100) return `linear-gradient(to right, ${GREEN} 0%, ${GREEN} ${endPercent}%, ${BASE_COLOR} ${endPercent}%, ${BASE_COLOR} 100%)`; else return GREEN;
+    if (startPercent > 0 && endPercent < 100) baseBg = `linear-gradient(to right, ${BASE_COLOR} 0%, ${BASE_COLOR} ${startPercent}%, ${GREEN} ${startPercent}%, ${GREEN} ${endPercent}%, ${BASE_COLOR} ${endPercent}%, ${BASE_COLOR} 100%)`;
+    else if (startPercent > 0) baseBg = `linear-gradient(to right, ${BASE_COLOR} 0%, ${BASE_COLOR} ${startPercent}%, ${GREEN} ${startPercent}%, ${GREEN} 100%)`;
+    else if (endPercent < 100) baseBg = `linear-gradient(to right, ${GREEN} 0%, ${GREEN} ${endPercent}%, ${BASE_COLOR} ${endPercent}%, ${BASE_COLOR} 100%)`; else baseBg = GREEN;
+    return withCrisisOverlay(baseBg);
+}
+
+function hasTextNoteOnDate(dateStr) {
+    if (!dateStr) return false;
+    const body = calendarNotes[dateStr];
+    const title = calendarNoteTitles[dateStr];
+    return Boolean(
+        (typeof body === 'string' && body.trim().length > 0) ||
+        (typeof title === 'string' && title.trim().length > 0)
+    );
 }
 
 function renderCalendar() {
@@ -11775,12 +13507,12 @@ function renderCalendar() {
         const isToday = (dateStr === todayStr); const isFuture = (dateStr > todayStr); let val = calendarData[dateStr]; let isRelapse = (typeof val === 'number'); 
         
         let isStartDay = (dateStr === currentStartDateStr);
-        let hasNote = calendarNotes[dateStr] || relapseReasons[dateStr] || (calendarMoods[dateStr] && calendarMoods[dateStr].length > 0) || calendarDifficulty[dateStr]; let isGhost = false;
+        let hasNote = hasTextNoteOnDate(dateStr); let isGhost = false;
         let isPastOutside = currentStartDateStr && dateStr < currentStartDateStr && !isRelapse;
         let isBeforeLowest = dateStr < lowestDateStr;
 
-        if (calendarFilter === 'notes' && !hasNote && !isRelapse) isGhost = true;
-        if (calendarSearchQuery !== '') { let matchesSearch = (calendarNotes[dateStr] && calendarNotes[dateStr].toLowerCase().includes(calendarSearchQuery)) || (relapseReasons[dateStr] && relapseReasons[dateStr].some(t => { const found = relapseTags.find(x => x.id === t); return found ? found.label.toLowerCase().includes(calendarSearchQuery) : false; })); if (!matchesSearch && !isRelapse) isGhost = true; }
+        if (calendarFilter === 'notes' && !hasNote) isGhost = true;
+        if (calendarSearchQuery !== '') { let matchesSearch = (calendarNotes[dateStr] && calendarNotes[dateStr].toLowerCase().includes(calendarSearchQuery)) || (calendarNoteTitles[dateStr] && calendarNoteTitles[dateStr].toLowerCase().includes(calendarSearchQuery)) || (relapseReasons[dateStr] && relapseReasons[dateStr].some(t => { const found = relapseTags.find(x => x.id === t); return found ? found.label.toLowerCase().includes(calendarSearchQuery) : false; })); if (!matchesSearch && !isRelapse) isGhost = true; }
         if (isGhost) cell.classList.add('ghost-cell');
         
         if (!isFuture && !isBeforeLowest) cell.classList.add('clickable'); 
@@ -11792,13 +13524,16 @@ function renderCalendar() {
             } 
         };
         
+        const showRelapses = trackerSettings.calendarShowRelapses !== false;
         if (!isFuture && !isGhost) {
             if (isRelapse) { 
-                cell.classList.add('relapse'); 
-                const countSpan = document.createElement('span'); 
-                countSpan.className = 'cal-relapse-count'; 
-                countSpan.innerText = val; 
-                cell.appendChild(countSpan); 
+                if (showRelapses) {
+                    cell.classList.add('relapse'); 
+                    const countSpan = document.createElement('span'); 
+                    countSpan.className = 'cal-relapse-count'; 
+                    countSpan.innerText = val; 
+                    cell.appendChild(countSpan); 
+                }
             } else if (!isPastOutside && !isBeforeLowest) { 
                 if (isToday) { 
                     if (isStartDay) { 
@@ -12090,7 +13825,7 @@ function renderMonthView(container) {
         if (dateStr > todayStr) continue;
         if (lowestStartStr && dateStr < lowestStartStr) continue;
         
-        const hasNote = calendarNotes[dateStr] || calendarNoteTitles[dateStr] || relapseReasons[dateStr] || (calendarMoods[dateStr] && calendarMoods[dateStr].length > 0) || calendarDifficulty[dateStr];
+        const hasNote = hasTextNoteOnDate(dateStr);
         if (calendarFilter === 'notes' && !hasNote) continue;
         
         html.push(buildNoteItemHTML(dateStr, d));
@@ -12748,21 +14483,21 @@ function applyRelapsePenalty(count, detailsArray, targetStats = null, options = 
         let esteemRaw = -(2.0 + dShame * 0.45 + dImpulse * 0.15);
         let anxRaw = (1.75 + dUrge * 0.30 + dStress * 0.25 + dShame * 0.10);
         let cravRaw = (2.5 + dUrge * 0.35 + dDopamine * 0.30 + dStress * 0.15) * chaserBoost;
-        const selfMult = Math.max(0.25, (100 - Math.abs(prev.self)) / 100);
+        const selfMult = getPositivePenaltyMult(prev.self);
         const anxMult = Math.max(0, (100 - Math.abs(prev.anx)) / 100);
         const cravMult = Math.max(0, (100 - Math.abs(prev.crav)) / 100);
-        const pfkMult = Math.max(0.25, (100 - Math.abs(prev.pfk)) / 100);
-        const energyMult = Math.max(0.25, (100 - Math.abs(prev.energy)) / 100);
-        const mindMult = Math.max(0.25, (100 - Math.abs(prev.mind)) / 100);
+        const pfkMult = getPositivePenaltyMult(prev.pfk);
+        const energyMult = getPositivePenaltyMult(prev.energy);
+        const mindMult = getPositivePenaltyMult(prev.mind);
         const rewardMult = Math.max(0.25, (100 - Math.abs(prev.reward)) / 100);
         const clarityMult = Math.max(0.25, (100 - Math.abs(prev.clarity)) / 100);
         const motMult = Math.max(0.25, (100 - Math.abs(prev.mot)) / 100);
         const esteemMult = Math.max(0.25, (100 - Math.abs(prev.esteem)) / 100);
         let dSelf = selfRaw * selfMult, dAnx = anxRaw * anxMult, dCrav = cravRaw * cravMult, dPfk = pfkRaw * pfkMult, dEnergy = energyRaw * energyMult, dMind = mindRaw * mindMult, dReward = rewardRaw * rewardMult, dClarity = clarityRaw * clarityMult, dMot = motRaw * motMult, dEsteem = esteemRaw * esteemMult;
-        s.selfcontrol = Math.max(0, prev.self + dSelf);
-        s.pfk = Math.max(0, prev.pfk + dPfk);
-        s.energy = Math.max(0, prev.energy + dEnergy);
-        s.mindfulness = Math.max(0, prev.mind + dMind);
+        s.selfcontrol = applyPositivePenaltyFloor(prev.self, dSelf);
+        s.pfk = applyPositivePenaltyFloor(prev.pfk, dPfk);
+        s.energy = applyPositivePenaltyFloor(prev.energy, dEnergy);
+        s.mindfulness = applyPositivePenaltyFloor(prev.mind, dMind);
         s.reward = Math.max(-100, prev.reward + dReward);
         s.clarity = Math.max(-100, prev.clarity + dClarity);
         s.motivation = Math.max(-100, prev.mot + dMot);
@@ -12861,30 +14596,51 @@ function recalculateAll(writeLogs = false) {
             crisesList.forEach(ep => {
                 const epS = ep.startAt.split('T')[0];
                 const epE = ep.endAt ? ep.endAt.split('T')[0] : null;
+                const epDurHrs = (ep.outcome === 'survived' && ep.endAt) ? getCrisisDurationHours(ep.startAt, ep.endAt) : 0;
+                const isShortUnrewarded = (ep.outcome === 'survived' && epDurHrs + 1e-9 < MIN_CRISIS_REWARD_HOURS);
                 if (epS === dateStr) {
-                    const startImp = applyCrisisStartImpact(stats, ep.intensity);
-                    ep.startImpact = startImp;
-                    if (writeLogs) {
-                        flushSegment();
-                        let sHtml = '';
-                        if (startImp.craving !== 0) sHtml += `<span style="color:#ff7a33">🔥 +${startImp.craving.toFixed(2)}%</span> `;
-                        if (startImp.anxiety !== 0) sHtml += `<span style="color:#ff416c">😰 +${startImp.anxiety.toFixed(2)}%</span>`;
-                        if (!sHtml) sHtml = '<span style="color:#f8b500">Зафиксирована волна тяги</span>';
-                        const ts = `${formatCrisisDateRU(epS)} ${ep.startAt.split('T')[1] || '00:00'}`;
-                        addLog(`⚡ Началась фаза ломки (Сила ${ep.intensity}/10)`, sHtml, `<span style="color:#f8b500">Удержитесь без срыва!</span>`, 'crisis', '', ts);
+                    if (isShortUnrewarded) {
+                        delete ep.startImpact;
+                    } else {
+                        const initLvl = getCrisisInitialIntensity(ep);
+                        const startImp = applyCrisisStartImpact(stats, initLvl);
+                        ep.startImpact = startImp;
+                        if (writeLogs) {
+                            flushSegment();
+                            let sHtml = '';
+                            if (startImp.craving !== 0) sHtml += `<span style="color:#ff7a33">🔥 +${startImp.craving.toFixed(2)}%</span> `;
+                            if (startImp.anxiety !== 0) sHtml += `<span style="color:#ff416c">😰 +${startImp.anxiety.toFixed(2)}%</span>`;
+                            if (!sHtml) sHtml = '<span style="color:#f8b500">Зафиксирована волна тяги</span>';
+                            const ts = `${formatCrisisDateRU(epS)} ${ep.startAt.split('T')[1] || '00:00'}`;
+                            addLog(`⚡ Началась фаза ломки (Сила ${initLvl}/10)`, sHtml, `<span style="color:#f8b500">Удержитесь без срыва!</span>`, 'crisis', '', ts);
+                        }
                     }
                 }
                 if (ep.outcome === 'survived' && epE === dateStr) {
-                    const durHrs = getCrisisDurationHours(ep.startAt, ep.endAt);
-                    const bonus = applyCrisisSurvivalBonus(stats, ep.intensity, cDayNum, durHrs);
-                    ep.survivalBonus = bonus;
-                    userProfile.totalXP += bonus.xp;
-                    updatePeakStats(stats, currentStreak);
-                    if (writeLogs) {
-                        flushSegment();
-                        const bHtml = `<span style="color:#4CAF50">🔥 ${bonus.craving.toFixed(2)}%</span> <span style="color:#4CAF50">😰 ${bonus.anxiety.toFixed(2)}%</span> <span style="color:#00f2fe">🧠 +${bonus.pfk.toFixed(2)}%</span> <span style="color:#96c93d">🛡️ +${bonus.selfcontrol.toFixed(2)}%</span>`;
-                        const ts = `${formatCrisisDateRU(epE)} ${ep.endAt.split('T')[1] || '00:00'}`;
-                        addLog(`✅ Ломка отступила (${formatCrisisDurationShort(durHrs)} · Сила ${ep.intensity}/10 · ×${bonus.durationFactor.toFixed(2)})`, bHtml, `<span style="color:#b224ef; font-weight:bold;">⭐ +${bonus.xp} XP</span>`, 'crisis', '', ts);
+                    if (isShortUnrewarded) {
+                        delete ep.survivalBonus;
+                        if (writeLogs) {
+                            flushSegment();
+                            const ts = `${formatCrisisDateRU(epE)} ${ep.endAt.split('T')[1] || '00:00'}`;
+                            addLog(`⏱️ Ломка завершена досрочно (${formatCrisisDurationShort(epDurHrs)} · меньше 30 мин)`, '<span style="color:#888">Награда не начислена (нужно от 30 мин подряд)</span>', '<span style="color:#888">⭐ +0 XP</span>', 'crisis', '', ts);
+                        }
+                    } else {
+                        const effLvl = getCrisisEffectiveIntensity(ep);
+                        const bonus = applyCrisisSurvivalBonus(stats, effLvl, cDayNum, epDurHrs, { episode: ep, refEndAt: ep.endAt });
+                        ep.survivalBonus = bonus;
+                        userProfile.totalXP += bonus.xp;
+                        updatePeakStats(stats, currentStreak);
+                        if (writeLogs) {
+                            flushSegment();
+                            const bHtml = `<span style="color:#4CAF50">🔥 ${bonus.craving.toFixed(2)}%</span> <span style="color:#4CAF50">😰 ${bonus.anxiety.toFixed(2)}%</span> <span style="color:#00f2fe">🧠 +${bonus.pfk.toFixed(2)}%</span> <span style="color:#96c93d">🛡️ +${bonus.selfcontrol.toFixed(2)}%</span>`;
+                            const ts = `${formatCrisisDateRU(epE)} ${ep.endAt.split('T')[1] || '00:00'}`;
+                            const hasMulti = Array.isArray(ep.segments) && ep.segments.length > 1;
+                            const lvlTxt = hasMulti ? `Ср. сила ${effLvl.toFixed(1)}/10` : `Сила ${ep.intensity}/10`;
+                            const zonePct = Math.round((bonus.zoneFactor - 1) * 100);
+                            const zoneTxt = zonePct > 0 ? ` · зона +${zonePct}%` : '';
+                            const peakTxt = bonus.tamedPeak ? ` <span style="color:#6ee7b7;">(🎯 +${bonus.tamedPeakXp} XP пик)</span>` : '';
+                            addLog(`✅ Ломка отступила (${formatCrisisDurationShort(epDurHrs)} · ${lvlTxt} · ×${bonus.totalFactor.toFixed(2)}${zoneTxt})`, bHtml, `<span style="color:#b224ef; font-weight:bold;">⭐ +${bonus.xp} XP</span>${peakTxt}`, 'crisis', '', ts);
+                        }
                     }
                 }
             });
@@ -13062,27 +14818,46 @@ async function startFullRecalc() {
                 crisesList.forEach(ep => {
                     const epS = ep.startAt.split('T')[0];
                     const epE = ep.endAt ? ep.endAt.split('T')[0] : null;
+                    const epDurHrs = (ep.outcome === 'survived' && ep.endAt) ? getCrisisDurationHours(ep.startAt, ep.endAt) : 0;
+                    const isShortUnrewarded = (ep.outcome === 'survived' && epDurHrs + 1e-9 < MIN_CRISIS_REWARD_HOURS);
                     if (epS === dateStr) {
-                        const startImp = applyCrisisStartImpact(stats, ep.intensity);
-                        ep.startImpact = startImp;
-                        flushSegment();
-                        let sHtml = '';
-                        if (startImp.craving !== 0) sHtml += `<span style="color:#ff7a33">🔥 +${startImp.craving.toFixed(2)}%</span> `;
-                        if (startImp.anxiety !== 0) sHtml += `<span style="color:#ff416c">😰 +${startImp.anxiety.toFixed(2)}%</span>`;
-                        if (!sHtml) sHtml = '<span style="color:#f8b500">Зафиксирована волна тяги</span>';
-                        const ts = `${formatCrisisDateRU(epS)} ${ep.startAt.split('T')[1] || '00:00'}`;
-                        addLog(`⚡ Началась фаза ломки (Сила ${ep.intensity}/10)`, sHtml, `<span style="color:#f8b500">Удержитесь без срыва!</span>`, 'crisis', '', ts);
+                        if (isShortUnrewarded) {
+                            delete ep.startImpact;
+                        } else {
+                            const initLvl = getCrisisInitialIntensity(ep);
+                            const startImp = applyCrisisStartImpact(stats, initLvl);
+                            ep.startImpact = startImp;
+                            flushSegment();
+                            let sHtml = '';
+                            if (startImp.craving !== 0) sHtml += `<span style="color:#ff7a33">🔥 +${startImp.craving.toFixed(2)}%</span> `;
+                            if (startImp.anxiety !== 0) sHtml += `<span style="color:#ff416c">😰 +${startImp.anxiety.toFixed(2)}%</span>`;
+                            if (!sHtml) sHtml = '<span style="color:#f8b500">Зафиксирована волна тяги</span>';
+                            const ts = `${formatCrisisDateRU(epS)} ${ep.startAt.split('T')[1] || '00:00'}`;
+                            addLog(`⚡ Началась фаза ломки (Сила ${initLvl}/10)`, sHtml, `<span style="color:#f8b500">Удержитесь без срыва!</span>`, 'crisis', '', ts);
+                        }
                     }
                     if (ep.outcome === 'survived' && epE === dateStr) {
-                        const durHrs = getCrisisDurationHours(ep.startAt, ep.endAt);
-                        const bonus = applyCrisisSurvivalBonus(stats, ep.intensity, cDayNum, durHrs);
-                        ep.survivalBonus = bonus;
-                        userProfile.totalXP += bonus.xp;
-                        updatePeakStats(stats, userProfile.currentStreak);
-                        flushSegment();
-                        const bHtml = `<span style="color:#4CAF50">🔥 ${bonus.craving.toFixed(2)}%</span> <span style="color:#4CAF50">😰 ${bonus.anxiety.toFixed(2)}%</span> <span style="color:#00f2fe">🧠 +${bonus.pfk.toFixed(2)}%</span> <span style="color:#96c93d">🛡️ +${bonus.selfcontrol.toFixed(2)}%</span>`;
-                        const ts = `${formatCrisisDateRU(epE)} ${ep.endAt.split('T')[1] || '00:00'}`;
-                        addLog(`✅ Ломка отступила (${formatCrisisDurationShort(durHrs)} · Сила ${ep.intensity}/10 · ×${bonus.durationFactor.toFixed(2)})`, bHtml, `<span style="color:#b224ef; font-weight:bold;">⭐ +${bonus.xp} XP</span>`, 'crisis', '', ts);
+                        if (isShortUnrewarded) {
+                            delete ep.survivalBonus;
+                            flushSegment();
+                            const ts = `${formatCrisisDateRU(epE)} ${ep.endAt.split('T')[1] || '00:00'}`;
+                            addLog(`⏱️ Ломка завершена досрочно (${formatCrisisDurationShort(epDurHrs)} · меньше 30 мин)`, '<span style="color:#888">Награда не начислена (нужно от 30 мин подряд)</span>', '<span style="color:#888">⭐ +0 XP</span>', 'crisis', '', ts);
+                        } else {
+                            const effLvl = getCrisisEffectiveIntensity(ep);
+                            const bonus = applyCrisisSurvivalBonus(stats, effLvl, cDayNum, epDurHrs, { episode: ep, refEndAt: ep.endAt });
+                            ep.survivalBonus = bonus;
+                            userProfile.totalXP += bonus.xp;
+                            updatePeakStats(stats, userProfile.currentStreak);
+                            flushSegment();
+                            const bHtml = `<span style="color:#4CAF50">🔥 ${bonus.craving.toFixed(2)}%</span> <span style="color:#4CAF50">😰 ${bonus.anxiety.toFixed(2)}%</span> <span style="color:#00f2fe">🧠 +${bonus.pfk.toFixed(2)}%</span> <span style="color:#96c93d">🛡️ +${bonus.selfcontrol.toFixed(2)}%</span>`;
+                            const ts = `${formatCrisisDateRU(epE)} ${ep.endAt.split('T')[1] || '00:00'}`;
+                            const hasMulti = Array.isArray(ep.segments) && ep.segments.length > 1;
+                            const lvlTxt = hasMulti ? `Ср. сила ${effLvl.toFixed(1)}/10` : `Сила ${ep.intensity}/10`;
+                            const zonePct = Math.round((bonus.zoneFactor - 1) * 100);
+                            const zoneTxt = zonePct > 0 ? ` · зона +${zonePct}%` : '';
+                            const peakTxt = bonus.tamedPeak ? ` <span style="color:#6ee7b7;">(🎯 +${bonus.tamedPeakXp} XP пик)</span>` : '';
+                            addLog(`✅ Ломка отступила (${formatCrisisDurationShort(epDurHrs)} · ${lvlTxt} · ×${bonus.totalFactor.toFixed(2)}${zoneTxt})`, bHtml, `<span style="color:#b224ef; font-weight:bold;">⭐ +${bonus.xp} XP</span>${peakTxt}`, 'crisis', '', ts);
+                        }
                     }
                 });
             }
